@@ -1,0 +1,5 @@
+# OS / Python / Logs
+.DS_Store
+__pycache__/
+*.pyc
+*.log

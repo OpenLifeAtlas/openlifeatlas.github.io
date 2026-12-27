@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "atlas_id": "openmammals",
+  "title": "OpenMammals",
+  "id": "openmammals",
+  "name": "OpenMammals",
+  "tier": 1,
+  "status": "alpha",
+  "description": "Tier 1 taxonomic genome portal for Mammalia (Monotremata, Marsupialia, Afrotheria, Xenarthra, Euarchontoglires, and Laurasiatheria), reconciling public NCBI Datasets INSDC/RefSeq assemblies with Zoonomia, DNA Zoo, GenomeArk/VGP, Bat1K, GoaT/EBP/DToL, NGDC GWH, and DDBJ records inside OpenLifeAtlas.",
+  "version": "2026.12",
+  "updated_at": "2026-12-27",
+  "license": "CC-BY-4.0",
+  "homepage": "https://openlifeatlas.github.io/openmammals/",
+  "repository": "https://github.com/OpenLifeAtlas/openmammals",
+  "data_url": "https://openlifeatlas.github.io/openmammals/data/portal_index.json",
+  "child_portals": [],
+  "related_portals": [
+    "openplants",
+    "openfungi",
+    "openoomycetes"
+  ],
+  "tree_topology": {
+    "path": "tree.json",
+    "version": "1.0.0"
+  },
+  "taxonomy": {
+    "supergroup": "Amorphea",
+    "clade_name": "Mammalia",
+    "wikidata_qid": "Q7377",
+    "ncbi_taxid": 40674,
+    "lineage_path": [
+      "Eukaryota",
+      "Opimoda",
+      "Podiata",
+      "Amorphea",
+      "Obazoa",
+      "Opisthokonta",
+      "Holozoa",
+      "Animalia",
+      "Chordata",
+      "Vertebrata",
+      "Tetrapoda",
+      "Amniota",
+      "Mammalia"
+    ]
+  },
+  "urls": {
+    "home": "https://openlifeatlas.github.io/openmammals/",
+    "repo": "https://github.com/OpenLifeAtlas/openmammals",
+    "manifest": "https://openlifeatlas.github.io/openmammals/manifest.json",
+    "portal_index": "https://openlifeatlas.github.io/openmammals/data/portal_index.json",
+    "search_template": "https://openlifeatlas.github.io/openmammals/?q={query}&taxid={taxid}&checksum={checksum}"
+  },
+  "pillars": {
+    "reference_core": {
+      "id": "RefMammalGenomes",
+      "name": "Validated Reference Core",
+      "count": 30,
+      "resolved_refseq_count": 30,
+      "refseq_local_shard_count": 0,
+      "human_verified_count": 0,
+      "ai_extracted_count": 30
+    },
+    "literature_index": {
+      "id": "MammalGenomeIndex",
+      "name": "Living Literature Index",
+      "count": 60,
+      "updates_or_errata_count": 6,
+      "human_verified_count": 0,
+      "ai_extracted_count": 60
+    }
+  },
+  "counts": {
+    "total_listed_records": 9224,
+    "total_listed_excluding_gwh_human_cohort": 6530,
+    "total_distinct_species": 1242,
+    "ncbi_canonical_assemblies": 5784,
+    "ncbi_distinct_species": 1155,
+    "ncbi_refseq_assemblies": 279,
+    "ncbi_refseq_species": 272,
+    "ncbi_genbank_assemblies": 5505,
+    "ncbi_non_current_excluded": 405,
+    "ncbi_reference_genomes": 1014,
+    "complete_genomes": 39,
+    "chromosome_genomes": 2307,
+    "annotated_assemblies": 406,
+    "ncbi_refseq_with_busco": 277,
+    "ncbi_refseq_without_busco": 2,
+    "ncbi_refseq_suppressed_flagged": 4,
+    "external_nuclear_records": 3440,
+    "external_non_human_nuclear_records": 746,
+    "external_gwh_human_cohort_records": 2694,
+    "external_only_novel_species": 87,
+    "external_organelle_or_tiny_separated": 1237,
+    "consortium_xref_unmatched_separated": 231,
+    "external_only_by_repo": {
+      "ddbj": 25,
+      "dnazoo": 268,
+      "genomeark": 208,
+      "goat_assembly": 1,
+      "ngdc_gwh": 2895,
+      "zoonomia": 43
+    },
+    "clade_subclass_groups": 6,
+    "clade_orders": 27,
+    "clade_families": 154,
+    "reference_genomes": 30,
+    "literature_papers": 60,
+    "refseq_extracted_assemblies": 279,
+    "refseq_local_shard_assemblies": 30,
+    "refseq_genes_total": 9192630,
+    "refseq_protein_coding_genes": 5740205,
+    "refseq_proteins_total": 14754426,
+    "refseq_immune_candidate_proteins": 304783,
+    "refseq_genes_with_go": 5020050
+  },
+  "qc": {
+    "strategy": "Phase 1 skips local compleasm/miniprot and genomic FASTA downloads completely (~742.48 Gb RefSeq DNA). Phase 2 uses NCBI RefSeq EGAP pre-computed BUSCO scores (mixed lineages/versions disclosed per assembly; 277/279 reported, 2 unreported: GCF_900095145.1, GCF_001704415.2).",
+    "compleasm_phase1_skipped": true,
+    "ncbi_busco_reported": 277,
+    "ncbi_busco_unreported": 2
+  },
+  "refseq": {
+    "source": "NCBI RefSeq FTP (taxon 40674, Mammalia \u2014 annotation/proteome only; no genomic FASTA downloads)",
+    "phase_status": "extracted",
+    "storage_tier": "Option A (Tier A): summaries/BUSCO for all ~279 RefSeq assemblies, local .json.gz Genes/Proteins shards (no .faa.gz) for RefMammalGenomes, single Zenodo .zip for full .tsv.gz tables.",
+    "target_assemblies": 279,
+    "target_species": 272,
+    "extracted_assemblies": 279,
+    "with_local_site_shards": 30,
+    "genes_total": 9192630,
+    "protein_coding_genes": 5740205,
+    "proteins_total": 14754426,
+    "longest_isoform_proteins": 5740227,
+    "isoforms_extra": 9014199,
+    "immune_candidate_proteins": 304783,
+    "genes_with_go": 5020050,
+    "local_tsv_gz_mb": 1337.32,
+    "site_shards_gz_mb": 152.6,
+    "checksum_spec": "SHA-256 hex (lowercase) of uppercase amino acid sequence with whitespace and trailing '*' removed."
+  },
+  "identifiers_supported": [
+    "wikidata_qid",
+    "ncbi_taxid",
+    "insdc_accession",
+    "sha256_protein",
+    "uniprot",
+    "doi"
+  ],
+  "curation": {
+    "model": "ai-assisted-human-verified",
+    "ai_disclosure": "Metadata ingestion, external repository reconciliation (Zoonomia, DNA Zoo, GenomeArk/VGP, Bat1K, GoaT/EBP/DToL, NGDC GWH, DDBJ, Ensembl/UCSC cross-references), Crossref/Europe PMC DOI verification, taxonomy rollups, and candidate RefMammalGenomes/MammalGenomeIndex compilation were assisted by AI workflows using live public APIs. CNGB/CNSA returned HTTP 403 WAF without a bulk public API and was excluded without bypassing. Records carry explicit curation_status flags (ai_extracted vs. human_verified), and non-NCBI entries are explicitly marked record_scope='metadata-only' with zero fabricated accessions."
+  },
+  "release": {
+    "version": "2026.12",
+    "updated_at": "2026-12-27T21:17:30Z",
+    "license_data": "CC-BY-4.0",
+    "license_code": "MIT"
+  }
+}

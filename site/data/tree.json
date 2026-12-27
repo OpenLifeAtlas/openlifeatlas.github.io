@@ -1,0 +1,1003 @@
+{
+  "schema_version": "1.0.0",
+  "title": "OpenLifeAtlas Curated Eukaryotic Display Topology",
+  "description": "Curated eukaryotic display topology aligned with current phylogenomics and Wikipedia/Wikidata consensus. The nine primary supergroups are TSAR, CRuMs, Disparia, Amorphea, Archaeplastida, Discoba, Metamonada, Haptista, and Cryptista. Atlas placement is driven by taxonomy.supergroup and taxonomy.clade_name; wikidata_qid and ncbi_taxid are optional cross-references (ncbi_taxid strictly for INSDC genome linking).",
+  "consensus_basis": [
+    "Wikidata taxonomy items and Wikipedia Eukaryote / Diaphoretickes / Disparia / CRuMs / Metamonada consensus",
+    "Valt & Čepička (2025), Nature — Disparia, Caelestes, and Solarion arienae (syn. Promethea, Zlatogursky et al. 2025)",
+    "Provora (Tikhonenkov et al., 2022) and Pancryptista (Microheliella maris + Cryptista)"
+  ],
+  "supergroups": [
+    "TSAR",
+    "CRuMs",
+    "Disparia",
+    "Amorphea",
+    "Archaeplastida",
+    "Discoba",
+    "Metamonada",
+    "Haptista",
+    "Cryptista"
+  ],
+  "root": {
+    "id": "eukaryota",
+    "clade_name": "Eukaryota",
+    "rank": "domain",
+    "is_supergroup": false,
+    "supergroup": null,
+    "wikidata_qid": "Q19088",
+    "ncbi_taxid": 2759,
+    "common_name": "Eukaryotes",
+    "support_status": "consensus",
+    "children": [
+      {
+        "id": "opimoda",
+        "clade_name": "Opimoda",
+        "rank": "backbone_clade",
+        "is_supergroup": false,
+        "supergroup": null,
+        "wikidata_qid": "Q21399998",
+        "support_status": "hypothesized",
+        "note": "Proposed primary root clade pairing Podiata with Metamonada (and, in some analyses, Malawimonadida / Ancyromonadida).",
+        "children": [
+          {
+            "id": "podiata",
+            "clade_name": "Podiata",
+            "rank": "backbone_clade",
+            "is_supergroup": false,
+            "supergroup": null,
+            "wikidata_qid": "Q48995893",
+            "support_status": "consensus",
+            "children": [
+              {
+                "id": "amorphea",
+                "clade_name": "Amorphea",
+                "rank": "supergroup",
+                "is_supergroup": true,
+                "supergroup": "Amorphea",
+                "wikidata_qid": "Q474156",
+                "aliases": [
+                  "Unikonta"
+                ],
+                "support_status": "consensus",
+                "children": [
+                  {
+                    "id": "amoebozoa",
+                    "clade_name": "Amoebozoa",
+                    "rank": "phylum",
+                    "is_supergroup": false,
+                    "supergroup": "Amorphea",
+                    "wikidata_qid": "Q473809",
+                    "ncbi_taxid": 554915,
+                    "support_status": "consensus",
+                    "children": [
+                      {
+                        "id": "tubulinea",
+                        "clade_name": "Tubulinea",
+                        "rank": "class",
+                        "is_supergroup": false,
+                        "supergroup": "Amorphea",
+                        "wikidata_qid": "Q146300",
+                        "support_status": "consensus",
+                        "children": []
+                      },
+                      {
+                        "id": "discosea",
+                        "clade_name": "Discosea",
+                        "rank": "class",
+                        "is_supergroup": false,
+                        "supergroup": "Amorphea",
+                        "wikidata_qid": "Q14593772",
+                        "support_status": "consensus",
+                        "children": []
+                      },
+                      {
+                        "id": "evosea",
+                        "clade_name": "Evosea",
+                        "rank": "clade",
+                        "is_supergroup": false,
+                        "supergroup": "Amorphea",
+                        "support_status": "consensus",
+                        "children": [
+                          {
+                            "id": "dictyostelia",
+                            "clade_name": "Dictyostelia",
+                            "rank": "class",
+                            "is_supergroup": false,
+                            "supergroup": "Amorphea",
+                            "wikidata_qid": "Q17583501",
+                            "common_name": "Cellular slime molds",
+                            "support_status": "consensus",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "obazoa",
+                    "clade_name": "Obazoa",
+                    "rank": "clade",
+                    "is_supergroup": false,
+                    "supergroup": "Amorphea",
+                    "wikidata_qid": "Q22087764",
+                    "support_status": "consensus",
+                    "children": [
+                      {
+                        "id": "breviatea",
+                        "clade_name": "Breviatea",
+                        "rank": "class",
+                        "is_supergroup": false,
+                        "supergroup": "Amorphea",
+                        "wikidata_qid": "Q21446474",
+                        "support_status": "consensus",
+                        "children": []
+                      },
+                      {
+                        "id": "apusomonadida",
+                        "clade_name": "Apusomonadida",
+                        "rank": "order",
+                        "is_supergroup": false,
+                        "supergroup": "Amorphea",
+                        "wikidata_qid": "Q4782334",
+                        "support_status": "consensus",
+                        "children": []
+                      },
+                      {
+                        "id": "opisthokonta",
+                        "clade_name": "Opisthokonta",
+                        "rank": "clade",
+                        "is_supergroup": false,
+                        "supergroup": "Amorphea",
+                        "wikidata_qid": "Q129021",
+                        "ncbi_taxid": 33154,
+                        "support_status": "consensus",
+                        "children": [
+                          {
+                            "id": "holozoa",
+                            "clade_name": "Holozoa",
+                            "rank": "clade",
+                            "is_supergroup": false,
+                            "supergroup": "Amorphea",
+                            "wikidata_qid": "Q1205110",
+                            "support_status": "consensus",
+                            "children": [
+                              {
+                                "id": "ichthyosporea",
+                                "clade_name": "Ichthyosporea",
+                                "rank": "class",
+                                "is_supergroup": false,
+                                "supergroup": "Amorphea",
+                                "wikidata_qid": "Q29405749",
+                                "ncbi_taxid": 127916,
+                                "aliases": [
+                                  "Mesomycetozoea"
+                                ],
+                                "support_status": "consensus",
+                                "children": []
+                              },
+                              {
+                                "id": "filasterea",
+                                "clade_name": "Filasterea",
+                                "rank": "class",
+                                "is_supergroup": false,
+                                "supergroup": "Amorphea",
+                                "wikidata_qid": "Q853084",
+                                "support_status": "consensus",
+                                "children": []
+                              },
+                              {
+                                "id": "choanoflagellatea",
+                                "clade_name": "Choanoflagellatea",
+                                "rank": "class",
+                                "is_supergroup": false,
+                                "supergroup": "Amorphea",
+                                "wikidata_qid": "Q129012",
+                                "common_name": "Choanoflagellates",
+                                "support_status": "consensus",
+                                "children": []
+                              },
+                              {
+                                "id": "animalia",
+                                "clade_name": "Animalia",
+                                "rank": "kingdom",
+                                "is_supergroup": false,
+                                "supergroup": "Amorphea",
+                                "wikidata_qid": "Q729",
+                                "ncbi_taxid": 33208,
+                                "aliases": [
+                                  "Metazoa"
+                                ],
+                                "common_name": "Animals",
+                                "support_status": "consensus",
+                                "note": "Metazoa is also tracked on Wikidata as Q151542.",
+                                "children": [
+                                  {
+                                    "id": "chordata",
+                                    "clade_name": "Chordata",
+                                    "rank": "phylum",
+                                    "is_supergroup": false,
+                                    "supergroup": "Amorphea",
+                                    "wikidata_qid": "Q10915",
+                                    "ncbi_taxid": 7711,
+                                    "common_name": "Chordates",
+                                    "support_status": "consensus",
+                                    "children": [
+                                      {
+                                        "id": "vertebrata",
+                                        "clade_name": "Vertebrata",
+                                        "rank": "clade",
+                                        "is_supergroup": false,
+                                        "supergroup": "Amorphea",
+                                        "wikidata_qid": "Q25241",
+                                        "ncbi_taxid": 7742,
+                                        "common_name": "Vertebrates",
+                                        "support_status": "consensus",
+                                        "note": "Often treated as a subphylum under Chordata; encoded with rank 'clade' to match the OpenLifeAtlas validator rank set.",
+                                        "children": [
+                                          {
+                                            "id": "tetrapoda",
+                                            "clade_name": "Tetrapoda",
+                                            "rank": "clade",
+                                            "is_supergroup": false,
+                                            "supergroup": "Amorphea",
+                                            "wikidata_qid": "Q19159",
+                                            "ncbi_taxid": 32523,
+                                            "common_name": "Tetrapods",
+                                            "support_status": "consensus",
+                                            "children": [
+                                              {
+                                                "id": "amniota",
+                                                "clade_name": "Amniota",
+                                                "rank": "clade",
+                                                "is_supergroup": false,
+                                                "supergroup": "Amorphea",
+                                                "wikidata_qid": "Q181537",
+                                                "ncbi_taxid": 32524,
+                                                "common_name": "Amniotes",
+                                                "support_status": "consensus",
+                                                "children": [
+                                                  {
+                                                    "id": "mammalia",
+                                                    "clade_name": "Mammalia",
+                                                    "rank": "class",
+                                                    "is_supergroup": false,
+                                                    "supergroup": "Amorphea",
+                                                    "wikidata_qid": "Q7377",
+                                                    "ncbi_taxid": 40674,
+                                                    "common_name": "Mammals",
+                                                    "support_status": "consensus",
+                                                    "children": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "holomycota",
+                            "clade_name": "Holomycota",
+                            "rank": "clade",
+                            "is_supergroup": false,
+                            "supergroup": "Amorphea",
+                            "wikidata_qid": "Q2943473",
+                            "aliases": [
+                              "Nucletmycea"
+                            ],
+                            "support_status": "consensus",
+                            "children": [
+                              {
+                                "id": "cristidiscoidea",
+                                "clade_name": "Cristidiscoidea",
+                                "rank": "class",
+                                "is_supergroup": false,
+                                "supergroup": "Amorphea",
+                                "wikidata_qid": "Q15129670",
+                                "aliases": [
+                                  "Nucleariida"
+                                ],
+                                "support_status": "consensus",
+                                "children": []
+                              },
+                              {
+                                "id": "fungi",
+                                "clade_name": "Fungi",
+                                "rank": "kingdom",
+                                "is_supergroup": false,
+                                "supergroup": "Amorphea",
+                                "wikidata_qid": "Q764",
+                                "ncbi_taxid": 4751,
+                                "common_name": "Fungi",
+                                "support_status": "consensus",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "crums",
+                "clade_name": "CRuMs",
+                "rank": "supergroup",
+                "is_supergroup": true,
+                "supergroup": "CRuMs",
+                "wikidata_qid": "Q59153571",
+                "support_status": "consensus",
+                "children": [
+                  {
+                    "id": "collodictyonidae",
+                    "clade_name": "Collodictyonidae",
+                    "rank": "family",
+                    "is_supergroup": false,
+                    "supergroup": "CRuMs",
+                    "wikidata_qid": "Q11773610",
+                    "aliases": [
+                      "Diphylleida"
+                    ],
+                    "support_status": "consensus",
+                    "children": []
+                  },
+                  {
+                    "id": "rigifilida",
+                    "clade_name": "Rigifilida",
+                    "rank": "order",
+                    "is_supergroup": false,
+                    "supergroup": "CRuMs",
+                    "support_status": "consensus",
+                    "children": []
+                  },
+                  {
+                    "id": "mantamonadida",
+                    "clade_name": "Mantamonadida",
+                    "rank": "order",
+                    "is_supergroup": false,
+                    "supergroup": "CRuMs",
+                    "support_status": "consensus",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "metamonada",
+            "clade_name": "Metamonada",
+            "rank": "supergroup",
+            "is_supergroup": true,
+            "supergroup": "Metamonada",
+            "wikidata_qid": "Q499091",
+            "ncbi_taxid": 2611341,
+            "support_status": "hypothesized",
+            "note": "Deep placement relative to Opimoda, Diphoda, and traditional Excavata remains debated across phylogenomic analyses.",
+            "children": [
+              {
+                "id": "parabasalia",
+                "clade_name": "Parabasalia",
+                "rank": "phylum",
+                "is_supergroup": false,
+                "supergroup": "Metamonada",
+                "wikidata_qid": "Q134585",
+                "support_status": "consensus",
+                "children": []
+              },
+              {
+                "id": "fornicata",
+                "clade_name": "Fornicata",
+                "rank": "phylum",
+                "is_supergroup": false,
+                "supergroup": "Metamonada",
+                "wikidata_qid": "Q1437858",
+                "support_status": "consensus",
+                "children": [
+                  {
+                    "id": "diplomonadida",
+                    "clade_name": "Diplomonadida",
+                    "rank": "order",
+                    "is_supergroup": false,
+                    "supergroup": "Metamonada",
+                    "wikidata_qid": "Q136575",
+                    "support_status": "consensus",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "preaxostyla",
+                "clade_name": "Preaxostyla",
+                "rank": "phylum",
+                "is_supergroup": false,
+                "supergroup": "Metamonada",
+                "aliases": [
+                  "Anaeromonada",
+                  "Anaeromonadea"
+                ],
+                "support_status": "consensus",
+                "note": "Class-level Anaeromonadea is tracked on Wikidata as Q4750809.",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "diphoda",
+        "clade_name": "Diphoda",
+        "rank": "backbone_clade",
+        "is_supergroup": false,
+        "supergroup": null,
+        "wikidata_qid": "Q72648287",
+        "support_status": "hypothesized",
+        "children": [
+          {
+            "id": "discoba",
+            "clade_name": "Discoba",
+            "rank": "supergroup",
+            "is_supergroup": true,
+            "supergroup": "Discoba",
+            "wikidata_qid": "Q5368723",
+            "ncbi_taxid": 2611352,
+            "support_status": "hypothesized",
+            "note": "Displayed inside Diphoda; exact deep placement relative to Diaphoretickes and the eukaryotic root remains an active phylogenomic question.",
+            "children": [
+              {
+                "id": "euglenozoa",
+                "clade_name": "Euglenozoa",
+                "rank": "phylum",
+                "is_supergroup": false,
+                "supergroup": "Discoba",
+                "wikidata_qid": "Q25834462",
+                "ncbi_taxid": 33682,
+                "support_status": "consensus",
+                "children": []
+              },
+              {
+                "id": "percolozoa",
+                "clade_name": "Percolozoa",
+                "rank": "phylum",
+                "is_supergroup": false,
+                "supergroup": "Discoba",
+                "wikidata_qid": "Q22094454",
+                "aliases": [
+                  "Heterolobosea"
+                ],
+                "support_status": "consensus",
+                "children": []
+              },
+              {
+                "id": "jakobida",
+                "clade_name": "Jakobida",
+                "rank": "order",
+                "is_supergroup": false,
+                "supergroup": "Discoba",
+                "support_status": "consensus",
+                "children": []
+              },
+              {
+                "id": "tsukubamonas",
+                "clade_name": "Tsukubamonas",
+                "rank": "genus",
+                "is_supergroup": false,
+                "supergroup": "Discoba",
+                "support_status": "consensus",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "diaphoretickes",
+            "clade_name": "Diaphoretickes",
+            "rank": "backbone_clade",
+            "is_supergroup": false,
+            "supergroup": null,
+            "wikidata_qid": "Q4589415",
+            "support_status": "consensus",
+            "children": [
+              {
+                "id": "tsar",
+                "clade_name": "TSAR",
+                "rank": "supergroup",
+                "is_supergroup": true,
+                "supergroup": "TSAR",
+                "wikidata_qid": "Q74721669",
+                "support_status": "consensus",
+                "children": [
+                  {
+                    "id": "telonemia",
+                    "clade_name": "Telonemia",
+                    "rank": "phylum",
+                    "is_supergroup": false,
+                    "supergroup": "TSAR",
+                    "wikidata_qid": "Q1782621",
+                    "support_status": "consensus",
+                    "children": []
+                  },
+                  {
+                    "id": "sar",
+                    "clade_name": "SAR",
+                    "rank": "subkingdom",
+                    "is_supergroup": false,
+                    "supergroup": "TSAR",
+                    "wikidata_qid": "Q18397957",
+                    "aliases": [
+                      "Harosa"
+                    ],
+                    "support_status": "consensus",
+                    "children": [
+                      {
+                        "id": "stramenopiles",
+                        "clade_name": "Stramenopiles",
+                        "rank": "infrakingdom",
+                        "is_supergroup": false,
+                        "supergroup": "TSAR",
+                        "wikidata_qid": "Q461622",
+                        "ncbi_taxid": 33634,
+                        "aliases": [
+                          "Heterokonta",
+                          "Heterokontophyta"
+                        ],
+                        "support_status": "consensus",
+                        "children": [
+                          {
+                            "id": "bacillariophyta",
+                            "clade_name": "Bacillariophyta",
+                            "rank": "phylum",
+                            "is_supergroup": false,
+                            "supergroup": "TSAR",
+                            "wikidata_qid": "Q9642991",
+                            "ncbi_taxid": 2836,
+                            "common_name": "Diatoms",
+                            "support_status": "consensus",
+                            "children": []
+                          },
+                          {
+                            "id": "phaeophyceae",
+                            "clade_name": "Phaeophyceae",
+                            "rank": "class",
+                            "is_supergroup": false,
+                            "supergroup": "TSAR",
+                            "wikidata_qid": "Q184573",
+                            "common_name": "Brown algae",
+                            "support_status": "consensus",
+                            "children": []
+                          },
+                          {
+                            "id": "oomycota",
+                            "clade_name": "Oomycota",
+                            "rank": "class",
+                            "is_supergroup": false,
+                            "supergroup": "TSAR",
+                            "wikidata_qid": "Q223597",
+                            "ncbi_taxid": 4762,
+                            "aliases": [
+                              "Oomycetes",
+                              "Peronosporomycetes"
+                            ],
+                            "common_name": "Water molds",
+                            "support_status": "consensus",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "alveolata",
+                        "clade_name": "Alveolata",
+                        "rank": "superphylum",
+                        "is_supergroup": false,
+                        "supergroup": "TSAR",
+                        "wikidata_qid": "Q448746",
+                        "ncbi_taxid": 33630,
+                        "support_status": "consensus",
+                        "children": [
+                          {
+                            "id": "ciliophora",
+                            "clade_name": "Ciliophora",
+                            "rank": "phylum",
+                            "is_supergroup": false,
+                            "supergroup": "TSAR",
+                            "wikidata_qid": "Q106345",
+                            "ncbi_taxid": 5878,
+                            "common_name": "Ciliates",
+                            "support_status": "consensus",
+                            "children": []
+                          },
+                          {
+                            "id": "dinoflagellata",
+                            "clade_name": "Dinoflagellata",
+                            "rank": "phylum",
+                            "is_supergroup": false,
+                            "supergroup": "TSAR",
+                            "wikidata_qid": "Q120490",
+                            "ncbi_taxid": 2864,
+                            "common_name": "Dinoflagellates",
+                            "support_status": "consensus",
+                            "children": []
+                          },
+                          {
+                            "id": "apicomplexa",
+                            "clade_name": "Apicomplexa",
+                            "rank": "phylum",
+                            "is_supergroup": false,
+                            "supergroup": "TSAR",
+                            "wikidata_qid": "Q193030",
+                            "ncbi_taxid": 5794,
+                            "support_status": "consensus",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rhizaria",
+                        "clade_name": "Rhizaria",
+                        "rank": "infrakingdom",
+                        "is_supergroup": false,
+                        "supergroup": "TSAR",
+                        "wikidata_qid": "Q855740",
+                        "ncbi_taxid": 543769,
+                        "support_status": "consensus",
+                        "children": [
+                          {
+                            "id": "cercozoa",
+                            "clade_name": "Cercozoa",
+                            "rank": "phylum",
+                            "is_supergroup": false,
+                            "supergroup": "TSAR",
+                            "wikidata_qid": "Q500497",
+                            "ncbi_taxid": 136419,
+                            "support_status": "consensus",
+                            "children": []
+                          },
+                          {
+                            "id": "foraminifera",
+                            "clade_name": "Foraminifera",
+                            "rank": "phylum",
+                            "is_supergroup": false,
+                            "supergroup": "TSAR",
+                            "wikidata_qid": "Q107027",
+                            "support_status": "consensus",
+                            "children": []
+                          },
+                          {
+                            "id": "radiolaria",
+                            "clade_name": "Radiolaria",
+                            "rank": "phylum",
+                            "is_supergroup": false,
+                            "supergroup": "TSAR",
+                            "wikidata_qid": "Q107920",
+                            "support_status": "consensus",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "disparia",
+                "clade_name": "Disparia",
+                "rank": "supergroup",
+                "is_supergroup": true,
+                "supergroup": "Disparia",
+                "wikidata_qid": "Q137067810",
+                "aliases": [
+                  "Promethea"
+                ],
+                "support_status": "consensus",
+                "note": "Formally established by Valt & Čepička (2025, Nature); synonymized with Promethea (Zlatogursky et al., 2025).",
+                "children": [
+                  {
+                    "id": "provora",
+                    "clade_name": "Provora",
+                    "rank": "clade",
+                    "is_supergroup": false,
+                    "supergroup": "Disparia",
+                    "wikidata_qid": "Q115803353",
+                    "support_status": "consensus",
+                    "children": [
+                      {
+                        "id": "nebulidia",
+                        "clade_name": "Nebulidia",
+                        "rank": "phylum",
+                        "is_supergroup": false,
+                        "supergroup": "Disparia",
+                        "support_status": "consensus",
+                        "children": []
+                      },
+                      {
+                        "id": "nibbleridia",
+                        "clade_name": "Nibbleridia",
+                        "rank": "phylum",
+                        "is_supergroup": false,
+                        "supergroup": "Disparia",
+                        "wikidata_qid": "Q130427981",
+                        "support_status": "consensus",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "membrifera",
+                    "clade_name": "Membrifera",
+                    "rank": "clade",
+                    "is_supergroup": false,
+                    "supergroup": "Disparia",
+                    "support_status": "consensus",
+                    "children": [
+                      {
+                        "id": "caelestes",
+                        "clade_name": "Caelestes",
+                        "rank": "phylum",
+                        "is_supergroup": false,
+                        "supergroup": "Disparia",
+                        "wikidata_qid": "Q136912989",
+                        "support_status": "consensus",
+                        "note": "Includes Solarion (Q136912814) and Meteora.",
+                        "children": []
+                      },
+                      {
+                        "id": "hemimastigophora",
+                        "clade_name": "Hemimastigophora",
+                        "rank": "phylum",
+                        "is_supergroup": false,
+                        "supergroup": "Disparia",
+                        "wikidata_qid": "Q58687931",
+                        "support_status": "consensus",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "archaeplastida",
+                "clade_name": "Archaeplastida",
+                "rank": "supergroup",
+                "is_supergroup": true,
+                "supergroup": "Archaeplastida",
+                "wikidata_qid": "Q879246",
+                "aliases": [
+                  "Plantae sensu lato",
+                  "Primoplantae"
+                ],
+                "support_status": "consensus",
+                "children": [
+                  {
+                    "id": "glaucophyta",
+                    "clade_name": "Glaucophyta",
+                    "rank": "phylum",
+                    "is_supergroup": false,
+                    "supergroup": "Archaeplastida",
+                    "wikidata_qid": "Q131116",
+                    "ncbi_taxid": 38254,
+                    "common_name": "Glaucophytes",
+                    "support_status": "consensus",
+                    "note": "NCBI/UniProt TaxID 38254 is indexed under Glaucocystophyceae.",
+                    "children": []
+                  },
+                  {
+                    "id": "rhodophyta",
+                    "clade_name": "Rhodophyta",
+                    "rank": "phylum",
+                    "is_supergroup": false,
+                    "supergroup": "Archaeplastida",
+                    "wikidata_qid": "Q103169",
+                    "ncbi_taxid": 2763,
+                    "common_name": "Red algae",
+                    "support_status": "consensus",
+                    "children": []
+                  },
+                  {
+                    "id": "rhodelphidia",
+                    "clade_name": "Rhodelphidia",
+                    "rank": "phylum",
+                    "is_supergroup": false,
+                    "supergroup": "Archaeplastida",
+                    "wikidata_qid": "Q66793642",
+                    "support_status": "consensus",
+                    "note": "Non-photosynthetic predatory sister lineage to Rhodophyta.",
+                    "children": []
+                  },
+                  {
+                    "id": "picozoa",
+                    "clade_name": "Picozoa",
+                    "rank": "phylum",
+                    "is_supergroup": false,
+                    "supergroup": "Archaeplastida",
+                    "wikidata_qid": "Q10640455",
+                    "support_status": "consensus",
+                    "note": "Heterotrophic marine picoplankton closely aligned with Rhodophyta and Rhodelphidia.",
+                    "children": []
+                  },
+                  {
+                    "id": "viridiplantae",
+                    "clade_name": "Viridiplantae",
+                    "rank": "kingdom",
+                    "is_supergroup": false,
+                    "supergroup": "Archaeplastida",
+                    "wikidata_qid": "Q11973077",
+                    "ncbi_taxid": 33090,
+                    "aliases": [
+                      "Chloroplastida"
+                    ],
+                    "common_name": "Green plants",
+                    "support_status": "consensus",
+                    "note": "Chloroplastida is also tracked on Wikidata as Q132150.",
+                    "children": [
+                      {
+                        "id": "chlorophyta",
+                        "clade_name": "Chlorophyta",
+                        "rank": "phylum",
+                        "is_supergroup": false,
+                        "supergroup": "Archaeplastida",
+                        "wikidata_qid": "Q264543",
+                        "common_name": "Green algae",
+                        "support_status": "consensus",
+                        "children": []
+                      },
+                      {
+                        "id": "streptophyta",
+                        "clade_name": "Streptophyta",
+                        "rank": "clade",
+                        "is_supergroup": false,
+                        "supergroup": "Archaeplastida",
+                        "wikidata_qid": "Q133527",
+                        "support_status": "consensus",
+                        "children": [
+                          {
+                            "id": "charophyta",
+                            "clade_name": "Charophyta",
+                            "rank": "phylum",
+                            "is_supergroup": false,
+                            "supergroup": "Archaeplastida",
+                            "wikidata_qid": "Q133219",
+                            "support_status": "paraphyletic_grade",
+                            "note": "Paraphyletic grade of streptophyte algae relative to Embryophyta.",
+                            "children": []
+                          },
+                          {
+                            "id": "embryophyta",
+                            "clade_name": "Embryophyta",
+                            "rank": "clade",
+                            "is_supergroup": false,
+                            "supergroup": "Archaeplastida",
+                            "wikidata_qid": "Q192154",
+                            "ncbi_taxid": 3193,
+                            "common_name": "Land plants",
+                            "support_status": "consensus",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "haptista",
+                "clade_name": "Haptista",
+                "rank": "supergroup",
+                "is_supergroup": true,
+                "supergroup": "Haptista",
+                "wikidata_qid": "Q21588562",
+                "support_status": "consensus",
+                "children": [
+                  {
+                    "id": "haptophyta",
+                    "clade_name": "Haptophyta",
+                    "rank": "phylum",
+                    "is_supergroup": false,
+                    "supergroup": "Haptista",
+                    "wikidata_qid": "Q500531",
+                    "ncbi_taxid": 2830,
+                    "aliases": [
+                      "Prymnesiophyta"
+                    ],
+                    "common_name": "Haptophytes",
+                    "support_status": "consensus",
+                    "children": []
+                  },
+                  {
+                    "id": "centroplasthelida",
+                    "clade_name": "Centroplasthelida",
+                    "rank": "phylum",
+                    "is_supergroup": false,
+                    "supergroup": "Haptista",
+                    "wikidata_qid": "Q1185812",
+                    "aliases": [
+                      "Centrohelida"
+                    ],
+                    "common_name": "Centrohelids",
+                    "support_status": "consensus",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "pancryptista",
+                "clade_name": "Pancryptista",
+                "rank": "backbone_clade",
+                "is_supergroup": false,
+                "supergroup": null,
+                "wikidata_qid": "Q113654464",
+                "support_status": "consensus",
+                "children": [
+                  {
+                    "id": "cryptista",
+                    "clade_name": "Cryptista",
+                    "rank": "supergroup",
+                    "is_supergroup": true,
+                    "supergroup": "Cryptista",
+                    "wikidata_qid": "Q11299399",
+                    "support_status": "consensus",
+                    "children": [
+                      {
+                        "id": "cryptophyta",
+                        "clade_name": "Cryptophyta",
+                        "rank": "phylum",
+                        "is_supergroup": false,
+                        "supergroup": "Cryptista",
+                        "wikidata_qid": "Q18668642",
+                        "ncbi_taxid": 3027,
+                        "common_name": "Cryptomonads",
+                        "support_status": "consensus",
+                        "note": "NCBI/UniProt TaxID 3027 is indexed under Cryptophyceae.",
+                        "children": []
+                      },
+                      {
+                        "id": "kathablepharida",
+                        "clade_name": "Kathablepharida",
+                        "rank": "phylum",
+                        "is_supergroup": false,
+                        "supergroup": "Cryptista",
+                        "aliases": [
+                          "Katablepharidophyta",
+                          "Katablepharida"
+                        ],
+                        "support_status": "consensus",
+                        "children": []
+                      },
+                      {
+                        "id": "palpitomonas",
+                        "clade_name": "Palpitomonas",
+                        "rank": "genus",
+                        "is_supergroup": false,
+                        "supergroup": "Cryptista",
+                        "aliases": [
+                          "Palpitomonas bilix"
+                        ],
+                        "support_status": "consensus",
+                        "note": "Species-level Palpitomonas bilix is tracked on Wikidata as Q65072929.",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "microheliella-maris",
+                    "clade_name": "Microheliella maris",
+                    "rank": "species",
+                    "is_supergroup": false,
+                    "supergroup": null,
+                    "wikidata_qid": "Q64895907",
+                    "support_status": "consensus",
+                    "note": "Sister lineage to Cryptista forming Pancryptista.",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

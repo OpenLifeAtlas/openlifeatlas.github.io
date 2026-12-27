@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "title": "OpenLifeAtlas Portal Registry",
+  "description": "Declarative list of federated genome and domain portals. Add any Tier 1, Tier 1.5, or Tier 2 portal hosted anywhere by appending an entry below. Set manifest_url to any CORS-accessible HTTPS endpoint; snapshot_path provides an offline or CORS-free fallback.",
+  "updated_at": "2026-12-27",
+  "tree_url": "data/tree.json",
+  "support_url": "https://kamounlab.dreamhosters.com/nlr-patents/support.html",
+  "repository_url": "https://github.com/OpenLifeAtlas",
+  "portals": [
+    {
+      "id": "openplants",
+      "name": "OpenPlants",
+      "tier": 1,
+      "role": "founding",
+      "clade_label": "Land plants",
+      "taxon_rank": "Clade Embryophyta",
+      "supergroup": "Archaeplastida",
+      "clade_name": "Embryophyta",
+      "accent_key": "plants",
+      "icon": "assets/open-plants.png",
+      "host_kind": "github-pages",
+      "manifest_url": "https://openlifeatlas.github.io/openplants/manifest.json",
+      "snapshot_path": "data/manifests/openplants.manifest.json",
+      "summary": "Land plant assemblies reconciled across NCBI Datasets and PubPlant, feeding directly into NLR receptor curation.",
+      "featured_link_note": "Bridges to OpenPlantNLR",
+      "stats_display": [
+        { "label": "NCBI assemblies", "path": "counts.ncbi_assemblies" },
+        { "label": "Distinct species", "path": "counts.ncbi_distinct_species" },
+        { "label": "RefSeq assemblies", "path": "counts.ncbi_refseq_assemblies" },
+        { "label": "NLR candidates", "path": "counts.refseq_nlr_candidate_proteins" }
+      ],
+      "external_url": "https://openlifeatlas.github.io/openplants/"
+    },
+    {
+      "id": "openfungi",
+      "name": "OpenFungi",
+      "tier": 1,
+      "role": "founding",
+      "clade_label": "True fungi",
+      "taxon_rank": "Kingdom Fungi",
+      "supergroup": "Amorphea",
+      "clade_name": "Fungi",
+      "accent_key": "fungi",
+      "icon": "assets/open-fungi.png",
+      "host_kind": "github-pages",
+      "manifest_url": "https://openlifeatlas.github.io/openfungi/manifest.json",
+      "snapshot_path": "data/manifests/openfungi.manifest.json",
+      "summary": "Ascomycetes, basidiomycetes, and early-diverging fungi linking plant and animal disease biology with symbiosis.",
+      "featured_link_note": "Connects plants and mammals",
+      "stats_display": [
+        { "label": "Assemblies", "path": "counts.assemblies" },
+        { "label": "Species", "path": "counts.species" },
+        { "label": "RefSeq total", "path": "refseq.total_ncbi_refseq_assemblies" },
+        { "label": "Complete genomes", "path": "counts.complete_genomes" }
+      ],
+      "external_url": "https://openlifeatlas.github.io/openfungi/"
+    },
+    {
+      "id": "openoomycetes",
+      "name": "OpenOomycetes",
+      "tier": 1,
+      "role": "founding",
+      "clade_label": "Water molds & mildews",
+      "taxon_rank": "Class Oomycota",
+      "supergroup": "TSAR",
+      "clade_name": "Oomycota",
+      "accent_key": "oomycetes",
+      "icon": "assets/open-oomycetes.png",
+      "host_kind": "github-pages",
+      "manifest_url": "https://openlifeatlas.github.io/openoomycetes/manifest.json",
+      "snapshot_path": "data/manifests/openoomycetes.manifest.json",
+      "summary": "Phytophthora, downy mildews, Pythium, and Albugo curated cleanly apart from fungi under Stramenopiles.",
+      "featured_link_note": "Fastest v1 proof-of-concept",
+      "stats_display": [
+        { "label": "Assemblies", "path": "counts.assemblies" },
+        { "label": "Species", "path": "counts.species" },
+        { "label": "RefSeq assemblies", "path": "counts.refseq_assemblies" },
+        { "label": "Effector proteins", "path": "refseq.effector_annotated_proteins" }
+      ],
+      "external_url": "https://openlifeatlas.github.io/openoomycetes/"
+    },
+    {
+      "id": "openmammals",
+      "name": "OpenMammals",
+      "tier": 1,
+      "role": "founding",
+      "clade_label": "Mammals",
+      "taxon_rank": "Class Mammalia",
+      "supergroup": "Amorphea",
+      "clade_name": "Mammalia",
+      "accent_key": "mammals",
+      "icon": "assets/open-mammals.png",
+      "host_kind": "github-pages",
+      "manifest_url": "https://openlifeatlas.github.io/openmammals/manifest.json",
+      "snapshot_path": "data/manifests/openmammals.manifest.json",
+      "summary": "Pragmatic animal launch slice reconciling NCBI RefSeq with Zoonomia, DNA Zoo, GenomeArk/VGP, Bat1K, and NGDC GWH.",
+      "featured_link_note": "Chromosome-level v1 animal slice",
+      "stats_display": [
+        { "label": "Canonical NCBI", "path": "counts.ncbi_canonical_assemblies" },
+        { "label": "Distinct species", "path": "counts.total_distinct_species" },
+        { "label": "RefSeq assemblies", "path": "counts.ncbi_refseq_assemblies" },
+        { "label": "Immune candidates", "path": "counts.refseq_immune_candidate_proteins" }
+      ],
+      "external_url": "https://openlifeatlas.github.io/openmammals/"
+    },
+    {
+      "id": "openplantnlr",
+      "name": "OpenPlantNLR",
+      "tier": 2,
+      "role": "flagship",
+      "clade_label": "Plant NLR receptors",
+      "taxon_rank": "Specialized domain",
+      "supergroup": "Archaeplastida",
+      "clade_name": "Embryophyta",
+      "accent_key": "nlr",
+      "icon": "assets/open-plant-nlr.png",
+      "host_kind": "external-domain",
+      "manifest_url": "https://openplantnlr.org/manifest.json",
+      "snapshot_path": "data/manifests/openplantnlr.manifest.json",
+      "summary": "Living-evidence blueprint combining PlantNLRpreprints, PlantNLRpedia, and the experimentally validated RefPlantNLR core.",
+      "featured_link_note": "Independent domain host",
+      "stats_display": [],
+      "external_url": "https://openplantnlr.org"
+    }
+  ],
+  "planned_modules": [
+    {
+      "id": "open-fungal-effectors",
+      "name": "OpenFungalEffectors",
+      "tier": 2,
+      "status": "alpha",
+      "supergroup": "Amorphea",
+      "clade_name": "Fungi",
+      "parent_portals": ["openfungi"],
+      "description": "Living-evidence atlas for fungal effector proteins across plant pathogens and symbionts."
+    },
+    {
+      "id": "open-rxlr-effectors",
+      "name": "OpenRXLReffectors",
+      "tier": 2,
+      "status": "live",
+      "supergroup": "TSAR",
+      "clade_name": "Oomycota",
+      "parent_portals": ["openoomycetes"],
+      "external_url": "https://kamounlab.dreamhosters.com/openrxlreffectors/index.html",
+      "description": "Zero-paywall atlas for oomycete RXLR effector biology linking preprints, literature, and RefRXLR."
+    },
+    {
+      "id": "open-tal-effectors",
+      "name": "OpenTALeffectors",
+      "tier": 2,
+      "status": "live",
+      "supergroup": null,
+      "clade_name": "Xanthomonas (Bacteria)",
+      "parent_portals": [],
+      "external_url": "https://kamounlab.dreamhosters.com/openTALeffectors/",
+      "description": "Specialized living-evidence domain portal for bacterial TAL effectors targeting host plants."
+    },
+    {
+      "id": "open-alveolates",
+      "name": "OpenAlveolates",
+      "tier": 1,
+      "supergroup": "TSAR",
+      "clade_name": "Alveolata",
+      "parent_portals": [],
+      "description": "Open slot for apicomplexans, dinoflagellates, and ciliates."
+    },
+    {
+      "id": "open-diatoms",
+      "name": "OpenDiatoms",
+      "tier": 1,
+      "supergroup": "TSAR",
+      "clade_name": "Bacillariophyta",
+      "parent_portals": [],
+      "description": "Open slot for diatom genomes inside Stramenopiles."
+    }
+  ]
+}

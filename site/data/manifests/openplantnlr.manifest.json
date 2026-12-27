@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "id": "open-plant-nlr",
+  "name": "OpenPlantNLR",
+  "tier": 2,
+  "status": "live",
+  "description": "Living-evidence domain portal for plant NLR immune receptors: Preprint Radar, Living Literature Index, and Validated Reference Core (RefPlantNLR).",
+  "parent_portals": [
+    "open-plants"
+  ],
+  "child_portals": [],
+  "urls": {
+    "home": "https://openplantnlr.org",
+    "repo": "https://github.com/KamounLab/OpenPlantNLR",
+    "api": "https://openplantnlr.org/manifest.json",
+    "search_template": "https://openplantnlr.org/search?q={query}&checksum={checksum}"
+  },
+  "taxonomy": {
+    "supergroup": "Archaeplastida",
+    "clade_name": "Embryophyta",
+    "wikidata_qid": "Q25667"
+  },
+  "pillars": {
+    "preprint_radar": {
+      "enabled": true,
+      "name": "PlantNLRpreprints"
+    },
+    "literature_index": {
+      "enabled": true,
+      "name": "PlantNLRpedia"
+    },
+    "reference_core": {
+      "enabled": true,
+      "name": "RefPlantNLR"
+    }
+  },
+  "release": {
+    "version": "1.0.0",
+    "license_data": "CC-BY-4.0",
+    "license_code": "MIT"
+  }
+}

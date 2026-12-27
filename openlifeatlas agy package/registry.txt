@@ -1,0 +1,7 @@
+# OpenLifeAtlas registry.txt
+# One manifest.json URL per line. Polled nightly via GitHub Actions.
+https://openplants.org/manifest.json
+https://openfungi.org/manifest.json
+https://openoomycetes.org/manifest.json
+https://openanimals.org/manifest.json
+https://openplantnlr.org/manifest.json

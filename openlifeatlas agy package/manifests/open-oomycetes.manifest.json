@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "id": "open-oomycetes",
+  "name": "OpenOomycetes",
+  "tier": 1,
+  "status": "alpha",
+  "description": "Species-level genome assemblies, annotation completeness, and effector links across Stramenopile oomycetes.",
+  "parent_portals": [
+    "openlifeatlas"
+  ],
+  "child_portals": [
+    "open-effectors"
+  ],
+  "urls": {
+    "home": "https://openoomycetes.org",
+    "repo": "https://github.com/KamounLab/OpenOomycetes",
+    "api": "https://openoomycetes.org/manifest.json",
+    "search_template": "https://openoomycetes.org/search?q={query}&taxid={taxid}&checksum={checksum}"
+  },
+  "taxonomy": {
+    "supergroup": "TSAR",
+    "clade_name": "Oomycota",
+    "wikidata_qid": "Q192158",
+    "ncbi_taxid": 4762
+  },
+  "release": {
+    "version": "0.1.0",
+    "license_data": "CC-BY-4.0",
+    "license_code": "MIT"
+  }
+}

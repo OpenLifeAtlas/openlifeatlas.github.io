@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "atlas_id": "openfungi",
+  "title": "OpenFungi",
+  "id": "openfungi",
+  "name": "OpenFungi",
+  "tier": 1,
+  "status": "alpha",
+  "description": "Tier 1 taxonomic genome portal for Fungi (Ascomycota, Basidiomycota, Mucoromycota, Zoopagomycota, Chytridiomycota, Blastocladiomycota, Microsporidia, and early-diverging lineages), built on public NCBI Datasets INSDC/RefSeq assemblies within OpenLifeAtlas.",
+  "version": "2026.12",
+  "updated_at": "2026-12-27",
+  "license": "CC-BY-4.0",
+  "homepage": "https://openlifeatlas.github.io/openfungi/",
+  "repository": "https://github.com/OpenLifeAtlas/openfungi",
+  "data_url": "https://openlifeatlas.github.io/openfungi/data/portal_index.json",
+  "child_portals": [
+    "openeffectors"
+  ],
+  "related_portals": [
+    "openplantnlr"
+  ],
+  "tree_topology": {
+    "path": "tree.json",
+    "version": "1.0.0"
+  },
+  "taxonomy": {
+    "supergroup": "Amorphea",
+    "clade_name": "Fungi",
+    "wikidata_qid": "Q764",
+    "ncbi_taxid": 4751,
+    "lineage_path": [
+      "Eukaryota",
+      "Opimoda",
+      "Podiata",
+      "Amorphea",
+      "Obazoa",
+      "Opisthokonta",
+      "Holomycota",
+      "Fungi"
+    ]
+  },
+  "urls": {
+    "home": "https://openlifeatlas.github.io/openfungi/",
+    "repo": "https://github.com/OpenLifeAtlas/openfungi",
+    "manifest": "https://openlifeatlas.github.io/openfungi/manifest.json",
+    "portal_index": "https://openlifeatlas.github.io/openfungi/data/portal_index.json",
+    "search_template": "https://openlifeatlas.github.io/openfungi/?q={query}&taxid={taxid}&checksum={checksum}"
+  },
+  "pillars": {
+    "literature_index": {
+      "id": "FungiGenomeIndex",
+      "name": "Living Literature Index",
+      "count": 24,
+      "updates_or_errata_count": 6,
+      "human_verified_count": 0,
+      "ai_extracted_count": 24
+    },
+    "reference_core": {
+      "id": "RefFungiGenomes",
+      "name": "Validated Reference Core",
+      "count": 22,
+      "species_count": 22,
+      "assembly_count": 27273,
+      "ncbi_reference_count": 5638,
+      "complete_assembly_count": 812,
+      "type_material_species_count": 1983,
+      "annotated_assembly_count": 6212,
+      "qc_stage1_scored": 22,
+      "qc_stage2_scored": 0,
+      "human_verified_count": 0,
+      "ai_extracted_count": 22
+    }
+  },
+  "counts": {
+    "species": 7638,
+    "genera": 1805,
+    "assemblies": 27273,
+    "ncbi_reference_genomes": 5638,
+    "complete_genomes": 812,
+    "chromosome_genomes": 1726,
+    "type_material_species": 1983,
+    "annotated_assemblies": 6212,
+    "mag_flagged_assemblies": 743,
+    "qc_wave1_target": 832,
+    "qc_stage1_scored": 22,
+    "qc_tier_a": 10,
+    "qc_tier_b": 3,
+    "qc_tier_c": 1,
+    "qc_tier_d": 8,
+    "qc_stage2_scored": 0,
+    "reference_genomes": 22,
+    "literature_papers": 24,
+    "clade_phyla": 20,
+    "clade_classes": 76,
+    "clade_orders": 216,
+    "refseq_assemblies": 22,
+    "refseq_genes": 264887,
+    "refseq_proteins": 256770,
+    "refseq_genes_with_go": 124022
+  },
+  "identifiers_supported": [
+    "wikidata_qid",
+    "ncbi_taxid",
+    "insdc_accession",
+    "sha256_protein",
+    "uniprot",
+    "doi"
+  ],
+  "curation": {
+    "model": "ai-assisted-human-verified",
+    "ai_disclosure": "Metadata ingestion, taxonomy rollups, and candidate literature/reference compilation were assisted by AI workflows using live NCBI Datasets and Crossref APIs. Records carry explicit curation_status flags (ai_extracted vs. human_verified) so curators can review and sign off entries; no accessions, DOIs, or biological claims are fabricated."
+  },
+  "release": {
+    "version": "2026.12",
+    "updated_at": "2026-12-27T15:57:11Z",
+    "license_data": "CC-BY-4.0",
+    "license_code": "MIT"
+  },
+  "qc": {
+    "strategy": "tiered (pilot benchmark -> Wave 1: RefFungiGenomes + Complete Genomes -> Wave 2 pending approval)",
+    "stage1_lineage": "fungi_odb12",
+    "stage1_buscos": 1122,
+    "stage1_tool": "compleasm 0.2.10",
+    "stage1_scored": 22,
+    "stage1_wave1_target": 832,
+    "stage1_pending": 810,
+    "stage1_tiers": {
+      "A_high_quality": 10,
+      "B_usable_draft": 3,
+      "C_high_dup": 1,
+      "D_incomplete": 8
+    },
+    "stage2_lineage": "fungi_odb10",
+    "stage2_buscos": 0,
+    "stage2_scored": 0
+  },
+  "refseq": {
+    "source": "NCBI RefSeq FTP (taxon 4751, Fungi — 22 curated assemblies covering 9/9 RefSeq phyla)",
+    "total_ncbi_refseq_assemblies": 728,
+    "assemblies": 22,
+    "species": 22,
+    "phyla": 9,
+    "ref_core_matches": 19,
+    "genes": 264887,
+    "protein_coding_genes": 250583,
+    "proteins": 256770,
+    "isoforms_extra": 6187,
+    "named_proteins": 64206,
+    "effector_annotated_proteins": 85,
+    "genes_with_go": 124022,
+    "go_term_assignments": 518919,
+    "biotypes": {
+      "protein_coding": 250583,
+      "lncRNA": 7165,
+      "tRNA": 4497,
+      "ncRNA": 1448,
+      "rRNA": 499,
+      "tRNA_pseudogene": 259,
+      "snoRNA": 246,
+      "pseudogene": 137,
+      "snRNA": 28,
+      "misc_RNA": 12,
+      "antisense_RNA": 7,
+      "RNase_P_RNA": 2,
+      "RNase_MRP_RNA": 1,
+      "SRP_RNA": 1,
+      "telomerase_RNA": 1,
+      "transcribed_pseudogene": 1
+    },
+    "checksum_spec": "SHA-256 hex (lowercase) of uppercase amino acid sequence with whitespace and trailing '*' removed."
+  }
+}

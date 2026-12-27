@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlifeatlas.org/schemas/openlifeatlas-manifest.schema.json",
+  "title": "OpenLifeAtlas Manifest",
+  "description": "Schema for OpenLifeAtlas dataset manifests. Placement in tree.json is driven by taxonomy.supergroup and taxonomy.clade_name; taxonomy.wikidata_qid, taxonomy.ncbi_taxid, and taxonomy.lineage_path are optional, with ncbi_taxid kept strictly as an optional cross-reference key for INSDC genome linking.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "atlas_id",
+    "title",
+    "taxonomy",
+    "identifiers_supported"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the OpenLifeAtlas manifest schema."
+    },
+    "atlas_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable lowercase slug identifying the atlas."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Human-readable title of the atlas."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concise summary of the atlas scope and curated entities."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Release version of the atlas dataset."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO 8601 release or update date (YYYY-MM-DD)."
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "description": "SPDX license identifier or license name for the dataset."
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "Primary URL for the atlas portal."
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri",
+      "description": "Source repository URL for the atlas."
+    },
+    "data_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Direct URL to the atlas data bundle or API endpoint."
+    },
+    "doi": {
+      "type": "string",
+      "pattern": "^10\\.[0-9]{4,9}/\\S+$",
+      "description": "Persistent DOI for the atlas release."
+    },
+    "tree_topology": {
+      "type": "object",
+      "description": "Optional reference to the curated eukaryotic display topology file used for placement.",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "default": "tree.json"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "object",
+      "description": "Taxonomic placement metadata. supergroup and clade_name are required and drive placement in tree.json. wikidata_qid, ncbi_taxid, and lineage_path are optional; ncbi_taxid is kept strictly as an optional cross-reference key for INSDC genome linking.",
+      "required": [
+        "supergroup",
+        "clade_name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "supergroup": {
+          "$ref": "#/$defs/supergroup"
+        },
+        "clade_name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Canonical clade name (or recognized alias) in tree.json. Together with supergroup, drives placement in the curated eukaryotic display topology."
+        },
+        "wikidata_qid": {
+          "$ref": "#/$defs/wikidata_qid"
+        },
+        "ncbi_taxid": {
+          "$ref": "#/$defs/ncbi_taxid"
+        },
+        "lineage_path": {
+          "type": "array",
+          "description": "Optional ordered clade lineage path from root to clade_name (for example, [\"Eukaryota\", \"Diaphoretickes\", \"Disparia\", \"Caelestes\"]).",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "identifiers_supported": {
+      "type": "array",
+      "description": "Identifier namespaces supported by this atlas manifest, drawn from wikidata_qid, ncbi_taxid, insdc_accession, sha256_protein, uniprot, doi, and pdb.",
+      "items": {
+        "$ref": "#/$defs/identifier_type"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "default": [
+        "wikidata_qid",
+        "ncbi_taxid",
+        "insdc_accession",
+        "sha256_protein",
+        "uniprot",
+        "doi",
+        "pdb"
+      ]
+    }
+  },
+  "$defs": {
+    "supergroup": {
+      "type": "string",
+      "description": "Curated eukaryotic supergroup in tree.json.",
+      "enum": [
+        "TSAR",
+        "CRuMs",
+        "Disparia",
+        "Amorphea",
+        "Archaeplastida",
+        "Discoba",
+        "Metamonada",
+        "Haptista",
+        "Cryptista"
+      ]
+    },
+    "wikidata_qid": {
+      "type": "string",
+      "pattern": "^Q[1-9][0-9]*$",
+      "description": "Optional Wikidata item identifier (e.g., Q137067810) for taxonomic cross-referencing."
+    },
+    "ncbi_taxid": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional NCBI Taxonomy ID kept strictly as a cross-reference key for INSDC genome linking."
+    },
+    "identifier_type": {
+      "type": "string",
+      "description": "Canonical identifier namespaces supported across OpenLifeAtlas manifests.",
+      "enum": [
+        "wikidata_qid",
+        "ncbi_taxid",
+        "insdc_accession",
+        "sha256_protein",
+        "uniprot",
+        "doi",
+        "pdb"
+      ]
+    }
+  }
+}

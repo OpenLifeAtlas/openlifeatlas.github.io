@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "backbone": "Eukaryota (Wikipedia/Wikidata consensus)",
+  "supergroups": [
+    {
+      "id": "archaeplastida",
+      "name": "Archaeplastida",
+      "portals": [
+        "open-plants"
+      ],
+      "planned": [
+        "open-alga"
+      ]
+    },
+    {
+      "id": "amorphea",
+      "name": "Amorphea",
+      "portals": [
+        "open-fungi",
+        "open-animals"
+      ],
+      "planned": [
+        "open-vertebrates",
+        "open-arthropods"
+      ]
+    },
+    {
+      "id": "tsar",
+      "name": "TSAR",
+      "portals": [
+        "open-oomycetes"
+      ],
+      "planned": [
+        "open-alveolates",
+        "open-rhizaria",
+        "open-diatoms"
+      ]
+    },
+    {
+      "id": "discoba",
+      "name": "Discoba",
+      "portals": [],
+      "planned": [
+        "open-discoba"
+      ]
+    },
+    {
+      "id": "metamonada",
+      "name": "Metamonada",
+      "portals": [],
+      "planned": [
+        "open-metamonada"
+      ]
+    },
+    {
+      "id": "haptista",
+      "name": "Haptista",
+      "portals": [],
+      "planned": [
+        "open-haptista"
+      ]
+    },
+    {
+      "id": "cryptista",
+      "name": "Cryptista",
+      "portals": [],
+      "planned": [
+        "open-cryptista"
+      ]
+    }
+  ]
+}

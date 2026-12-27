@@ -1,0 +1,9 @@
+# OpenLifeAtlas registry.txt
+# One public manifest.json URL per line. External hosts outside GitHub are first-class.
+# Polled nightly by GitHub Actions (or live in-browser when CORS is enabled).
+
+https://openlifeatlas.github.io/openplants/manifest.json
+https://openlifeatlas.github.io/openfungi/manifest.json
+https://openlifeatlas.github.io/openoomycetes/manifest.json
+https://openlifeatlas.github.io/openmammals/manifest.json
+https://openplantnlr.org/manifest.json

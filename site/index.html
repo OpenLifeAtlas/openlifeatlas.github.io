@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenLifeAtlas — Federated Genome Portals to Living Evidence</title>
+  <meta name="description" content="A thin, federated three-tier gateway linking four founding clade genome portals (OpenPlants, OpenFungi, OpenOomycetes, OpenMammals) to curated living-evidence domain portals.">
+  <meta property="og:title" content="OpenLifeAtlas — Every genome leads to living evidence">
+  <meta property="og:description" content="An open three-tier workflow from clade genome portals to curated biological evidence. No paywall. CC-BY-4.0 data. MIT code.">
+  <meta property="og:image" content="assets/og-banner.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenLifeAtlas">
+  <meta name="twitter:description" content="Founding clade genome portals linked to specialized living-evidence domain portals via flat manifests and SHA-256 sequence hashes.">
+  <meta name="twitter:image" content="assets/og-banner.png">
+  <meta name="theme-color" content="#F4F0E6">
+  <link rel="icon" type="image/png" href="assets/open-plants.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,400&family=Vollkorn:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/folio.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="wrap site-nav__inner">
+      <a class="wordmark" href="#top" aria-label="OpenLifeAtlas home">
+        <svg class="wordmark__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="1.4" opacity="0.28"/>
+          <path d="M16 16C16 9.5 11.2 5.5 6.8 6.8" stroke="#2c7a52" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 16C16 9.5 20.8 5.5 25.2 6.8" stroke="#b67a24" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 16C16 22.5 11.2 26.5 6.8 25.2" stroke="#2f7682" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 16C16 22.5 20.8 26.5 25.2 25.2" stroke="#313f5e" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <span>OpenLifeAtlas</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#tiers">Three tiers</a></li>
+          <li><a href="#portals">Portals</a></li>
+          <li><a href="#bridge">Cross-links</a></li>
+          <li><a href="#evidence">Living evidence</a></li>
+          <li><a href="#tree">Tree of life</a></li>
+          <li><a href="#join">Join</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--sm btn--nav" href="#join">Add a portal</a>
+        <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-drawer" id="nav-drawer">
+      <ul>
+        <li><a href="#tiers">Three tiers</a></li>
+        <li><a href="#portals">Portals</a></li>
+        <li><a href="#bridge">Cross-links</a></li>
+        <li><a href="#evidence">Living evidence</a></li>
+        <li><a href="#tree">Tree of life</a></li>
+        <li><a href="#join">Join the atlas</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1>Every genome leads to living evidence.</h1>
+          <p class="hero__lead">From genome portals to curated biology.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#portals">Explore the portals</a>
+            <a class="btn" href="#tiers">See how three tiers work</a>
+          </div>
+          <div class="hero__meta">
+            <span>No paywall</span>
+            <span>Free to use</span>
+            <span>CC-BY-4.0 data</span>
+            <span>MIT code</span>
+          </div>
+        </div>
+
+        <div class="hero__stage">
+          <div class="tree-stage" id="hero-tree-stage">
+            <img
+              class="tree-stage__img plate-art"
+              src="assets/hero-phylogenetic-tree.png"
+              width="1408"
+              height="768"
+              alt="Radial eukaryotic phylogenetic tree linking four founding genome clades around a central DNA double helix"
+              fetchpriority="high"
+            >
+          </div>
+          <div class="tree-stage__pins" id="hero-pins" aria-label="Jump to founding portals">
+            <a class="tree-pin" href="#portal-openplants" data-focus="plants">
+              <span class="tree-pin__swatch" style="background: var(--clade-plants);"></span>
+              <span class="tree-pin__text">
+                <span class="tree-pin__name">OpenPlants</span>
+                <span class="tree-pin__clade">Archaeplastida</span>
+              </span>
+            </a>
+            <a class="tree-pin" href="#portal-openfungi" data-focus="fungi">
+              <span class="tree-pin__swatch" style="background: var(--clade-fungi);"></span>
+              <span class="tree-pin__text">
+                <span class="tree-pin__name">OpenFungi</span>
+                <span class="tree-pin__clade">Amorphea</span>
+              </span>
+            </a>
+            <a class="tree-pin" href="#portal-openoomycetes" data-focus="oomycetes">
+              <span class="tree-pin__swatch" style="background: var(--clade-oomycetes);"></span>
+              <span class="tree-pin__text">
+                <span class="tree-pin__name">OpenOomycetes</span>
+                <span class="tree-pin__clade">TSAR</span>
+              </span>
+            </a>
+            <a class="tree-pin" href="#portal-openmammals" data-focus="mammals">
+              <span class="tree-pin__swatch" style="background: var(--clade-mammals);"></span>
+              <span class="tree-pin__text">
+                <span class="tree-pin__name">OpenMammals</span>
+                <span class="tree-pin__clade">Amorphea</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 1: The Three-Tier Concept -->
+    <section class="band band--moss" id="tiers" aria-labelledby="tiers-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="tiers-heading">One thin root, three clear tiers.</h2>
+          <p>Monolithic biology databases stall as genomes multiply. Separating scale from domain expertise keeps every portal fast, independent, and easy to maintain.</p>
+        </div>
+
+        <div class="tier-folio">
+          <figure class="tier-plate">
+            <div class="tier-plate__stage" id="tier-plate-stage">
+              <img
+                class="plate-art"
+                src="assets/three-tiers-plate.png"
+                width="1408"
+                height="768"
+                alt="Three-tier scientific architecture plate: Tier 0 root phylogenetic tree at top, four Tier 1 clade medallions across the middle, and Tier 2 specialized molecular portals at bottom"
+              >
+              <button class="tier-plate__band" type="button" data-tier="0" data-badge="Tier 0" aria-label="Highlight Tier 0: Root gateway"></button>
+              <button class="tier-plate__band" type="button" data-tier="1" data-badge="Tier 1" aria-label="Highlight Tier 1: Clade genome portals"></button>
+              <button class="tier-plate__band" type="button" data-tier="2" data-badge="Tier 2" aria-label="Highlight Tier 2: Specialized domain portals"></button>
+            </div>
+            <figcaption class="tier-plate__caption">
+              <span class="caption-note">Select a layer on the plate or the tabs beside it to inspect each tier.</span>
+              <span class="caption-note num">Plate I</span>
+            </figcaption>
+          </figure>
+
+          <div class="tier-inspector">
+            <div class="tier-tabs" role="tablist" aria-label="Architecture tiers">
+              <button class="btn btn--sm is-active" type="button" role="tab" aria-selected="true" data-tier-tab="0">Tier 0 Root</button>
+              <button class="btn btn--sm" type="button" role="tab" aria-selected="false" data-tier-tab="1">Tier 1 Clades</button>
+              <button class="btn btn--sm" type="button" role="tab" aria-selected="false" data-tier-tab="2">Tier 2 Domains</button>
+            </div>
+
+            <div class="tier-detail" id="tier-detail" role="tabpanel" aria-live="polite">
+              <span class="tier-detail__kicker">Tier 0</span>
+              <h3>Root gateway</h3>
+              <p>A zero-database front door holding the eukaryotic tree, unified search routing, and nightly manifest summaries.</p>
+              <dl class="tier-detail__list">
+                <div class="tier-detail__row">
+                  <dt>Scope</dt>
+                  <dd>All Eukarya (9 primary supergroups, expandable)</dd>
+                </div>
+                <div class="tier-detail__row">
+                  <dt>Hosting</dt>
+                  <dd>Static site polling public manifest.json URLs</dd>
+                </div>
+                <div class="tier-detail__row">
+                  <dt>Active portals</dt>
+                  <dd>OpenLifeAtlas</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="tier-ledger">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Biological scope</th>
+                <th>Core responsibility</th>
+                <th>Hosting and ownership</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 0</strong></td>
+                <td>All eukaryotes</td>
+                <td>Curated tree topology, global counts, cross-portal search dispatch</td>
+                <td>Single static gateway reading <span class="mono">registry.txt</span></td>
+              </tr>
+              <tr>
+                <td><strong>Tier 1</strong></td>
+                <td>Broad clades and founding taxa</td>
+                <td>Species assemblies, annotation completeness, reference selection, outgoing bridges</td>
+                <td>Independent repos or external domains (four founding portals today)</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2</strong></td>
+                <td>Gene families, traits, or systems</td>
+                <td>Preprints, replication tracking, validated reference proteins, 3D structures</td>
+                <td>Specialist labs anywhere; linked by parent clade and SHA-256 hashes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Four Founding Portals + Flagship Tier 2 -->
+    <section class="band" id="portals" aria-labelledby="portals-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="portals-heading">Founding genome portals.</h2>
+          <p>Each portal runs as its own independent site and repository. OpenLifeAtlas pulls their metadata snapshots together and links straight out.</p>
+        </div>
+
+        <div class="counts-strip" id="counts-strip" aria-label="Aggregate counts across loaded portals">
+          <div class="count-item">
+            <span class="count-item__num" data-metric="assemblies">43,723</span>
+            <span class="count-item__label">Assemblies indexed</span>
+            <span class="count-item__note">Canonical NCBI totals across Tier 1</span>
+          </div>
+          <div class="count-item">
+            <span class="count-item__num" data-metric="species">13,235</span>
+            <span class="count-item__label">Species represented</span>
+            <span class="count-item__note">Plants, fungi, oomycetes, mammals</span>
+          </div>
+          <div class="count-item">
+            <span class="count-item__num" data-metric="proteins">25.7M</span>
+            <span class="count-item__label">RefSeq proteins hashed</span>
+            <span class="count-item__note">SHA-256 sequence join keys</span>
+          </div>
+          <div class="count-item">
+            <span class="count-item__num" data-metric="portals">5</span>
+            <span class="count-item__label">Registered portals</span>
+            <span class="count-item__note">4 Tier 1 and 1 flagship Tier 2</span>
+          </div>
+        </div>
+
+        <div class="portal-grid" id="portal-grid">
+          <!-- Populated dynamically from registry.json + manifests; static fallback rendered by JS -->
+          <noscript>
+            <p>OpenPlants (openlifeatlas.github.io/openplants/), OpenFungi (openlifeatlas.github.io/openfungi/), OpenOomycetes (openlifeatlas.github.io/openoomycetes/), OpenMammals (openlifeatlas.github.io/openmammals/), and OpenPlantNLR (openplantnlr.org). Enable JavaScript for live manifest inspection and the interactive tree.</p>
+          </noscript>
+        </div>
+
+        <article class="spotlight" id="portal-openplantnlr" aria-labelledby="spotlight-heading">
+          <div class="spotlight__art">
+            <img
+              class="plate-art"
+              src="assets/open-plant-nlr.png"
+              width="1024"
+              height="1024"
+              alt="Pentameric plant NLR resistosome ribbon diagram in slate-blue, green, and muted gold"
+              loading="lazy"
+            >
+          </div>
+          <div class="spotlight__body">
+            <span class="spotlight__label">Flagship Tier 2 blueprint, independently hosted</span>
+            <h3 id="spotlight-heading">OpenPlantNLR</h3>
+            <p>Specialized living-evidence curation for plant NLR immune receptors. Every Tier 1 genome portal borrows its three-pillar workflow: early preprint triage, continuously tracked peer-reviewed claims, and validated reference sequences.</p>
+            <div class="spotlight__pillars">
+              <div class="spotlight__pillar">
+                <strong>PlantNLRpreprints</strong>
+                <span>Preprint Radar</span>
+              </div>
+              <div class="spotlight__pillar">
+                <strong>PlantNLRpedia</strong>
+                <span>Living Literature Index</span>
+              </div>
+              <div class="spotlight__pillar">
+                <strong>RefPlantNLR</strong>
+                <span>Validated Reference Core</span>
+              </div>
+            </div>
+            <div class="spotlight__actions">
+              <a class="btn btn--sm" href="https://openplantnlr.org" target="_blank" rel="noopener noreferrer">Open OpenPlantNLR</a>
+              <a class="btn btn--sm btn--ghost" href="https://github.com/KamounLab/OpenPlantNLR" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+              <button class="btn btn--sm btn--ghost" type="button" data-open-manifest="openplantnlr">Inspect manifest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Band 3: Cross-Kingdom Bridge & Federated Search Router -->
+    <section class="band band--deep" id="bridge" aria-labelledby="bridge-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="bridge-heading">One sequence hash connects kingdoms.</h2>
+          <p>Gene names drift across papers and databases. Deterministic identifiers let an effector found in OpenOomycetes link straight to its plant immune receptor in OpenPlantNLR.</p>
+        </div>
+
+        <div class="bridge-controls" role="group" aria-label="Shared join key selector">
+          <button class="btn btn--sm" type="button" aria-pressed="true" data-join-key="sha256_protein">SHA-256 protein checksum</button>
+          <button class="btn btn--sm" type="button" aria-pressed="false" data-join-key="wikidata_qid">Wikidata QID topology</button>
+          <button class="btn btn--sm" type="button" aria-pressed="false" data-join-key="insdc_accession">INSDC accession</button>
+        </div>
+
+        <div class="bridge-layout">
+          <div class="triangle-stage" id="triangle-stage">
+            <svg class="triangle-svg" viewBox="0 0 640 420" fill="none" aria-hidden="true">
+              <path id="edge-oom-plants" d="M174 134 Q320 96 466 134" stroke="oklch(85% 0.072 132)" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+              <path id="edge-plants-nlr" d="M478 168 Q430 250 364 282" stroke="oklch(85% 0.072 132)" stroke-width="2.5" opacity="0.95"/>
+              <path id="edge-oom-nlr" d="M162 168 Q210 250 276 282" stroke="oklch(85% 0.072 132)" stroke-width="2.5" opacity="0.95"/>
+            </svg>
+
+            <div class="triangle-node triangle-node--oomycetes is-lit" data-node="oomycetes">
+              <div class="triangle-node__disc">
+                <img class="plate-art" src="assets/open-oomycetes.png" width="1024" height="1024" alt="" loading="lazy">
+              </div>
+              <div class="triangle-node__caption">
+                <span class="triangle-node__name">OpenOomycetes</span>
+                <span class="triangle-node__role">2,074 effector proteins</span>
+              </div>
+            </div>
+
+            <div class="triangle-node triangle-node--plants is-lit" data-node="plants">
+              <div class="triangle-node__disc">
+                <img class="plate-art" src="assets/open-plants.png" width="1024" height="1024" alt="" loading="lazy">
+              </div>
+              <div class="triangle-node__caption">
+                <span class="triangle-node__name">OpenPlants</span>
+                <span class="triangle-node__role">152,876 NLR candidates</span>
+              </div>
+            </div>
+
+            <div class="triangle-node triangle-node--nlr is-lit" data-node="nlr">
+              <div class="triangle-node__disc">
+                <img class="plate-art" src="assets/open-plant-nlr.png" width="1024" height="1024" alt="" loading="lazy">
+              </div>
+              <div class="triangle-node__caption">
+                <span class="triangle-node__name">OpenPlantNLR</span>
+                <span class="triangle-node__role">Validated resistosomes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bridge-panel" id="bridge-panel" aria-live="polite">
+            <h3 id="bridge-title">Exact protein identity without fragile names</h3>
+            <p id="bridge-desc">Every portal computes the lowercase SHA-256 hex digest of uppercase amino acid sequences (whitespace and trailing stop asterisk removed). Two independent labs studying a pathogen effector and its plant receptor automatically join on the same checksum.</p>
+            <pre class="bridge-panel__code" id="bridge-code">sha256(seq.upper().replace("*", "").strip())
+OpenOomycetes  --&gt; effector_annotated_proteins: 2,074
+OpenPlants     --&gt; refseq_nlr_candidate_proteins: 152,876
+OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
+          </div>
+        </div>
+
+        <div class="router-box">
+          <h3>Try federated search routing</h3>
+          <p>Enter a genus, clade name, Wikidata QID, NCBI TaxID, or protein checksum prefix to dispatch straight to each registered portal using its manifest search template.</p>
+          <form class="router-form" id="router-form">
+            <label class="sr-only" for="router-query">Search term or identifier</label>
+            <input
+              class="router-input"
+              id="router-query"
+              name="q"
+              type="search"
+              placeholder="Try Phytophthora, Q7377, 4762, or a SHA-256 prefix"
+              value="Phytophthora"
+              autocomplete="off"
+            >
+            <button class="btn btn--light" type="submit">Build portal links</button>
+          </form>
+          <div class="router-examples">
+            <span>Examples:</span>
+            <button class="router-chip" type="button" data-sample-query="Phytophthora">Phytophthora</button>
+            <button class="router-chip" type="button" data-sample-query="Q192154">Q192154</button>
+            <button class="router-chip" type="button" data-sample-query="4762">4762</button>
+            <button class="router-chip" type="button" data-sample-query="NRC4">NRC4</button>
+          </div>
+          <div class="router-results" id="router-results" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Three-Pillar Living Evidence Model -->
+    <section class="band" id="evidence" aria-labelledby="evidence-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="evidence-heading">From preprint to gold standard.</h2>
+          <p>Specialized domain portals follow a three-pillar living-evidence workflow pioneered in OpenPlantNLR, keeping raw genomics tethered to fast-moving research. Read more in <a href="https://medium.com/classroom/from-static-pdfs-to-living-evidence-a163c95e3dd4" target="_blank" rel="noopener noreferrer">From static PDFs to living evidence</a>.</p>
+        </div>
+
+        <div class="pillars-grid" id="pillars-grid">
+          <article class="pillar-col">
+            <img
+              class="pillar-col__art plate-art"
+              src="assets/pillar-preprints.png"
+              width="1024"
+              height="1024"
+              alt=""
+              loading="lazy"
+            >
+            <span class="pillar-col__step">First stage</span>
+            <h3>Preprint Radar</h3>
+            <p>Captures new bioRxiv and research preprints automatically, applying AI-assisted claim extraction and early triage months before peer review completes.</p>
+            <div class="pillar-col__counts">
+              <div><span>Flagship example</span><strong class="mono">PlantNLRpreprints</strong></div>
+              <div><span>Update cadence</span><span>Continuous feed</span></div>
+            </div>
+          </article>
+
+          <article class="pillar-col">
+            <img
+              class="pillar-col__art plate-art"
+              src="assets/pillar-literature.png"
+              width="1024"
+              height="1024"
+              alt=""
+              loading="lazy"
+            >
+            <span class="pillar-col__step">Second stage</span>
+            <h3>Living Literature Index</h3>
+            <p>Tracks peer-reviewed genome releases, functional claims, independent replications, and published errata as a continuously updated record.</p>
+            <div class="pillar-col__counts" id="pillar-lit-counts">
+              <div><span>PlantGenomeIndex</span><strong class="num">1,993</strong></div>
+              <div><span>MammalGenomeIndex</span><strong class="num">60</strong></div>
+              <div><span>FungiGenomeIndex</span><strong class="num">24</strong></div>
+              <div><span>OomyceteGenomeIndex</span><strong class="num">8</strong></div>
+            </div>
+          </article>
+
+          <article class="pillar-col">
+            <img
+              class="pillar-col__art plate-art"
+              src="assets/pillar-reference.png"
+              width="1024"
+              height="1024"
+              alt=""
+              loading="lazy"
+            >
+            <span class="pillar-col__step">Third stage</span>
+            <h3>Validated Reference Core</h3>
+            <p>Gold-standard representative assemblies and protein sequences with QC benchmarks, 3D structures, and explicit human sign-off flags.</p>
+            <div class="pillar-col__counts" id="pillar-ref-counts">
+              <div><span>RefMammalGenomes</span><strong class="num">30</strong></div>
+              <div><span>RefPlantGenomes</span><strong class="num">22</strong></div>
+              <div><span>RefFungiGenomes</span><strong class="num">22</strong></div>
+              <div><span>RefOomyceteGenomes</span><strong class="num">8</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <p class="folio-note">
+          <strong>Transparent curation:</strong> Automated pipelines label every AI-assisted extraction with <span class="mono">ai_extracted</span> until domain experts promote it to <span class="mono">human_verified</span>. No accession, DOI, or biological claim is invented; non-INSDC entries stay explicitly tagged as metadata-only.
+        </p>
+      </div>
+    </section>
+
+    <!-- Band 5: Nine Eukaryotic Supergroups -->
+    <section class="band band--clay" id="tree" aria-labelledby="tree-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="tree-heading">Built on modern phylogenomics, not legacy ranks.</h2>
+          <p>Display topology lives in a lightweight, pull-request-maintained <span class="mono">tree.json</span> aligned with Wikipedia and Wikidata across nine primary eukaryotic supergroups. NCBI TaxID stays strictly optional for INSDC genome linking.</p>
+        </div>
+
+        <div class="tree-explorer">
+          <div id="supergroup-map" aria-label="Nine eukaryotic supergroups">
+            <!-- Populated from data/tree.json -->
+          </div>
+
+          <aside class="sg-panel" id="supergroup-detail" aria-live="polite">
+            <div class="sg-panel__head">
+              <h3>Select a supergroup</h3>
+            </div>
+            <p>Inspect real clade lineages, Wikidata QIDs, active portals, and open custodian slots directly from the versioned <span class="mono">tree.json</span> backbone.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Modular Federation / Add Any Portal -->
+    <section class="band" id="join" aria-labelledby="join-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="join-heading">Host your portal anywhere. Join in one line.</h2>
+          <p>Other portals do not need to live on the OpenLifeAtlas GitHub organization. Publish a static <span class="mono">manifest.json</span> on any HTTPS host, then add one URL to the registry.</p>
+        </div>
+
+        <div class="join-grid">
+          <form class="join-form" id="join-form" novalidate>
+            <h3>Preview a new portal module</h3>
+            <p class="caption-note">Test how an external lab portal or Tier 2 module mounts onto OpenLifeAtlas. Previews stay local in your browser until you commit to <span class="mono">registry.json</span>.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="portal-name">Portal name</label>
+                <input id="portal-name" name="name" type="text" placeholder="e.g. OpenDiatoms" required>
+              </div>
+              <div class="field">
+                <label for="portal-tier">Tier</label>
+                <select id="portal-tier" name="tier">
+                  <option value="1">Tier 1 — Clade genome portal</option>
+                  <option value="1.5">Tier 1.5 — Sub-clade portal</option>
+                  <option value="2">Tier 2 — Specialized domain</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="portal-sg">Supergroup</label>
+                <select id="portal-sg" name="supergroup"></select>
+              </div>
+              <div class="field">
+                <label for="portal-clade">Clade name</label>
+                <input id="portal-clade" name="clade_name" type="text" placeholder="e.g. Bacillariophyta" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="portal-url">Portal homepage URL (any host)</label>
+              <input id="portal-url" name="external_url" type="url" placeholder="https://lab.university.edu/opendiatoms/" required>
+            </div>
+
+            <div class="field">
+              <label for="portal-manifest">Public manifest.json URL (optional for preview)</label>
+              <input id="portal-manifest" name="manifest_url" type="url" placeholder="https://lab.university.edu/opendiatoms/manifest.json">
+            </div>
+
+            <div class="field">
+              <label for="portal-desc">Short scope description</label>
+              <textarea id="portal-desc" name="description" placeholder="Diatom genomes, annotation benchmarks, and silica-wall literature index."></textarea>
+            </div>
+
+            <div class="field-error" id="join-error" role="alert"></div>
+
+            <div class="hero__actions">
+              <button class="btn btn--sm" type="submit">Preview on this page</button>
+              <button class="btn btn--sm btn--ghost" type="button" id="reset-previews">Clear local previews</button>
+            </div>
+            <p class="field-help" id="join-status" role="status"></p>
+          </form>
+
+          <div class="contract-panel">
+            <div class="contract-tabs" role="tablist" aria-label="Federation contract views">
+              <button class="btn btn--sm is-active" type="button" role="tab" aria-selected="true" data-contract-tab="registry">registry.txt</button>
+              <button class="btn btn--sm" type="button" role="tab" aria-selected="false" data-contract-tab="manifest">manifest.json</button>
+              <button class="btn btn--sm" type="button" role="tab" aria-selected="false" data-contract-tab="status">Feed status</button>
+            </div>
+
+            <div id="contract-code-wrap">
+              <pre class="code-block" id="contract-code"></pre>
+              <div class="hero__actions" style="margin-top: var(--space-sm);">
+                <button class="btn btn--sm" type="button" id="copy-contract">Copy snippet</button>
+                <a class="btn btn--sm btn--ghost" href="registry.json" target="_blank" rel="noopener noreferrer">Open registry.json</a>
+                <a class="btn btn--sm btn--ghost" href="data/tree.json" target="_blank" rel="noopener noreferrer">Open tree.json</a>
+              </div>
+            </div>
+
+            <div class="status-list" id="contract-status" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>OpenLifeAtlas</h2>
+          <p>An open workflow from genome portals to curated evidence. Flat static files, persistent snapshots, no paywall.</p>
+          <p class="caption-note">Data and manifests under CC-BY-4.0. Gateway code under MIT.</p>
+          <div>
+            <button class="btn btn--sm" type="button" id="copy-share">Copy share post</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Founding Tier 1</h3>
+          <a href="https://openlifeatlas.github.io/openplants/" target="_blank" rel="noopener noreferrer">OpenPlants</a>
+          <a href="https://openlifeatlas.github.io/openfungi/" target="_blank" rel="noopener noreferrer">OpenFungi</a>
+          <a href="https://openlifeatlas.github.io/openoomycetes/" target="_blank" rel="noopener noreferrer">OpenOomycetes</a>
+          <a href="https://openlifeatlas.github.io/openmammals/" target="_blank" rel="noopener noreferrer">OpenMammals</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Tier 2 and topology</h3>
+          <a href="https://openplantnlr.org" target="_blank" rel="noopener noreferrer">OpenPlantNLR</a>
+          <a href="registry.txt" target="_blank" rel="noopener noreferrer">registry.txt</a>
+          <a href="registry.json" target="_blank" rel="noopener noreferrer">registry.json</a>
+          <a href="data/tree.json" target="_blank" rel="noopener noreferrer">tree.json</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Open science</h3>
+          <a href="https://kamounlab.dreamhosters.com/nlr-patents/support.html" target="_blank" rel="noopener noreferrer">Support GetGenome</a>
+          <a href="assets/og-banner.png" target="_blank" rel="noopener noreferrer">Social banner (16:9)</a>
+          <a href="assets/og-square.png" target="_blank" rel="noopener noreferrer">Social card (1:1)</a>
+          <a href="#join">Add a portal</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Snapshot baseline verified 27 December 2026 from each founding portal's manifest.json.</span>
+        <span>OpenLifeAtlas gateway prototype</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Manifest Inspector Modal -->
+  <div class="modal-backdrop" id="manifest-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal__head">
+        <div>
+          <h3 id="modal-title">Manifest</h3>
+          <p class="caption-note" id="modal-subtitle"></p>
+        </div>
+        <button class="btn btn--sm" type="button" id="modal-close" aria-label="Close manifest inspector">Close</button>
+      </div>
+      <pre class="code-block" id="modal-json"></pre>
+      <div class="hero__actions">
+        <button class="btn btn--sm" type="button" id="modal-copy">Copy manifest JSON</button>
+        <a class="btn btn--sm btn--ghost" id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer">Open live URL</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="share-toast" id="share-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/fallback-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
