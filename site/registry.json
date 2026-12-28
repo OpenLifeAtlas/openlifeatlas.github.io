@@ -107,7 +107,7 @@
       "id": "openplantnlr",
       "name": "OpenPlantNLR",
       "tier": 2,
-      "role": "flagship",
+      "role": "domain",
       "clade_label": "Plant NLR receptors",
       "taxon_rank": "Specialized domain",
       "supergroup": "Archaeplastida",
@@ -123,16 +123,20 @@
       "external_url": "https://openplantnlr.org"
     }
   ],
-  "planned_modules": [
+  "tier2_portals": [
     {
       "id": "open-fungal-effectors",
       "name": "OpenFungalEffectors",
       "tier": 2,
-      "status": "alpha",
+      "status": "live",
       "supergroup": "Amorphea",
       "clade_name": "Fungi",
       "parent_portals": ["openfungi"],
-      "description": "Living-evidence atlas for fungal effector proteins across plant pathogens and symbionts."
+      "external_url": "https://kamounlab.dreamhosters.com/openfungaleffectors/index.html",
+      "doi_url": "https://doi.org/10.5281/zenodo.25719734",
+      "accent_key": "fungi",
+      "pillars": ["FungalEffpreprints", "FungalEffpedia", "RefFungalEffector"],
+      "description": "Open atlas for plant-pathogenic fungal effectors: 72 active preprints, 3,351 curated claims, and 1,854 validated effector groups."
     },
     {
       "id": "open-rxlr-effectors",
@@ -143,7 +147,10 @@
       "clade_name": "Oomycota",
       "parent_portals": ["openoomycetes"],
       "external_url": "https://kamounlab.dreamhosters.com/openrxlreffectors/index.html",
-      "description": "Zero-paywall atlas for oomycete RXLR effector biology linking preprints, literature, and RefRXLR."
+      "doi_url": "https://doi.org/10.5281/zenodo.25461855",
+      "accent_key": "oomycetes",
+      "pillars": ["RXLRpreprints", "RXLRpedia", "RefRXLR"],
+      "description": "Open atlas for oomycete RXLR effectors: 11 active preprints, 830 curated claims, and 692 validated effector groups."
     },
     {
       "id": "open-tal-effectors",
@@ -154,8 +161,12 @@
       "clade_name": "Xanthomonas (Bacteria)",
       "parent_portals": [],
       "external_url": "https://kamounlab.dreamhosters.com/openTALeffectors/",
-      "description": "Specialized living-evidence domain portal for bacterial TAL effectors targeting host plants."
-    },
+      "accent_key": "plants",
+      "pillars": ["1,020 records (1989–2026)", "400-RVD decoder", "Biotech archive"],
+      "description": "Curated archive of bacterial TAL effector DNA-binding proteins, repeat-variable diresidue decoding, and biotech essays."
+    }
+  ],
+  "planned_modules": [
     {
       "id": "open-alveolates",
       "name": "OpenAlveolates",

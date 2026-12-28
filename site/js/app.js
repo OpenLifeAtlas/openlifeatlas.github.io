@@ -126,6 +126,16 @@
     return base.concat(state.customPortals);
   }
 
+  function linkedTier2Portals() {
+    const explicit =
+      state.registry && Array.isArray(state.registry.tier2_portals) ? state.registry.tier2_portals : [];
+    const legacy =
+      state.registry && Array.isArray(state.registry.planned_modules)
+        ? state.registry.planned_modules.filter((m) => Number(m.tier) === 2)
+        : [];
+    return explicit.concat(legacy);
+  }
+
   function showToast(msg) {
     const el = document.getElementById("share-toast");
     if (!el) return;
@@ -268,18 +278,14 @@
       chips = allPortals()
         .filter((p) => Number(p.tier) >= 2)
         .map((p) => ({ label: p.name, href: "#portal-" + p.id, open: false, external: false }));
-      if (state.registry && Array.isArray(state.registry.planned_modules)) {
-        state.registry.planned_modules
-          .filter((m) => Number(m.tier) === 2)
-          .forEach((m) =>
-            chips.push({
-              label: m.name,
-              href: m.external_url || null,
-              open: false,
-              external: Boolean(m.external_url),
-            })
-          );
-      }
+      linkedTier2Portals().forEach((m) =>
+        chips.push({
+          label: m.name,
+          href: m.external_url || null,
+          open: false,
+          external: Boolean(m.external_url),
+        })
+      );
     }
 
     const chipHtml = chips
@@ -331,7 +337,9 @@
 
   function renderCountsStrip() {
     const portals = allPortals();
+    const extraTier2 = linkedTier2Portals();
     const tier1 = portals.filter((p) => Number(p.tier) < 2);
+    const tier2Count = portals.filter((p) => Number(p.tier) >= 2).length + extraTier2.length;
 
     let totalAssemblies = 0;
     let totalSpecies = 0;
@@ -358,7 +366,63 @@
     setMetric("assemblies", formatInt(totalAssemblies));
     setMetric("species", formatInt(totalSpecies));
     setMetric("proteins", formatCompact(totalProteins));
-    setMetric("portals", String(portals.length));
+    setMetric("portals", String(portals.length + extraTier2.length));
+
+    const portalNote = document.querySelector('[data-metric-note="portals"]');
+    if (portalNote) {
+      portalNote.textContent = tier1.length + " Tier 1 and " + tier2Count + " Tier 2";
+    }
+  }
+
+  function renderTier2Grid() {
+    const grid = document.getElementById("tier2-grid");
+    if (!grid) return;
+    const items = linkedTier2Portals();
+    if (!items.length) {
+      grid.hidden = true;
+      return;
+    }
+    grid.hidden = false;
+    grid.innerHTML = items
+      .map((m) => {
+        const taxonText = m.supergroup ? m.supergroup + " / " + m.clade_name : m.clade_name || "Specialized domain";
+        const pillarsText = Array.isArray(m.pillars) ? m.pillars.join(", ") : "";
+        return (
+          '<article class="tier2-item" id="portal-' +
+          escapeHtml(m.id) +
+          '" data-accent="' +
+          escapeHtml(m.accent_key || "nlr") +
+          '">' +
+          '<div class="tier2-item__head">' +
+          "<h4>" +
+          escapeHtml(m.name) +
+          "</h4>" +
+          '<span class="tier2-item__taxon">' +
+          escapeHtml(taxonText) +
+          "</span>" +
+          "</div>" +
+          "<div>" +
+          '<p class="tier2-item__desc">' +
+          escapeHtml(m.description || "") +
+          "</p>" +
+          (pillarsText ? '<p class="tier2-item__pillars">' + escapeHtml(pillarsText) + "</p>" : "") +
+          "</div>" +
+          '<div class="tier2-item__foot">' +
+          (m.external_url
+            ? '<a class="btn btn--sm" href="' +
+              escapeHtml(safeUrl(m.external_url)) +
+              '" target="_blank" rel="noopener noreferrer">Open portal</a>'
+            : "") +
+          (m.doi_url
+            ? '<a class="btn btn--sm btn--ghost" href="' +
+              escapeHtml(safeUrl(m.doi_url)) +
+              '" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>'
+            : "") +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
   }
 
   function renderPortalGrid() {
@@ -708,9 +772,12 @@
     });
 
     const portals = allPortals().filter((p) => p.supergroup === name);
-    const planned = (state.registry && state.registry.planned_modules
-      ? state.registry.planned_modules.filter((m) => m.supergroup === name)
-      : []);
+    const extraT2 = linkedTier2Portals().filter((m) => m.supergroup === name);
+    const planned = extraT2.concat(
+      state.registry && state.registry.planned_modules
+        ? state.registry.planned_modules.filter((m) => Number(m.tier) !== 2 && m.supergroup === name)
+        : []
+    );
 
     const items = flattenLineage(node, 0, []);
     const lineageHtml = items
@@ -903,6 +970,7 @@
     renderTierInspector(state.activeTier);
     renderCountsStrip();
     renderPortalGrid();
+    renderTier2Grid();
     renderPillarsCounts();
     renderSupergroupMap();
     renderRouterResults((document.getElementById("router-query") || {}).value || "Phytophthora");

@@ -922,6 +922,77 @@
   gap: var(--space-sm);
 }
 
+/* Companion Tier 2 portals beneath OpenPlantNLR */
+.tier2-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--color-paper-plate);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.tier2-item {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border-left: var(--rule-hair) solid var(--color-rule);
+  min-width: 0;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.tier2-item:first-child {
+  border-left: 0;
+}
+
+.tier2-item:hover {
+  background: color-mix(in oklab, var(--color-paper-plate) 55%, var(--color-paper-2));
+}
+
+.tier2-item__head {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-top: var(--space-xs);
+  border-top: 2px solid var(--clade-color, var(--clade-nlr));
+}
+
+.tier2-item[data-accent="plants"] { --clade-color: var(--clade-plants); }
+.tier2-item[data-accent="fungi"] { --clade-color: var(--clade-fungi); }
+.tier2-item[data-accent="oomycetes"] { --clade-color: var(--clade-oomycetes); }
+.tier2-item[data-accent="mammals"] { --clade-color: var(--clade-mammals); }
+.tier2-item[data-accent="nlr"] { --clade-color: var(--clade-nlr); }
+
+.tier2-item__head h4 {
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.tier2-item__taxon {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.tier2-item__desc {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+.tier2-item__pillars {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  margin-top: var(--space-xs);
+}
+
+.tier2-item__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
 /* Deep green band: Host–Pathogen cross-kingdom bridge */
 .bridge-layout {
   display: grid;
@@ -1652,11 +1723,21 @@
 
 @media (max-width: 48rem) {
   .portal-grid,
+  .tier2-row,
   .pillars-grid,
   .sg-grid,
   .spotlight__pillars,
   .field-row {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tier2-item {
+    border-left: 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .tier2-item:first-child {
+    border-top: 0;
   }
 
   .pillar-col {
