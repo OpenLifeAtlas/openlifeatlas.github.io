@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenLifeAtlas — Federated Genome Portals to Living Evidence</title>
-  <meta name="description" content="A thin, federated three-tier gateway linking four founding clade genome portals (OpenPlants, OpenFungi, OpenOomycetes, OpenMammals) to curated living-evidence domain portals.">
-  <meta property="og:title" content="OpenLifeAtlas — Every genome leads to living evidence">
-  <meta property="og:description" content="An open three-tier workflow from clade genome portals to curated biological evidence. No paywall. CC-BY-4.0 data. MIT code.">
-  <meta property="og:image" content="assets/og-banner.png">
+  <title>OpenLifeAtlas — From genome portals to curated biology</title>
+  <meta name="description" content="Every biology project starts with genome. A federated three-tier gateway linking clade genome portals across all life — eukaryotes, bacteria, archaea, and viruses — to curated living-evidence domain portals. An open-science initiative of GetGenome.">
+  <meta property="og:title" content="OpenLifeAtlas — Every biology project starts with genome.">
+  <meta property="og:description" content="From genome portals to curated biology across eukaryotes, bacteria, archaea, and viruses. An open-science initiative of GetGenome. No paywall. CC-BY-4.0 data. MIT code.">
+  <meta property="og:image" content="assets/brand/og-banner-1200x630.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenLifeAtlas">
-  <meta name="twitter:description" content="Founding clade genome portals linked to specialized living-evidence domain portals via flat manifests and SHA-256 sequence hashes.">
-  <meta name="twitter:image" content="assets/og-banner.png">
-  <meta name="theme-color" content="#F4F0E6">
-  <link rel="icon" type="image/png" href="assets/open-plants.png">
+  <meta name="twitter:description" content="Every biology project starts with genome. From genome portals to curated biology across all life — eukaryotes, bacteria, archaea, and viruses.">
+  <meta name="twitter:image" content="assets/brand/og-banner-1200x630.png">
+  <meta name="theme-color" content="#1F1F47">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/openlifeatlas-icon-color.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,400&family=Vollkorn:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/folio.css">
@@ -26,17 +29,10 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav">
+    <div class="brand-stripe" aria-hidden="true"></div>
     <div class="wrap site-nav__inner">
       <a class="wordmark" href="#top" aria-label="OpenLifeAtlas home">
-        <svg class="wordmark__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="1.4" opacity="0.28"/>
-          <path d="M16 16C16 9.5 11.2 5.5 6.8 6.8" stroke="#2c7a52" stroke-width="2" stroke-linecap="round"/>
-          <path d="M16 16C16 9.5 20.8 5.5 25.2 6.8" stroke="#b67a24" stroke-width="2" stroke-linecap="round"/>
-          <path d="M16 16C16 22.5 11.2 26.5 6.8 25.2" stroke="#2f7682" stroke-width="2" stroke-linecap="round"/>
-          <path d="M16 16C16 22.5 20.8 26.5 25.2 25.2" stroke="#313f5e" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="16" cy="16" r="3" fill="currentColor"/>
-        </svg>
-        <span>OpenLifeAtlas</span>
+        <img class="wordmark__logo" src="assets/brand/openlifeatlas-horizontal-color.svg" alt="OpenLifeAtlas" width="183" height="36">
       </a>
 
       <nav aria-label="Primary navigation">
@@ -46,12 +42,13 @@
           <li><a href="#bridge">Cross-links</a></li>
           <li><a href="#evidence">Living evidence</a></li>
           <li><a href="#tree">Tree of life</a></li>
+          <li><a class="nav-link--accent" href="#getgenome">GetGenome</a></li>
           <li><a href="#join">Join</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn--sm btn--nav" href="#join">Add a portal</a>
+        <a class="btn btn--sm btn--nav btn--primary" href="#join">Add a portal</a>
         <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Toggle menu">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -67,6 +64,7 @@
         <li><a href="#bridge">Cross-links</a></li>
         <li><a href="#evidence">Living evidence</a></li>
         <li><a href="#tree">Tree of life</a></li>
+        <li><a href="#getgenome">GetGenome</a></li>
         <li><a href="#join">Join the atlas</a></li>
       </ul>
     </div>
@@ -77,11 +75,15 @@
     <section class="hero" id="top">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <h1>Every genome leads to living evidence.</h1>
+          <a class="hero__eyebrow" href="#getgenome">
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            An open-science initiative of GetGenome
+          </a>
+          <h1>Every biology project starts with genome.</h1>
           <p class="hero__lead">From genome portals to curated biology.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#portals">Explore the portals</a>
-            <a class="btn" href="#tiers">See how three tiers work</a>
+            <a class="btn" href="#getgenome">About GetGenome</a>
           </div>
           <div class="hero__meta">
             <span>No paywall</span>
@@ -98,7 +100,7 @@
               src="assets/hero-phylogenetic-tree.png"
               width="1408"
               height="768"
-              alt="Radial eukaryotic phylogenetic tree linking four founding genome clades around a central DNA double helix"
+              alt="Radial phylogenetic tree linking founding genome clades around a central DNA double helix"
               fetchpriority="high"
             >
           </div>
@@ -174,11 +176,11 @@
             <div class="tier-detail" id="tier-detail" role="tabpanel" aria-live="polite">
               <span class="tier-detail__kicker">Tier 0</span>
               <h3>Root gateway</h3>
-              <p>A zero-database front door holding the eukaryotic tree, unified search routing, and nightly manifest summaries.</p>
+              <p>A zero-database front door spanning all life — eukaryotes, bacteria, archaea, and viruses — with unified search routing and nightly manifest summaries.</p>
               <dl class="tier-detail__list">
                 <div class="tier-detail__row">
                   <dt>Scope</dt>
-                  <dd>All Eukarya (9 primary supergroups, expandable)</dd>
+                  <dd>All life: Eukaryota (9 supergroups mapped today), Bacteria, Archaea, and Viruses</dd>
                 </div>
                 <div class="tier-detail__row">
                   <dt>Hosting</dt>
@@ -206,7 +208,7 @@
             <tbody>
               <tr>
                 <td><strong>Tier 0</strong></td>
-                <td>All eukaryotes</td>
+                <td>All life (Eukaryota, Bacteria, Archaea, Viruses)</td>
                 <td>Curated tree topology, global counts, cross-portal search dispatch</td>
                 <td>Single static gateway reading <span class="mono">registry.txt</span></td>
               </tr>
@@ -328,9 +330,9 @@
         <div class="bridge-layout">
           <div class="triangle-stage" id="triangle-stage">
             <svg class="triangle-svg" viewBox="0 0 640 420" fill="none" aria-hidden="true">
-              <path id="edge-oom-plants" d="M174 134 Q320 96 466 134" stroke="oklch(85% 0.072 132)" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
-              <path id="edge-plants-nlr" d="M478 168 Q430 250 364 282" stroke="oklch(85% 0.072 132)" stroke-width="2.5" opacity="0.95"/>
-              <path id="edge-oom-nlr" d="M162 168 Q210 250 276 282" stroke="oklch(85% 0.072 132)" stroke-width="2.5" opacity="0.95"/>
+              <path id="edge-oom-plants" d="M174 134 Q320 96 466 134" stroke="#D48863" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+              <path id="edge-plants-nlr" d="M478 168 Q430 250 364 282" stroke="#D48863" stroke-width="2.5" opacity="0.95"/>
+              <path id="edge-oom-nlr" d="M162 168 Q210 250 276 282" stroke="#D48863" stroke-width="2.5" opacity="0.95"/>
             </svg>
 
             <div class="triangle-node triangle-node--oomycetes is-lit" data-node="oomycetes">
@@ -476,25 +478,79 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
       </div>
     </section>
 
-    <!-- Band 5: Nine Eukaryotic Supergroups -->
+    <!-- Band 5: All Life — Eukaryotic Supergroups, Bacteria, Archaea, Viruses -->
     <section class="band band--clay" id="tree" aria-labelledby="tree-heading">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="tree-heading">Built on modern phylogenomics, not legacy ranks.</h2>
-          <p>Display topology lives in a lightweight, pull-request-maintained <span class="mono">tree.json</span> aligned with Wikipedia and Wikidata across nine primary eukaryotic supergroups. NCBI TaxID stays strictly optional for INSDC genome linking.</p>
+          <h2 id="tree-heading">Built for all life.</h2>
+          <p>OpenLifeAtlas is designed to connect genome portals across <strong>Eukaryota</strong>, <strong>Bacteria</strong>, <strong>Archaea</strong>, and <strong>Viruses</strong>. Our current <span class="mono">tree.json</span> v1.0 backbone maps nine primary eukaryotic supergroups aligned with Wikipedia and Wikidata, alongside open custodian slots below for bacterial, archaeal, and viral portals. NCBI TaxID stays strictly optional for INSDC genome linking.</p>
         </div>
 
         <div class="tree-explorer">
-          <div id="supergroup-map" aria-label="Nine eukaryotic supergroups">
-            <!-- Populated from data/tree.json -->
+          <div id="supergroup-map" aria-label="Domains of life and eukaryotic supergroups">
+            <!-- Populated from data/tree.json + Bacteria, Archaea, Viruses slots -->
           </div>
 
           <aside class="sg-panel" id="supergroup-detail" aria-live="polite">
             <div class="sg-panel__head">
-              <h3>Select a supergroup</h3>
+              <h3>Select a supergroup or domain</h3>
             </div>
-            <p>Inspect real clade lineages, Wikidata QIDs, active portals, and open custodian slots directly from the versioned <span class="mono">tree.json</span> backbone.</p>
+            <p>Inspect clade lineages, Wikidata QIDs, active portals, and open custodian slots across Eukaryota, Bacteria, Archaea, and Viruses.</p>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: GetGenome Charitable Parent -->
+    <section class="band gg-band" id="getgenome" aria-labelledby="getgenome-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="getgenome-heading">An open-science initiative of GetGenome.</h2>
+          <p>OpenLifeAtlas is developed as an offshoot of <a href="https://getgenome.net/" target="_blank" rel="noopener noreferrer">GetGenome</a>, directly extending its charitable purposes: supporting the research community, education, and open science worldwide.</p>
+        </div>
+
+        <div class="gg-cobrand">
+          <img src="assets/brand/openlifeatlas-cobrand-getgenome.svg" alt="OpenLifeAtlas — An initiative of GetGenome (Genomics for All, UK Charity 1201069)" width="620" height="114">
+          <span class="gg-charity-badge">UK Registered Charity No. 1201069</span>
+        </div>
+
+        <div class="gg-layout">
+          <div class="gg-mission">
+            <blockquote class="gg-quote">“GetGenome empowers scientists by providing equitable access to genomics technology and genomics-related training and education.”</blockquote>
+            <ul class="gg-list">
+              <li><strong>Supporting the research community:</strong> Independent, federated genome and living-evidence portals across plants, fungi, oomycetes, animals, bacteria, archaea, and viruses.</li>
+              <li><strong>Education and training:</strong> Clear, reproducible workflows and accessible organism maps free for students, educators, and early-career researchers anywhere.</li>
+              <li><strong>Open science with zero paywalls:</strong> Public <span class="mono">manifest.json</span> contracts, <span class="mono">CC-BY-4.0</span> data snapshots, <span class="mono">MIT</span> code, and persistent Zenodo DOIs.</li>
+              <li><strong>Hosted in Norwich, UK:</strong> GetGenome operates from The Sainsbury Laboratory, Norwich Research Park (<a href="mailto:getgenome@tsl.ac.uk">getgenome@tsl.ac.uk</a>).</li>
+            </ul>
+            <div class="gg-actions">
+              <a class="btn btn--primary" href="https://getgenome.net/" target="_blank" rel="noopener noreferrer">Visit GetGenome</a>
+              <a class="btn" href="https://kamounlab.dreamhosters.com/nlr-patents/support.html" target="_blank" rel="noopener noreferrer">Support GetGenome</a>
+            </div>
+          </div>
+
+          <div class="gg-pillars" aria-label="GetGenome four operational pillars mapped to OpenLifeAtlas">
+            <article class="gg-pillar">
+              <span class="gg-pillar__step">Pillar 1 · GetGenome</span>
+              <h4>Deposit</h4>
+              <p>Deposit your organism of interest — and register clade or pathogen genome portals across bacteria, archaea, viruses, and eukaryotes.</p>
+            </article>
+            <article class="gg-pillar">
+              <span class="gg-pillar__step">Pillar 2 · GetGenome</span>
+              <h4>Access</h4>
+              <p>Gain equitable access to genome sequences, training, annotation benchmarks, and curated reference cores with zero paywalls.</p>
+            </article>
+            <article class="gg-pillar">
+              <span class="gg-pillar__step">Pillar 3 · GetGenome</span>
+              <h4>Share</h4>
+              <p>Share findings on open science platforms via flat <span class="mono">manifest.json</span> feeds, versioned Zenodo releases, and living literature indexes.</p>
+            </article>
+            <article class="gg-pillar">
+              <span class="gg-pillar__step">Pillar 4 · GetGenome</span>
+              <h4>Network</h4>
+              <p>Connect with GetGenome alumni, global collaborators, and portal custodians advancing biology together.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -589,8 +645,8 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <h2>OpenLifeAtlas</h2>
-          <p>An open workflow from genome portals to curated evidence. Flat static files, persistent snapshots, no paywall.</p>
+          <img class="footer-logo" src="assets/brand/openlifeatlas-stacked-tagline.svg" alt="OpenLifeAtlas — Every biology project starts with genome." width="290" height="102">
+          <p>From genome portals to curated biology — across eukaryotes, bacteria, archaea, and viruses. An open-science initiative of <a href="https://getgenome.net/" target="_blank" rel="noopener noreferrer">GetGenome</a> (UK Charity No. 1201069).</p>
           <p class="caption-note">Data and manifests under CC-BY-4.0. Gateway code under MIT.</p>
           <div>
             <button class="btn btn--sm" type="button" id="copy-share">Copy share post</button>
@@ -614,12 +670,14 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
         </div>
 
         <div class="footer-col">
-          <h3>Open science and files</h3>
+          <h3>GetGenome &amp; open files</h3>
+          <a href="#getgenome">About GetGenome</a>
+          <a href="https://getgenome.net/" target="_blank" rel="noopener noreferrer">getgenome.net</a>
           <a href="https://kamounlab.dreamhosters.com/nlr-patents/support.html" target="_blank" rel="noopener noreferrer">Support GetGenome</a>
           <a href="registry.txt" target="_blank" rel="noopener noreferrer">registry.txt</a>
           <a href="registry.json" target="_blank" rel="noopener noreferrer">registry.json</a>
           <a href="data/tree.json" target="_blank" rel="noopener noreferrer">tree.json</a>
-          <a href="assets/og-banner.png" target="_blank" rel="noopener noreferrer">Social banner (16:9)</a>
+          <a href="assets/brand/og-banner-1200x630.png" target="_blank" rel="noopener noreferrer">Social banner</a>
         </div>
       </div>
 

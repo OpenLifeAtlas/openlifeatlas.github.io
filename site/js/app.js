@@ -6,10 +6,10 @@
       kicker: "Tier 0",
       title: "Root gateway",
       summary:
-        "A thin, zero-database front door carrying the eukaryotic display tree, cross-kingdom headline counts, and search routing.",
-      scope: "All eukaryotes (9 primary supergroups, expandable)",
+        "A thin, zero-database front door spanning all life — eukaryotes, bacteria, archaea, and viruses — with cross-kingdom counts and search routing.",
+      scope: "All life: Eukaryota (9 supergroups mapped), Bacteria, Archaea, and Viruses",
       hosting: "Single static site polling public manifest.json URLs",
-      curation: "Curated tree.json backbone updated by pull request",
+      curation: "Curated tree.json backbone updated by pull request (expanding beyond Eukaryota)",
       chips: [{ label: "OpenLifeAtlas", href: "#top", open: false }],
     },
     "1": {
@@ -666,7 +666,45 @@
     return groups;
   }
 
+  const OTHER_LIFE_DOMAINS = [
+    {
+      clade_name: "Bacteria",
+      rank: "domain",
+      wikidata_qid: "Q10876",
+      ncbi_taxid: 2,
+      color: "#2D6D7A",
+      support_status: "open custodian slot",
+      note:
+        "Domain Bacteria — global microbial diversity, plant-associated and clinical pathogens, symbionts, and plasmids (closely aligned with GetGenome's bacterial sequencing & GGPlasmidSeq calls). Open custodian slot ready for the first Tier 1 OpenBacteria portal.",
+      children: [],
+    },
+    {
+      clade_name: "Archaea",
+      rank: "domain",
+      wikidata_qid: "Q10872",
+      ncbi_taxid: 2157,
+      color: "#B86E2E",
+      support_status: "open custodian slot",
+      note:
+        "Domain Archaea — extremophiles, marine and soil lineages, Asgard archaea, and foundational evolutionary genomics. Open custodian slot ready for the first Tier 1 OpenArchaea portal.",
+      children: [],
+    },
+    {
+      clade_name: "Viruses",
+      rank: "acellular_realm",
+      wikidata_qid: "Q808",
+      ncbi_taxid: 10239,
+      color: "#9E4868",
+      support_status: "open custodian slot",
+      note:
+        "Viruses & bacteriophages — DNA and RNA viral lineages across ICTV taxonomy and Baltimore classes infecting plants, fungi, animals, bacteria, and archaea. Open custodian slot ready for OpenViruses or specialized phage/virome portals.",
+      children: [],
+    },
+  ];
+
   function findSupergroupNode(tree, name) {
+    const ext = OTHER_LIFE_DOMAINS.find((d) => d.clade_name === name);
+    if (ext) return ext;
     let found = null;
     function walk(node) {
       if (!node || found) return;
@@ -705,9 +743,13 @@
 
     if (selectEl && !selectEl.options.length) {
       const names = state.tree.supergroups || [];
-      selectEl.innerHTML = names
-        .map((n) => '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + "</option>")
-        .join("");
+      selectEl.innerHTML =
+        '<optgroup label="Eukaryota (9 supergroups in tree.json v1.0)">' +
+        names.map((n) => '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + "</option>").join("") +
+        "</optgroup>" +
+        '<optgroup label="Additional domains of life &amp; viruses">' +
+        OTHER_LIFE_DOMAINS.map((d) => '<option value="' + escapeHtml(d.clade_name) + '">' + escapeHtml(d.clade_name) + "</option>").join("") +
+        "</optgroup>";
       selectEl.value = "TSAR";
     }
 
@@ -753,9 +795,40 @@
       );
     };
 
+    const domainBtns = OTHER_LIFE_DOMAINS.map((d) => {
+      const matching = portals.filter((p) => p.supergroup === d.clade_name);
+      const isActive = state.activeSupergroup === d.clade_name;
+      const label = matching.length ? matching.map((p) => p.name).join(", ") : "Open custodian slot";
+      return (
+        '<button class="sg-btn sg-btn--domain' +
+        (isActive ? " is-active" : "") +
+        '" type="button" data-sg="' +
+        escapeHtml(d.clade_name) +
+        '">' +
+        '<span class="sg-btn__name"><span class="domain-dot" style="background:' +
+        escapeHtml(d.color) +
+        ';"></span>' +
+        escapeHtml(d.clade_name) +
+        "</span>" +
+        '<span class="sg-btn__meta">' +
+        escapeHtml(d.wikidata_qid + " · ncbi:" + d.ncbi_taxid) +
+        "</span>" +
+        '<span class="sg-btn__portals">' +
+        escapeHtml(label) +
+        "</span>" +
+        "</button>"
+      );
+    }).join("");
+
     mapEl.innerHTML =
-      renderGroup("Opimoda branch (3 supergroups)", groups.Opimoda) +
-      renderGroup("Diphoda branch (6 supergroups)", groups.Diphoda);
+      renderGroup("Eukaryota — Opimoda branch (3 supergroups)", groups.Opimoda) +
+      renderGroup("Eukaryota — Diphoda branch (6 supergroups)", groups.Diphoda) +
+      '<div class="backbone-group">' +
+      '<div class="backbone-group__title">Bacteria, Archaea &amp; Viruses (all-life expansion slots)</div>' +
+      '<div class="sg-grid">' +
+      domainBtns +
+      "</div>" +
+      "</div>";
 
     renderSupergroupDetail(state.activeSupergroup);
   }
@@ -833,8 +906,8 @@
       escapeHtml(
         node.note ||
           (portals.length
-            ? "Active supergroup anchored in the current OpenLifeAtlas release. Status: " + (node.support_status || "consensus") + "."
-            : "Reserved eukaryotic supergroup awaiting community custodians. Any lab can claim a clade here by publishing a static manifest.json.")
+            ? "Active clade anchored in the current OpenLifeAtlas release. Status: " + (node.support_status || "consensus") + "."
+            : "Reserved clade awaiting community custodians. Any lab can claim a portal here by publishing a static manifest.json.")
       ) +
       "</p>" +
       '<div class="tier-chips">' +
@@ -1183,14 +1256,14 @@
     if (copyShare) {
       copyShare.addEventListener("click", async () => {
         const text =
-          "Introducing OpenLifeAtlas — a three-tier open workflow from clade genome portals " +
-          "(OpenPlants, OpenFungi, OpenOomycetes, OpenMammals) to curated living-evidence domain portals " +
-          "(OpenPlantNLR and beyond). No paywall. Free to use. Flat manifest.json feeds, CC-BY-4.0 / MIT.";
+          "OpenLifeAtlas — Every biology project starts with genome. From genome portals to curated biology " +
+          "across eukaryotes, bacteria, archaea, and viruses. An open-science initiative of GetGenome " +
+          "(getgenome.net). No paywall. CC-BY-4.0 data / MIT code.";
         try {
           await navigator.clipboard.writeText(text);
           showToast("Share post copied");
         } catch (_) {
-          showToast("Share post ready in assets/og-banner.png");
+          showToast("Share banner ready in assets/brand/og-banner-1200x630.png");
         }
       });
     }

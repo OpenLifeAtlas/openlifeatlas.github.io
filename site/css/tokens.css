@@ -1,66 +1,89 @@
-/* Hallmark · theme: Garden (Natural History Folio) · genre: editorial · posture: committed · deal: user-selected Option 1 */
-/* Critique: Warm archival oat ground with botanical ink and four clade pigments drawn directly from existing scientific plates; zero card-in-card, zero tracked-caps eyebrows, zero pure greys. */
-/* Waived: 64 — subtle tabular mono retained strictly for machine identifiers (SHA-256 hashes, Wikidata QIDs, NCBI TaxIDs, JSON schema snippets) requested by the federated manifest specification. */
+/* OpenLifeAtlas Brand Tokens — Concept A (Atlas Ribbon Globe) · GetGenome Family */
+/* Palette & typography synchronized with OpenLifeAtlas logos and brand/design-tokens.css */
 
 :root {
-  /* Archival paper and deep botanical ink (OKLCH, hue cast 90–152) */
-  --color-paper: oklch(95.8% 0.022 90);
-  --color-paper-2: oklch(92.8% 0.026 90);
-  --color-paper-3: oklch(89.5% 0.030 88);
-  --color-paper-plate: oklch(98.2% 0.010 92);
+  /* Core GetGenome-family palette */
+  --ola-indigo: #1F1F47;
+  --ola-indigo-deep: #141432;
+  --ola-violet: #4B2B7B;
+  --ola-violet-bright: #9B7EC8;
+  --ola-plum: #6F3374;
+  --ola-plum-bright: #B584C2;
+  --ola-berry: #9E4868;
+  --ola-berry-bright: #D4889F;
+  --ola-coral: #BC6055;
+  --ola-apricot: #D48863;
+  --ola-lavender: #8467A0;
+  --ola-blush: #C97D82;
 
-  --color-ink: oklch(22% 0.046 152);
-  --color-ink-2: oklch(32% 0.042 150);
-  --color-muted: oklch(45% 0.030 144);
-  --color-ink-inverse: oklch(95.5% 0.020 90);
-  --color-ink-inverse-muted: oklch(82% 0.028 118);
+  /* Surfaces & accessible ink */
+  --color-paper: #FFFFFF;
+  --color-paper-2: #F7F6FA;
+  --color-paper-3: #EFECF5;
+  --color-paper-plate: #FFFFFF;
 
-  --color-rule: oklch(82.5% 0.022 108);
-  --color-rule-2: oklch(66% 0.038 136);
-  --color-rule-inverse: oklch(36% 0.038 148);
+  --color-ink: #1F1F47;
+  --color-ink-2: #333056;
+  --color-muted: #5E5A78;
+  --color-ink-inverse: #FFFFFF;
+  --color-ink-inverse-muted: #C8C2DF;
 
-  /* Signal accent (chlorophyll leaf green) */
-  --color-accent: oklch(45% 0.125 148);
-  --color-accent-hover: oklch(38% 0.120 148);
-  --color-accent-2: oklch(85% 0.072 132);
-  --color-accent-ink: oklch(97.5% 0.012 95);
-  --color-focus: oklch(45% 0.145 148);
+  --color-rule: #E2DFEC;
+  --color-rule-2: #C8C1DC;
+  --color-rule-inverse: #484575;
+
+  /* Signal accent (Imperial Plum primary, Royal Violet hover, Warm Apricot on dark) */
+  --color-accent: #6F3374;
+  --color-accent-hover: #4B2B7B;
+  --color-accent-2: #D48863;
+  --color-accent-ink: #FFFFFF;
+  --color-focus: #4B2B7B;
+
+  /* Signature gradients */
+  --ola-grad-warm: linear-gradient(135deg, #D48863 0%, #BC6055 52%, #9E4868 100%);
+  --ola-grad-cool: linear-gradient(135deg, #1F1F47 0%, #4B2B7B 52%, #6F3374 100%);
+  --ola-grad-spectrum: linear-gradient(90deg, #D48863 0%, #BC6055 28%, #9E4868 54%, #6F3374 78%, #1F1F47 100%);
 
   /* Full-bleed wash bands */
-  --tint-moss: oklch(46% 0.110 146 / 0.09);
-  --tint-clay: oklch(56% 0.110 56 / 0.09);
-  --color-band-deep: oklch(23% 0.046 154);
+  --tint-moss: #F5F3FA;
+  --tint-clay: #FAF4F3;
+  --color-band-deep: #1F1F47;
 
-  /* Four founding clade pigments + Tier 2 gold (matched to existing line-art plates) */
-  --clade-plants: oklch(45% 0.120 152);
-  --clade-plants-soft: oklch(45% 0.120 152 / 0.10);
-  --clade-fungi: oklch(54% 0.125 68);
-  --clade-fungi-soft: oklch(54% 0.125 68 / 0.11);
-  --clade-oomycetes: oklch(47% 0.088 212);
-  --clade-oomycetes-soft: oklch(47% 0.088 212 / 0.11);
-  --clade-mammals: oklch(37% 0.068 258);
-  --clade-mammals-soft: oklch(37% 0.068 258 / 0.10);
-  --clade-nlr: oklch(56% 0.118 82);
-  --clade-nlr-soft: oklch(56% 0.118 82 / 0.12);
+  /* Five federated sub-portal clade pigments (matched to brand book) */
+  --clade-plants: #2E7052;
+  --clade-plants-soft: rgba(46, 112, 82, 0.10);
+  --clade-fungi: #B86E2E;
+  --clade-fungi-soft: rgba(184, 110, 46, 0.10);
+  --clade-oomycetes: #2D6D7A;
+  --clade-oomycetes-soft: rgba(45, 109, 122, 0.10);
+  --clade-mammals: #3E4A7D;
+  --clade-mammals-soft: rgba(62, 74, 125, 0.10);
+  --clade-nlr: #8B4D6F;
+  --clade-nlr-soft: rgba(139, 77, 111, 0.10);
 
-  /* Typography */
-  --font-display: "Vollkorn", ui-serif, Georgia, serif;
-  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-outlier: "Newsreader", ui-serif, Georgia, serif;
+  /* Domain pigments for non-eukaryotic life */
+  --domain-bacteria: #2D6D7A;
+  --domain-archaea: #B86E2E;
+  --domain-viruses: #9E4868;
+
+  /* Typography — matches GetGenome & OpenLifeAtlas wordmark */
+  --font-display: "Helvetica Neue", "Avenir Next", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", "Avenir Next", system-ui, -apple-system, Arial, sans-serif;
+  --font-outlier: "Helvetica Neue", "Avenir Next", system-ui, Arial, sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --tracking-display: -0.014em;
+  --tracking-display: -0.022em;
   --display-weight: 600;
 
-  /* Fluid type scale (1.25 ratio from 16px body) */
+  /* Fluid type scale */
   --text-xs: 0.8125rem;
   --text-sm: 0.9125rem;
   --text-base: 1rem;
   --text-md: 1.125rem;
   --text-lg: 1.375rem;
   --text-xl: clamp(1.6rem, 2.3vw, 2.15rem);
-  --text-2xl: clamp(2rem, 3.6vw, 3.1rem);
-  --text-display: clamp(2.55rem, 4.7vw, 4.35rem);
+  --text-2xl: clamp(2rem, 3.4vw, 2.9rem);
+  --text-display: clamp(2.45rem, 4.4vw, 4.0rem);
 
   /* Spacing scale */
   --space-3xs: 2px;
@@ -80,7 +103,7 @@
   --nav-h: 72px;
 
   /* Surfaces & radii */
-  --radius-card: 4px;
+  --radius-card: 10px;
   --radius-pill: 999px;
   --rule-hair: 1px;
   --shadow-none: none;

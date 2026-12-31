@@ -52,4 +52,4 @@ Upload or commit the contents of `site/` to a GitHub repository (or a `docs/` fo
 
 - Data & manifests: **CC-BY-4.0**
 - Code: **MIT**
-- Support open genomics: [GetGenome](https://kamounlab.dreamhosters.com/nlr-patents/support.html)
+- Support GetGenome (parent charity): [getgenome.net](https://getgenome.net/) · [Support page](https://kamounlab.dreamhosters.com/nlr-patents/support.html)

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": {
+    "name": "OpenLifeAtlas",
+    "tagline": "Every biology project starts with genome.",
+    "positioning": "From genome portals to curated biology.",
+    "scope": "All life: Eukaryota, Bacteria, Archaea, and Viruses",
+    "parent": "GetGenome (Registered Charity in England & Wales No. 1201069)",
+    "parentUrl": "https://getgenome.net/",
+    "primaryConcept": "Concept A \u2014 Atlas Ribbon Globe (SELECTED)",
+    "purpose": "Supporting the research community, education, and open science through federated genome portals across all domains of life and viruses."
+  },
+  "color": {
+    "brand": {
+      "midnight-indigo": {
+        "name": "Midnight Indigo",
+        "hex": "#1F1F47",
+        "rgb": "31, 31, 71",
+        "cmyk": "56, 56, 0, 72",
+        "oklch": "oklch(26.4% 0.073 280)",
+        "role": "Primary anchor, overlap core, 'Open' wordmark, dark backgrounds",
+        "contrast_on_white": 15.61,
+        "contrast_on_indigo": 1.0
+      },
+      "royal-violet": {
+        "name": "Royal Violet",
+        "hex": "#4B2B7B",
+        "rgb": "75, 43, 123",
+        "cmyk": "39, 65, 0, 52",
+        "oklch": "oklch(37.4% 0.130 298)",
+        "role": "Cool ribbon core, diamond marker, interactive states",
+        "contrast_on_white": 10.88,
+        "contrast_on_indigo": 1.44
+      },
+      "imperial-plum": {
+        "name": "Imperial Plum",
+        "hex": "#6F3374",
+        "rgb": "111, 51, 116",
+        "cmyk": "4, 56, 0, 55",
+        "oklch": "oklch(42.8% 0.123 324)",
+        "role": "'LifeAtlas' wordmark, ribbon tail, primary brand accent",
+        "contrast_on_white": 8.74,
+        "contrast_on_indigo": 1.79
+      },
+      "berry-rose": {
+        "name": "Berry Rose",
+        "hex": "#9E4868",
+        "rgb": "158, 72, 104",
+        "cmyk": "0, 54, 34, 38",
+        "oklch": "oklch(52.1% 0.119 359)",
+        "role": "Tagline ('EVERY BIOLOGY PROJECT STARTS WITH GENOME'), warm-cool bridge, highlights",
+        "contrast_on_white": 5.86,
+        "contrast_on_indigo": 2.66
+      },
+      "terracotta-coral": {
+        "name": "Terracotta Coral",
+        "hex": "#BC6055",
+        "rgb": "188, 96, 85",
+        "cmyk": "0, 49, 55, 26",
+        "oklch": "oklch(59.6% 0.121 28)",
+        "role": "Warm ribbon midtone, community & energy accent",
+        "contrast_on_white": 4.25,
+        "contrast_on_indigo": 3.67
+      },
+      "warm-apricot": {
+        "name": "Warm Apricot",
+        "hex": "#D48863",
+        "rgb": "212, 136, 99",
+        "cmyk": "0, 36, 53, 17",
+        "oklch": "oklch(69.7% 0.107 46)",
+        "role": "Warm ribbon highlight, oval marker, optimistic accent",
+        "contrast_on_white": 2.8,
+        "contrast_on_indigo": 5.58
+      },
+      "soft-lavender": {
+        "name": "Soft Lavender",
+        "hex": "#8467A0",
+        "rgb": "132, 103, 160",
+        "cmyk": "17, 36, 0, 37",
+        "oklch": "oklch(56.5% 0.092 307)",
+        "role": "Translucent cool capsule tint, subtle UI borders",
+        "contrast_on_white": 4.74,
+        "contrast_on_indigo": 3.29
+      },
+      "soft-blush": {
+        "name": "Soft Blush",
+        "hex": "#C97D82",
+        "rgb": "201, 125, 130",
+        "cmyk": "0, 38, 35, 21",
+        "oklch": "oklch(67.1% 0.095 16)",
+        "role": "Translucent warm capsule tint, secondary washes",
+        "contrast_on_white": 3.12,
+        "contrast_on_indigo": 5.01
+      },
+      "gallery-paper": {
+        "name": "Gallery Paper",
+        "hex": "#F7F6FA",
+        "rgb": "247, 246, 250",
+        "cmyk": "1, 2, 0, 2",
+        "oklch": "oklch(97.5% 0.005 298)",
+        "role": "Light UI canvas, subtle section banding",
+        "contrast_on_white": 1.08,
+        "contrast_on_indigo": 14.51
+      },
+      "hairline-lilac": {
+        "name": "Hairline Lilac",
+        "hex": "#E2DFEC",
+        "rgb": "226, 223, 236",
+        "cmyk": "4, 6, 0, 7",
+        "oklch": "oklch(91.0% 0.018 297)",
+        "role": "Dividers, borders, co-branding rule",
+        "contrast_on_white": 1.31,
+        "contrast_on_indigo": 11.89
+      },
+      "slate-ink": {
+        "name": "Slate Ink",
+        "hex": "#5E5A78",
+        "rgb": "94, 90, 120",
+        "cmyk": "22, 25, 0, 53",
+        "oklch": "oklch(48.3% 0.048 291)",
+        "role": "Secondary body text, metadata, captions",
+        "contrast_on_white": 6.54,
+        "contrast_on_indigo": 2.39
+      }
+    },
+    "clades": {
+      "openplants": {
+        "id": "openplants",
+        "name": "OpenPlants",
+        "tier": "TIER 1 \u00b7 ARCHAEPLASTIDA",
+        "primary": "#2E7052",
+        "highlight": "#4B9470",
+        "deep": "#163B2C",
+        "motif": "leaf"
+      },
+      "openfungi": {
+        "id": "openfungi",
+        "name": "OpenFungi",
+        "tier": "TIER 1 \u00b7 AMORPHEA",
+        "primary": "#B86E2E",
+        "highlight": "#D69454",
+        "deep": "#4D2B10",
+        "motif": "hypha"
+      },
+      "openoomycetes": {
+        "id": "openoomycetes",
+        "name": "OpenOomycetes",
+        "tier": "TIER 1 \u00b7 TSAR",
+        "primary": "#2D6D7A",
+        "highlight": "#5295A3",
+        "deep": "#15363E",
+        "motif": "spore"
+      },
+      "openmammals": {
+        "id": "openmammals",
+        "name": "OpenMammals",
+        "tier": "TIER 1 \u00b7 METAZOA",
+        "primary": "#3E4A7D",
+        "highlight": "#6674AD",
+        "deep": "#1B2140",
+        "motif": "wave"
+      },
+      "openplantnlr": {
+        "id": "openplantnlr",
+        "name": "OpenPlantNLR",
+        "tier": "TIER 2 \u00b7 IMMUNE RECEPTORS",
+        "primary": "#8B4D6F",
+        "highlight": "#C48A45",
+        "deep": "#2B1B36",
+        "motif": "shield"
+      }
+    }
+  },
+  "typography": {
+    "wordmark": "'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif",
+    "display": "'Helvetica Neue', 'Avenir Next', Inter, Arial, sans-serif",
+    "body": "'Helvetica Neue', 'Avenir Next', system-ui, -apple-system, sans-serif",
+    "mono": "'DM Mono', 'SF Mono', Menlo, monospace",
+    "taglineTracking": "0.14em"
+  },
+  "logoRules": {
+    "clearSpace": "1\u00d7 height of the icon mark cap (or 0.25\u00d7 full icon width on tight headers)",
+    "minWidthFullPx": 120,
+    "minWidthFullMm": 35,
+    "minIconPx": 20,
+    "minIconPrintMm": 10
+  }
+}

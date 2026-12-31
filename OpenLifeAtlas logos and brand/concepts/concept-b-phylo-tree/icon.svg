@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="OpenLifeAtlas logo mark">
+  <defs>
+    <linearGradient id="c1i-warm" x1="15%" y1="6%" x2="80%" y2="98%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="c1i-cool" x1="85%" y1="6%" x2="20%" y2="98%">
+      <stop offset="0%" stop-color="#4B2B7B"/>
+      <stop offset="50%" stop-color="#1F1F47"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <clipPath id="c1i-trunk">
+      <path d="M 120,218 C 98,178 136,144 146,108 C 152,86 143,62 126,44 C 134,68 134,90 123,112 C 107,144 96,178 120,218 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer symmetrical ascending phylogenetic branch ribbons -->
+  <path fill="url(#c1i-warm)" d="M 118,220 C 100,186 67,164 56,126 C 48,98 54,70 72,50 C 68,78 73,104 91,126 C 108,147 121,178 118,220 Z"/>
+  <path fill="url(#c1i-cool)" d="M 122,220 C 140,186 173,164 184,126 C 192,98 186,70 168,50 C 172,78 167,104 149,126 C 132,147 119,178 122,220 Z"/>
+
+  <!-- Intertwining inner ribbons forming an open calyx / book / Tree of Life -->
+  <path fill="url(#c1i-cool)" d="M 120,214 C 98,176 135,142 145,108 C 151,87 142,64 127,48 C 134,70 133,91 122,112 C 106,143 96,176 120,214 Z"/>
+  <path fill="url(#c1i-warm)" d="M 120,214 C 142,176 105,142 95,108 C 89,87 98,64 113,48 C 106,70 107,91 118,112 C 134,143 144,176 120,214 Z"/>
+
+  <!-- Crisp root intersection overlap (clean negative-space balance, zero clutter) -->
+  <path fill="#1F1F47" d="M 120,152 C 127,163 128,179 120,192 C 112,179 113,163 120,152 Z"/>
+
+  <!-- Four clade terminal nodes (outer leaves + inner GetGenome oval & diamond) -->
+  <ellipse cx="44" cy="64" rx="10.5" ry="7" fill="#BC6055" transform="rotate(-52 44 64)"/>
+  <ellipse cx="196" cy="64" rx="10.5" ry="7" fill="#6F3374" transform="rotate(52 196 64)"/>
+  <ellipse cx="95" cy="32" rx="13" ry="9" fill="#D48863" transform="rotate(-24 95 32)"/>
+  <rect x="136" y="22" width="19" height="19" rx="3.2" fill="#4B2B7B" transform="rotate(45 145.5 31.5)"/>
+</svg>

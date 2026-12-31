@@ -1,0 +1,1139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>OpenLifeAtlas Brand Guidelines — GetGenome Family</title>
+<style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif; color: #1F1F47; background: #EAE7F2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 297mm; height: 210mm; background: #FFFFFF; margin: 0 auto 8mm; padding: 18mm 20mm 16mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; justify-content: space-between; }
+@media print { body { background: #fff; } .page { margin: 0; } }
+.page--dark { background: #1F1F47; color: #FFFFFF; }
+.top-stripe { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg,#D48863 0%,#BC6055 28%,#9E4868 54%,#6F3374 78%,#1F1F47 100%); }
+.p-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid #E2DFEC; padding-bottom: 8px; margin-bottom: 18px; }
+.p-num { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #9E4868; font-weight: 600; }
+.p-title { font-size: 24px; font-weight: 600; letter-spacing: -0.4px; color: #1F1F47; }
+.p-foot { display: flex; justify-content: space-between; font-size: 9.5px; color: #5E5A78; border-top: 1px solid #E2DFEC; padding-top: 8px; }
+.cover-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 28px; flex: 1; }
+.eyebrow { font-size: 11px; letter-spacing: 2.6px; text-transform: uppercase; color: #D4889F; font-weight: 600; margin-bottom: 14px; }
+.cover-h1 { font-size: 62px; font-weight: 600; letter-spacing: -1.8px; line-height: 1.02; color: #FFFFFF; margin-bottom: 16px; }
+.cover-h1 span { font-weight: 400; color: #DCC8EA; }
+.cover-lead { font-size: 17px; line-height: 1.5; color: #CEC8E2; max-width: 470px; margin-bottom: 26px; }
+.cover-meta { display: flex; gap: 24px; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: #A9A1C9; }
+.cover-mark { display: flex; align-items: center; justify-content: center; }
+.cover-mark svg { width: 92mm; height: 92mm; }
+.two-col { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; flex: 1; align-items: start; }
+.two-col > * { min-width: 0; }
+.card { background: #F7F6FA; border: 1px solid #E2DFEC; border-radius: 10px; padding: 16px 18px; min-width: 0; overflow: hidden; }
+.card svg { max-width: 100%; height: auto; display: block; }
+.card h3 { font-size: 14px; font-weight: 600; color: #1F1F47; margin-bottom: 8px; }
+.card p, .card li { font-size: 11.5px; line-height: 1.52; color: #5E5A78; }
+.card ul { padding-left: 16px; display: flex; flex-direction: column; gap: 5px; }
+.dna-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.dna-item { background: #fff; border: 1px solid #E2DFEC; border-radius: 8px; padding: 10px 12px; }
+.dna-item strong { display: block; font-size: 11px; color: #6F3374; letter-spacing: 0.6px; margin-bottom: 3px; }
+.dna-item span { font-size: 10.5px; color: #5E5A78; line-height: 1.4; }
+.c4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; flex: 1; align-items: stretch; }
+.c-mini { background: #F7F6FA; border: 1px solid #E2DFEC; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.c-mini--rec { border: 2px solid #6F3374; background: #fff; }
+.c-mini-head { font-size: 12px; font-weight: 600; color: #1F1F47; margin-bottom: 4px; }
+.c-mini-sub { font-size: 9.8px; color: #5E5A78; line-height: 1.38; margin-bottom: 10px; }
+.c-mini-svg { flex: 1; display: flex; align-items: center; justify-content: center; }
+.c-mini-svg svg { width: 42mm; height: 42mm; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 12px; flex: 1; align-content: start; }
+.swatch { border: 1px solid #E2DFEC; border-radius: 8px; overflow: hidden; background: #fff; }
+.chip { height: 15mm; }
+.s-meta { padding: 7px 9px; }
+.s-name { font-size: 10.5px; font-weight: 600; color: #1F1F47; }
+.s-hex { font-size: 10px; font-weight: 600; color: #6F3374; margin: 1px 0 2px; font-family: 'SF Mono', Menlo, monospace; }
+.s-codes { font-size: 7.8px; color: #5E5A78; font-family: 'SF Mono', Menlo, monospace; line-height: 1.3; }
+.s-role { font-size: 8.2px; color: #3D3957; margin-top: 3px; line-height: 1.3; }
+.s-wcag { font-size: 7.6px; color: #9E4868; font-weight: 600; margin-top: 3px; }
+.matrix { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.mbox { border: 1px solid #E2DFEC; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; min-height: 46mm; background: #fff; }
+.mbox.dk { background: #1F1F47; border-color: #1F1F47; color: #fff; }
+.mbox-lbl { font-size: 9px; letter-spacing: 1.4px; text-transform: uppercase; color: #5E5A78; font-weight: 600; }
+.mbox.dk .mbox-lbl { color: #C4BEDB; }
+.mbox-c { flex: 1; display: flex; align-items: center; justify-content: center; padding-top: 6px; }
+.mbox-c svg { max-width: 100%; max-height: 36mm; height: auto; }
+.type-spec { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; flex: 1; align-items: start; }
+.sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.sp-cell { border: 1px solid #E2DFEC; border-radius: 9px; padding: 8px 12px; background: #fff; display: flex; align-items: center; min-height: 29mm; }
+.sp-cell--future { background: #F7F6FA; border: 1.5px dashed #8467A0; padding: 10px 16px; }
+.sp-cell svg { width: 100%; max-height: 26mm; height: auto; }
+.clade-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.clade-item { border: 1px solid #E2DFEC; border-radius: 7px; padding: 8px; background: #F7F6FA; }
+.clade-bar { height: 7px; border-radius: 99px; margin-bottom: 6px; }
+.clade-name { font-size: 10.5px; font-weight: 600; color: #1F1F47; }
+.clade-tier { font-size: 7.5px; color: #5E5A78; letter-spacing: 0.6px; margin-top: 2px; }
+.clade-hex { font-size: 7.4px; font-family: 'SF Mono', Menlo, monospace; color: #6F3374; margin-top: 3px; }
+.rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; }
+.do { border-top: 3px solid #2E7052; }
+.dont { border-top: 3px solid #9E4868; }
+</style></head><body>
+
+<!-- PAGE 1: COVER -->
+<section class="page page--dark">
+  <div class="top-stripe"></div>
+  <div class="p-foot" style="border-top:none;border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:8px;padding-top:0;color:#B8B2D4">
+    <span>GETGENOME CHARITABLE FAMILY · REGISTERED CHARITY (ENGLAND &amp; WALES) NO. 1201069</span>
+    <span>BRAND GUIDELINES v1.0 · DECEMBER 2026</span>
+  </div>
+  <div class="cover-grid">
+    <div>
+      <div class="eyebrow">From Genome Portals to Curated Biology · Selected Identity</div>
+      <h1 class="cover-h1">Open<span>LifeAtlas</span></h1>
+      <p class="cover-lead">Every biology project starts with genome. A simple, scalable identity for federated genome portals across all life — eukaryotes, bacteria, archaea, and viruses — built as an offshoot of GetGenome.</p>
+      <div class="cover-meta">
+        <span>Concept A · Atlas Ribbon Globe</span>
+        <span>CC-BY-4.0 Data · MIT Code</span>
+      </div>
+    </div>
+    <div class="cover-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="OpenLifeAtlas logo mark">
+  <defs>
+    <linearGradient id="cv-ic-cap-w" x1="8%" y1="15%" x2="92%" y2="85%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="52%" stop-color="#C97D82"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="cv-ic-cap-c" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="52%" stop-color="#4B2B7B"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <linearGradient id="cv-ic-arc-w" x1="8%" y1="82%" x2="88%" y2="12%">
+      <stop offset="0%" stop-color="#9E4868"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#D48863"/>
+    </linearGradient>
+    <linearGradient id="cv-ic-arc-c" x1="15%" y1="15%" x2="85%" y2="88%">
+      <stop offset="0%" stop-color="#9B7EC8"/>
+      <stop offset="55%" stop-color="#8467A0"/>
+      <stop offset="100%" stop-color="#B584C2"/>
+    </linearGradient>
+    <clipPath id="cv-ic-c1">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <!-- Outer concentric tapered GetGenome meridian ribbons -->
+  <path fill="url(#cv-ic-arc-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+  <path fill="url(#cv-ic-arc-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+
+  <!-- Interlocking rounded capsules (Deposit/Share/Network visual DNA) -->
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#cv-ic-cap-w)" transform="rotate(-40 120 120)"/>
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#cv-ic-cap-c)" transform="rotate(50 120 120)"/>
+
+  <!-- Vector-safe Midnight Indigo overlap core -->
+  <g clip-path="url(#cv-ic-c1)">
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="#141432" stroke="#9B7EC8" stroke-width="1.2" stroke-opacity="0.45" transform="rotate(50 120 120)"/>
+  </g>
+
+  <!-- Crisp upright circular atlas globe (instantly reads 'Atlas' at 16px–2000px) -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round">
+    <circle cx="120" cy="120" r="26.5"/>
+    <ellipse cx="120" cy="120" rx="11.5" ry="26.5"/>
+    <line x1="93.5" y1="120" x2="146.5" y2="120"/>
+  </g>
+
+  <!-- Signature GetGenome kinship markers — clean breathing space outside arcs -->
+  <ellipse cx="38" cy="44" rx="13" ry="9" fill="#D48863" transform="rotate(-44 38 44)"/>
+  <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#9B7EC8" transform="rotate(45 202.25 196.25)"/>
+</svg>
+</div>
+  </div>
+  <div class="p-foot" style="border-top:1px solid rgba(255,255,255,0.14);color:#A9A1C9">
+    <span>From genome portals to curated biology · openlifeatlas.github.io</span>
+    <span>Parent charity: getgenome.net</span>
+  </div>
+</section>
+
+<!-- PAGE 2: STRATEGY & GETGENOME LINEAGE -->
+<section class="page">
+  <div class="top-stripe"></div>
+  <div class="p-head">
+    <div><div class="p-num">01 · Brand Lineage &amp; Strategy</div><div class="p-title">An Offshoot Built in GetGenome's Visual DNA</div></div>
+    <div class="p-num">OpenLifeAtlas</div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Charitable Purpose &amp; Mission Alignment</h3>
+      <p style="margin-bottom:10px">GetGenome empowers scientists globally through equitable access to genomics technology, training, and open science (Registered Charity No. 1201069). OpenLifeAtlas extends that same charitable mission downstream: turning genome assemblies into curated, community-maintained, paywall-free biological knowledge.</p>
+      <ul>
+        <li><strong>Supporting the research community:</strong> Federated Tier 1 &amp; Tier 2 portals owned by domain custodians, linked via open <code>manifest.json</code> feeds.</li>
+        <li><strong>Education &amp; training:</strong> Clear, accessible phylogenetic maps and living evidence indices free for students and researchers everywhere.</li>
+        <li><strong>Open science:</strong> Zero paywalls, immutable Zenodo snapshots (CC-BY-4.0 data / MIT code), transparent AI-assisted curation tags.</li>
+      </ul>
+      <div style="margin-top:14px;padding:12px 14px;background:#fff;border-radius:8px;border:1px solid #E2DFEC">
+        <div style="font-size:9px;letter-spacing:1.6px;color:#9E4868;font-weight:600;margin-bottom:4px">CO-BRANDED ENDORSEMENT</div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 180" width="980" height="180" role="img" aria-label="OpenLifeAtlas — An initiative of GetGenome">
+  <defs>
+    <linearGradient id="bb-cb-cap-w" x1="8%" y1="15%" x2="92%" y2="85%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="52%" stop-color="#C97D82"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="bb-cb-cap-c" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="52%" stop-color="#4B2B7B"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <linearGradient id="bb-cb-arc-w" x1="8%" y1="82%" x2="88%" y2="12%">
+      <stop offset="0%" stop-color="#9E4868"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#D48863"/>
+    </linearGradient>
+    <linearGradient id="bb-cb-arc-c" x1="15%" y1="15%" x2="85%" y2="88%">
+      <stop offset="0%" stop-color="#4B2B7B"/>
+      <stop offset="55%" stop-color="#1F1F47"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <clipPath id="bb-cb-c1">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(24,22) scale(0.5667)">
+  <!-- Outer concentric tapered GetGenome meridian ribbons -->
+  <path fill="url(#bb-cb-arc-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+  <path fill="url(#bb-cb-arc-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+
+  <!-- Interlocking rounded capsules (Deposit/Share/Network visual DNA) -->
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#bb-cb-cap-w)" transform="rotate(-40 120 120)"/>
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#bb-cb-cap-c)" transform="rotate(50 120 120)"/>
+
+  <!-- Vector-safe Midnight Indigo overlap core -->
+  <g clip-path="url(#bb-cb-c1)">
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="#1F1F47" transform="rotate(50 120 120)"/>
+  </g>
+
+  <!-- Crisp upright circular atlas globe (instantly reads 'Atlas' at 16px–2000px) -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round">
+    <circle cx="120" cy="120" r="26.5"/>
+    <ellipse cx="120" cy="120" rx="11.5" ry="26.5"/>
+    <line x1="93.5" y1="120" x2="146.5" y2="120"/>
+  </g>
+
+  <!-- Signature GetGenome kinship markers — clean breathing space outside arcs -->
+  <ellipse cx="38" cy="44" rx="13" ry="9" fill="#D48863" transform="rotate(-44 38 44)"/>
+  <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#4B2B7B" transform="rotate(45 202.25 196.25)"/>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" text-anchor="start">
+    <text x="180" y="96" font-size="56" letter-spacing="-1.4">
+      <tspan font-weight="600" fill="#1F1F47">Open</tspan><tspan font-weight="400" fill="#6F3374">LifeAtlas</tspan>
+    </text>
+    <text x="182" y="128" font-size="10.8" font-weight="500" letter-spacing="0.85" fill="#9E4868">EVERY BIOLOGY PROJECT STARTS WITH GENOME</text>
+  </g>
+  <line x1="566" y1="36" x2="566" y2="144" stroke="#E2DFEC" stroke-width="2"/>
+  <g font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" text-anchor="start">
+    <text x="598" y="64" font-size="12.5" font-weight="600" letter-spacing="1.8" fill="#5E5A78">AN INITIATIVE OF</text>
+    <text x="598" y="106" font-size="40" font-weight="500" letter-spacing="-0.8" fill="#1F1F47">Get<tspan fill="#6F3374">Genome</tspan></text>
+    <text x="599" y="132" font-size="12" font-weight="400" letter-spacing="1.8" fill="#9E4868">GENOMICS FOR ALL · UK CHARITY 1201069</text>
+  </g>
+</svg>
+
+      </div>
+    </div>
+    <div class="card">
+      <h3>Visual DNA Extracted from getgenome.net</h3>
+      <p>The OpenLifeAtlas mark borrows the exact structural grammar shared by GetGenome's main emblem and its four pillar icons (<em>Deposit</em>, <em>Access</em>, <em>Share</em>, <em>Network</em>), distilled down to a simpler, favicon-ready icon.</p>
+      <div class="dna-list">
+        <div class="dna-item"><strong>Tapered S-Curve Ribbons</strong><span>Calligraphic arcs curving into crisp points (echoing GetGenome's twin figures &amp; Share).</span></div>
+        <div class="dna-item"><strong>Overlapping Capsules</strong><span>Rounded pills tilted diagonally with a deep Midnight Indigo overlap core (Deposit, Access, Network).</span></div>
+        <div class="dna-item"><strong>Oval + Diamond Nodes</strong><span>One warm oval (NW) and one violet rounded diamond (SE) — GetGenome's unmistakable kinship signature.</span></div>
+        <div class="dna-item"><strong>Warm-to-Cool Spectrum</strong><span>Apricot → Coral → Berry → Plum → Violet → Midnight Indigo bridges human openness &amp; scientific rigor.</span></div>
+      </div>
+      <div style="margin-top:12px;font-size:10.5px;color:#1F1F47;background:#fff;border:1px solid #E2DFEC;border-radius:8px;padding:10px 12px">
+        <strong>Tagline &amp; Thesis:</strong> OpenLifeAtlas pairs <strong>"Every biology project starts with genome."</strong> with <strong>"From genome portals to curated biology."</strong> — and offers <strong>"A GETGENOME INITIATIVE"</strong> for formal grant, charity, and institutional lockups.
+      </div>
+    </div>
+  </div>
+  <div class="p-foot"><span>OpenLifeAtlas Brand Guidelines · v1.0</span><span>Page 2 of 6</span></div>
+</section>
+
+<!-- PAGE 3: ALL 4 CONCEPTS EXPLORED -->
+<section class="page">
+  <div class="top-stripe"></div>
+  <div class="p-head">
+    <div><div class="p-num">02 · Concept Exploration</div><div class="p-title">Four GetGenome-Inspired Vector Directions</div></div>
+    <div class="p-num">All SVGs Saved in /concepts</div>
+  </div>
+  <div class="c4-grid">
+      <div class="c-mini c-mini--rec">
+        <div class="c-mini-head">Concept A — Atlas Ribbon Globe</div>
+        <div class="c-mini-sub">SELECTED · Interlocking meridian capsules + GetGenome arcs + upright globe core</div>
+        <div class="c-mini-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="OpenLifeAtlas logo mark">
+  <defs>
+    <linearGradient id="bb-c0-cap-w" x1="8%" y1="15%" x2="92%" y2="85%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="52%" stop-color="#C97D82"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="bb-c0-cap-c" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="52%" stop-color="#4B2B7B"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <linearGradient id="bb-c0-arc-w" x1="8%" y1="82%" x2="88%" y2="12%">
+      <stop offset="0%" stop-color="#9E4868"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#D48863"/>
+    </linearGradient>
+    <linearGradient id="bb-c0-arc-c" x1="15%" y1="15%" x2="85%" y2="88%">
+      <stop offset="0%" stop-color="#4B2B7B"/>
+      <stop offset="55%" stop-color="#1F1F47"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <clipPath id="bb-c0-c1">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <!-- Outer concentric tapered GetGenome meridian ribbons -->
+  <path fill="url(#bb-c0-arc-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+  <path fill="url(#bb-c0-arc-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+
+  <!-- Interlocking rounded capsules (Deposit/Share/Network visual DNA) -->
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#bb-c0-cap-w)" transform="rotate(-40 120 120)"/>
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#bb-c0-cap-c)" transform="rotate(50 120 120)"/>
+
+  <!-- Vector-safe Midnight Indigo overlap core -->
+  <g clip-path="url(#bb-c0-c1)">
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="#1F1F47" transform="rotate(50 120 120)"/>
+  </g>
+
+  <!-- Crisp upright circular atlas globe (instantly reads 'Atlas' at 16px–2000px) -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round">
+    <circle cx="120" cy="120" r="26.5"/>
+    <ellipse cx="120" cy="120" rx="11.5" ry="26.5"/>
+    <line x1="93.5" y1="120" x2="146.5" y2="120"/>
+  </g>
+
+  <!-- Signature GetGenome kinship markers — clean breathing space outside arcs -->
+  <ellipse cx="38" cy="44" rx="13" ry="9" fill="#D48863" transform="rotate(-44 38 44)"/>
+  <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#4B2B7B" transform="rotate(45 202.25 196.25)"/>
+</svg>
+</div>
+      </div>
+      <div class="c-mini">
+        <div class="c-mini-head">Concept B — Ribbon Phylogeny</div>
+        <div class="c-mini-sub">ARCHIVED · Sculptural twin-ribbon Tree of Life echoing GetGenome's main mark</div>
+        <div class="c-mini-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="OpenLifeAtlas logo mark">
+  <defs>
+    <linearGradient id="bb-c1-warm" x1="15%" y1="6%" x2="80%" y2="98%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="bb-c1-cool" x1="85%" y1="6%" x2="20%" y2="98%">
+      <stop offset="0%" stop-color="#4B2B7B"/>
+      <stop offset="50%" stop-color="#1F1F47"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <clipPath id="bb-c1-trunk">
+      <path d="M 120,218 C 98,178 136,144 146,108 C 152,86 143,62 126,44 C 134,68 134,90 123,112 C 107,144 96,178 120,218 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Outer symmetrical ascending phylogenetic branch ribbons -->
+  <path fill="url(#bb-c1-warm)" d="M 118,220 C 100,186 67,164 56,126 C 48,98 54,70 72,50 C 68,78 73,104 91,126 C 108,147 121,178 118,220 Z"/>
+  <path fill="url(#bb-c1-cool)" d="M 122,220 C 140,186 173,164 184,126 C 192,98 186,70 168,50 C 172,78 167,104 149,126 C 132,147 119,178 122,220 Z"/>
+
+  <!-- Intertwining inner ribbons forming an open calyx / book / Tree of Life -->
+  <path fill="url(#bb-c1-cool)" d="M 120,214 C 98,176 135,142 145,108 C 151,87 142,64 127,48 C 134,70 133,91 122,112 C 106,143 96,176 120,214 Z"/>
+  <path fill="url(#bb-c1-warm)" d="M 120,214 C 142,176 105,142 95,108 C 89,87 98,64 113,48 C 106,70 107,91 118,112 C 134,143 144,176 120,214 Z"/>
+
+  <!-- Crisp root intersection overlap (clean negative-space balance, zero clutter) -->
+  <path fill="#1F1F47" d="M 120,152 C 127,163 128,179 120,192 C 112,179 113,163 120,152 Z"/>
+
+  <!-- Four clade terminal nodes (outer leaves + inner GetGenome oval & diamond) -->
+  <ellipse cx="44" cy="64" rx="10.5" ry="7" fill="#BC6055" transform="rotate(-52 44 64)"/>
+  <ellipse cx="196" cy="64" rx="10.5" ry="7" fill="#6F3374" transform="rotate(52 196 64)"/>
+  <ellipse cx="95" cy="32" rx="13" ry="9" fill="#D48863" transform="rotate(-24 95 32)"/>
+  <rect x="136" y="22" width="19" height="19" rx="3.2" fill="#4B2B7B" transform="rotate(45 145.5 31.5)"/>
+</svg>
+</div>
+      </div>
+      <div class="c-mini">
+        <div class="c-mini-head">Concept C — Open Folio Atlas</div>
+        <div class="c-mini-sub">ARCHIVED · Fanned open-atlas capsules with branching phylogeny & globe line motifs</div>
+        <div class="c-mini-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="OpenLifeAtlas logo mark">
+  <defs>
+    <linearGradient id="bb-c2-left" x1="12%" y1="8%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="52%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="bb-c2-right" x1="88%" y1="8%" x2="10%" y2="95%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="52%" stop-color="#4B2B7B"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <clipPath id="bb-c2-clip-l">
+      <rect x="55" y="42" width="66" height="148" rx="33" transform="rotate(-22 108 168)"/>
+    </clipPath>
+  </defs>
+  <!-- Two sleek fanned rounded capsules = open atlas spread -->
+  <rect x="55" y="42" width="66" height="148" rx="33" fill="url(#bb-c2-left)" transform="rotate(-22 108 168)"/>
+  <rect x="119" y="42" width="66" height="148" rx="33" fill="url(#bb-c2-right)" transform="rotate(22 132 168)"/>
+
+  <!-- Crisp Midnight Indigo central spine overlap -->
+  <g clip-path="url(#bb-c2-clip-l)">
+    <rect x="119" y="42" width="66" height="148" rx="33" fill="#1F1F47" transform="rotate(22 132 168)"/>
+  </g>
+
+  <!-- Minimal white branching phylogeny motif on left page -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" transform="rotate(-22 108 168)">
+    <line x1="88" y1="118" x2="88" y2="86"/>
+    <path d="M 74,78 L 88,92 L 102,78"/>
+    <line x1="88" y1="104" x2="74" y2="96"/>
+    <line x1="88" y1="104" x2="102" y2="96"/>
+    <circle cx="74" cy="75" r="2.6" fill="#FFFFFF" stroke="none"/>
+    <circle cx="102" cy="75" r="2.6" fill="#FFFFFF" stroke="none"/>
+  </g>
+
+  <!-- Minimal white globe meridian icon on right page -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity="0.95" transform="rotate(22 132 168)">
+    <circle cx="152" cy="96" r="17.5"/>
+    <ellipse cx="152" cy="96" rx="7.5" ry="17.5"/>
+    <line x1="135" y1="96" x2="169" y2="96"/>
+  </g>
+
+  <!-- Graceful outer cradling ribbons (echoing Share's embracing curves) -->
+  <path fill="url(#bb-c2-right)" d="M 38,144 C 46,192 84,218 134,219 C 97,212 66,191 49,150 C 46,143 37,140 38,144 Z"/>
+  <path fill="url(#bb-c2-left)" d="M 202,144 C 194,192 156,218 106,219 C 143,212 174,191 191,150 C 194,143 203,140 202,144 Z"/>
+
+  <!-- Signature GetGenome kinship markers -->
+  <ellipse cx="97" cy="28" rx="12.5" ry="8.5" fill="#D48863" transform="rotate(-18 97 28)"/>
+  <rect x="134" y="19" width="18" height="18" rx="3" fill="#4B2B7B" transform="rotate(45 143 28)"/>
+</svg>
+</div>
+      </div>
+      <div class="c-mini">
+        <div class="c-mini-head">Concept D — Atlas Node Compass</div>
+        <div class="c-mini-sub">ARCHIVED · Architectural 4-clade compass rose with orbital meridian ring & kinship nodes</div>
+        <div class="c-mini-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="OpenLifeAtlas logo mark">
+  <defs>
+    <linearGradient id="bb-c3-warm" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="bb-c3-cool" x1="10%" y1="88%" x2="90%" y2="12%">
+      <stop offset="0%" stop-color="#6F3374"/>
+      <stop offset="52%" stop-color="#1F1F47"/>
+      <stop offset="100%" stop-color="#4B2B7B"/>
+    </linearGradient>
+    <clipPath id="bb-c3-clip-v">
+      <rect x="91" y="34" width="58" height="172" rx="29"/>
+    </clipPath>
+  </defs>
+  <!-- Clean Atlas orbit meridian ring tying all 4 founding clade lobes together -->
+  <circle cx="120" cy="120" r="76" fill="none" stroke="#1F1F47" stroke-width="5" opacity="0.22"/>
+
+  <!-- Upright architectural cardinal capsules (4 founding clades, N/S/E/W compass) -->
+  <rect x="91" y="34" width="58" height="172" rx="29" fill="url(#bb-c3-cool)"/>
+  <rect x="34" y="91" width="172" height="58" rx="29" fill="url(#bb-c3-warm)"/>
+
+  <!-- Crisp Midnight Indigo overlap core -->
+  <g clip-path="url(#bb-c3-clip-v)">
+    <rect x="34" y="91" width="172" height="58" rx="29" fill="#1F1F47"/>
+  </g>
+
+  <!-- Crisp negative-space 4-point compass rose / Atlas north star -->
+  <path fill="#FFFFFF" d="M 120,86 C 122.5,107 133,117.5 154,120 C 133,122.5 122.5,133 120,154 C 117.5,133 107,122.5 86,120 C 107,117.5 117.5,107 120,86 Z"/>
+
+  <!-- Signature GetGenome kinship markers orbiting the NE / SW meridian -->
+  <ellipse cx="64" cy="64" rx="13" ry="9" fill="#D48863" transform="rotate(-45 64 64)"/>
+  <rect x="167" y="167" width="18" height="18" rx="3" fill="#4B2B7B" transform="rotate(45 176 176)"/>
+</svg>
+</div>
+      </div></div>
+  <div style="margin-top:12px;background:#F7F6FA;border:1px solid #E2DFEC;border-radius:8px;padding:11px 16px;font-size:10.8px;color:#5E5A78">
+    <strong style="color:#1F1F47">Why Concept A leads the production suite:</strong> Atlas Ribbon Globe unites GetGenome's capsule overlap language, sweeping tapered arcs, and oval/diamond signature with an unmistakable upright globe meridian — legible from a 16 px browser favicon up to conference banners. <strong>Concept B (Ribbon Phylogeny)</strong> is a close runner-up if you prefer the closest visual sibling to GetGenome's main twin-ribbon silhouette. Every concept includes full icon, stacked, and horizontal SVGs + PNGs in <code>concepts/</code>.
+  </div>
+  <div class="p-foot"><span>OpenLifeAtlas Brand Guidelines · v1.0</span><span>Page 3 of 6</span></div>
+</section>
+
+<!-- PAGE 4: LOGO SUITE & USAGE MATRIX -->
+<section class="page">
+  <div class="top-stripe"></div>
+  <div class="p-head">
+    <div><div class="p-num">03 · Primary Logo Suite</div><div class="p-title">Approved Variants, Clear Space &amp; Rules</div></div>
+    <div class="p-num">Concept A · Atlas Ribbon Globe</div>
+  </div>
+  <div class="matrix">
+    <div class="mbox"><div class="mbox-lbl">Stacked · Tagline (Primary)</div><div class="mbox-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 260" width="740" height="260" role="img" aria-label="OpenLifeAtlas — EVERY BIOLOGY PROJECT STARTS WITH GENOME">
+  <defs>
+    <linearGradient id="m-tg-cap-w" x1="8%" y1="15%" x2="92%" y2="85%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="52%" stop-color="#C97D82"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="m-tg-cap-c" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="52%" stop-color="#4B2B7B"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <linearGradient id="m-tg-arc-w" x1="8%" y1="82%" x2="88%" y2="12%">
+      <stop offset="0%" stop-color="#9E4868"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#D48863"/>
+    </linearGradient>
+    <linearGradient id="m-tg-arc-c" x1="15%" y1="15%" x2="85%" y2="88%">
+      <stop offset="0%" stop-color="#4B2B7B"/>
+      <stop offset="55%" stop-color="#1F1F47"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <clipPath id="m-tg-c1">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(26,10)">
+  <!-- Outer concentric tapered GetGenome meridian ribbons -->
+  <path fill="url(#m-tg-arc-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+  <path fill="url(#m-tg-arc-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+
+  <!-- Interlocking rounded capsules (Deposit/Share/Network visual DNA) -->
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#m-tg-cap-w)" transform="rotate(-40 120 120)"/>
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#m-tg-cap-c)" transform="rotate(50 120 120)"/>
+
+  <!-- Vector-safe Midnight Indigo overlap core -->
+  <g clip-path="url(#m-tg-c1)">
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="#1F1F47" transform="rotate(50 120 120)"/>
+  </g>
+
+  <!-- Crisp upright circular atlas globe (instantly reads 'Atlas' at 16px–2000px) -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round">
+    <circle cx="120" cy="120" r="26.5"/>
+    <ellipse cx="120" cy="120" rx="11.5" ry="26.5"/>
+    <line x1="93.5" y1="120" x2="146.5" y2="120"/>
+  </g>
+
+  <!-- Signature GetGenome kinship markers — clean breathing space outside arcs -->
+  <ellipse cx="38" cy="44" rx="13" ry="9" fill="#D48863" transform="rotate(-44 38 44)"/>
+  <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#4B2B7B" transform="rotate(45 202.25 196.25)"/>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" text-anchor="start">
+    <text x="296" y="99" font-size="78" font-weight="500" letter-spacing="-1.6" fill="#1F1F47">Open</text>
+    <text x="296" y="167" font-size="78" font-weight="500" letter-spacing="-1.8" fill="#6F3374">LifeAtlas</text>
+    <text x="298" y="213" font-size="13.0" font-weight="500" letter-spacing="1.05" fill="#9E4868">EVERY BIOLOGY PROJECT STARTS WITH GENOME</text>
+  </g>
+</svg>
+</div></div>
+    <div class="mbox"><div class="mbox-lbl">Horizontal · Web / Headers</div><div class="mbox-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 128" width="650" height="128" role="img" aria-label="OpenLifeAtlas">
+  <defs>
+    <linearGradient id="m-hz-cap-w" x1="8%" y1="15%" x2="92%" y2="85%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="52%" stop-color="#C97D82"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="m-hz-cap-c" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="52%" stop-color="#4B2B7B"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <linearGradient id="m-hz-arc-w" x1="8%" y1="82%" x2="88%" y2="12%">
+      <stop offset="0%" stop-color="#9E4868"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#D48863"/>
+    </linearGradient>
+    <linearGradient id="m-hz-arc-c" x1="15%" y1="15%" x2="85%" y2="88%">
+      <stop offset="0%" stop-color="#4B2B7B"/>
+      <stop offset="55%" stop-color="#1F1F47"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <clipPath id="m-hz-c1">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(12,8) scale(0.4667)">
+  <!-- Outer concentric tapered GetGenome meridian ribbons -->
+  <path fill="url(#m-hz-arc-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+  <path fill="url(#m-hz-arc-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+
+  <!-- Interlocking rounded capsules (Deposit/Share/Network visual DNA) -->
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#m-hz-cap-w)" transform="rotate(-40 120 120)"/>
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#m-hz-cap-c)" transform="rotate(50 120 120)"/>
+
+  <!-- Vector-safe Midnight Indigo overlap core -->
+  <g clip-path="url(#m-hz-c1)">
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="#1F1F47" transform="rotate(50 120 120)"/>
+  </g>
+
+  <!-- Crisp upright circular atlas globe (instantly reads 'Atlas' at 16px–2000px) -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round">
+    <circle cx="120" cy="120" r="26.5"/>
+    <ellipse cx="120" cy="120" rx="11.5" ry="26.5"/>
+    <line x1="93.5" y1="120" x2="146.5" y2="120"/>
+  </g>
+
+  <!-- Signature GetGenome kinship markers — clean breathing space outside arcs -->
+  <ellipse cx="38" cy="44" rx="13" ry="9" fill="#D48863" transform="rotate(-44 38 44)"/>
+  <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#4B2B7B" transform="rotate(45 202.25 196.25)"/>
+  </g>
+  <text x="142" y="87" font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" font-size="68" letter-spacing="-1.5">
+    <tspan font-weight="600" fill="#1F1F47">Open</tspan><tspan font-weight="400" fill="#6F3374">LifeAtlas</tspan>
+  </text>
+</svg>
+</div></div>
+    <div class="mbox dk"><div class="mbox-lbl">Reversed · Dark Mode (#1F1F47)</div><div class="mbox-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 260" width="740" height="260" role="img" aria-label="OpenLifeAtlas — EVERY BIOLOGY PROJECT STARTS WITH GENOME">
+  <defs>
+    <linearGradient id="m-rv-cap-w" x1="8%" y1="15%" x2="92%" y2="85%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="52%" stop-color="#C97D82"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="m-rv-cap-c" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="52%" stop-color="#4B2B7B"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <linearGradient id="m-rv-arc-w" x1="8%" y1="82%" x2="88%" y2="12%">
+      <stop offset="0%" stop-color="#9E4868"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#D48863"/>
+    </linearGradient>
+    <linearGradient id="m-rv-arc-c" x1="15%" y1="15%" x2="85%" y2="88%">
+      <stop offset="0%" stop-color="#9B7EC8"/>
+      <stop offset="55%" stop-color="#8467A0"/>
+      <stop offset="100%" stop-color="#B584C2"/>
+    </linearGradient>
+    <clipPath id="m-rv-c1">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(26,10)">
+  <!-- Outer concentric tapered GetGenome meridian ribbons -->
+  <path fill="url(#m-rv-arc-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+  <path fill="url(#m-rv-arc-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+
+  <!-- Interlocking rounded capsules (Deposit/Share/Network visual DNA) -->
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#m-rv-cap-w)" transform="rotate(-40 120 120)"/>
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#m-rv-cap-c)" transform="rotate(50 120 120)"/>
+
+  <!-- Vector-safe Midnight Indigo overlap core -->
+  <g clip-path="url(#m-rv-c1)">
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="#141432" stroke="#9B7EC8" stroke-width="1.2" stroke-opacity="0.45" transform="rotate(50 120 120)"/>
+  </g>
+
+  <!-- Crisp upright circular atlas globe (instantly reads 'Atlas' at 16px–2000px) -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round">
+    <circle cx="120" cy="120" r="26.5"/>
+    <ellipse cx="120" cy="120" rx="11.5" ry="26.5"/>
+    <line x1="93.5" y1="120" x2="146.5" y2="120"/>
+  </g>
+
+  <!-- Signature GetGenome kinship markers — clean breathing space outside arcs -->
+  <ellipse cx="38" cy="44" rx="13" ry="9" fill="#D48863" transform="rotate(-44 38 44)"/>
+  <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#9B7EC8" transform="rotate(45 202.25 196.25)"/>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" text-anchor="start">
+    <text x="296" y="99" font-size="78" font-weight="500" letter-spacing="-1.6" fill="#FFFFFF">Open</text>
+    <text x="296" y="167" font-size="78" font-weight="500" letter-spacing="-1.8" fill="#DCC8EA">LifeAtlas</text>
+    <text x="298" y="213" font-size="13.0" font-weight="500" letter-spacing="1.05" fill="#D4889F">EVERY BIOLOGY PROJECT STARTS WITH GENOME</text>
+  </g>
+</svg>
+</div></div>
+    <div class="mbox"><div class="mbox-lbl">Monochrome Dark (Print / Stamp)</div><div class="mbox-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 128" width="650" height="128" role="img" aria-label="OpenLifeAtlas">
+  <defs>
+    <clipPath id="m-md-c1"><rect x="64" y="92" width="112" height="56" rx="28" transform="rotate(-45 120 120)"/></clipPath>
+  </defs>
+  <g transform="translate(12,8) scale(0.4667)">
+  <g fill="#1F1F47">
+    <!-- Outer concentric tapered meridian arcs -->
+    <path d="M 48,169 C 16,122 25,58 75,30 C 101,15 133,15 159,28 C 127,26 96,38 74,60 C 44,91 39,136 58,169 C 54,172 50,172 48,169 Z"/>
+    <path d="M 192,71 C 224,118 215,182 165,210 C 139,225 107,225 81,212 C 113,214 144,202 166,180 C 196,149 201,104 182,71 C 186,68 190,68 192,71 Z"/>
+    <!-- Unified central globe core -->
+    <circle cx="120" cy="120" r="56"/>
+    <!-- GetGenome kinship nodes (oval NW, diamond SE) -->
+    <ellipse cx="44" cy="46" rx="12.5" ry="9" transform="rotate(-44 44 46)"/>
+    <rect x="187" y="185" width="18" height="18" rx="3" transform="rotate(45 196 194)"/>
+  </g>
+  <!-- Upright spherical atlas meridian lines (legible down to 20px) -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round">
+    <circle cx="120" cy="120" r="32"/>
+    <ellipse cx="120" cy="120" rx="14" ry="32"/>
+    <line x1="88" y1="120" x2="152" y2="120"/>
+  </g>
+  </g>
+  <text x="142" y="87" font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" font-size="68" letter-spacing="-1.5">
+    <tspan font-weight="600" fill="#1F1F47">Open</tspan><tspan font-weight="400" fill="#1F1F47">LifeAtlas</tspan>
+  </text>
+</svg>
+</div></div>
+    <div class="mbox dk"><div class="mbox-lbl">Monochrome White</div><div class="mbox-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 128" width="650" height="128" role="img" aria-label="OpenLifeAtlas">
+  <defs>
+    <clipPath id="m-mw-c1"><rect x="64" y="92" width="112" height="56" rx="28" transform="rotate(-45 120 120)"/></clipPath>
+  </defs>
+  <g transform="translate(12,8) scale(0.4667)">
+  <g fill="#FFFFFF">
+    <!-- Outer concentric tapered meridian arcs -->
+    <path d="M 48,169 C 16,122 25,58 75,30 C 101,15 133,15 159,28 C 127,26 96,38 74,60 C 44,91 39,136 58,169 C 54,172 50,172 48,169 Z"/>
+    <path d="M 192,71 C 224,118 215,182 165,210 C 139,225 107,225 81,212 C 113,214 144,202 166,180 C 196,149 201,104 182,71 C 186,68 190,68 192,71 Z"/>
+    <!-- Unified central globe core -->
+    <circle cx="120" cy="120" r="56"/>
+    <!-- GetGenome kinship nodes (oval NW, diamond SE) -->
+    <ellipse cx="44" cy="46" rx="12.5" ry="9" transform="rotate(-44 44 46)"/>
+    <rect x="187" y="185" width="18" height="18" rx="3" transform="rotate(45 196 194)"/>
+  </g>
+  <!-- Upright spherical atlas meridian lines (legible down to 20px) -->
+  <g fill="none" stroke="#1F1F47" stroke-width="5.2" stroke-linecap="round">
+    <circle cx="120" cy="120" r="32"/>
+    <ellipse cx="120" cy="120" rx="14" ry="32"/>
+    <line x1="88" y1="120" x2="152" y2="120"/>
+  </g>
+  </g>
+  <text x="142" y="87" font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" font-size="68" letter-spacing="-1.5">
+    <tspan font-weight="600" fill="#FFFFFF">Open</tspan><tspan font-weight="400" fill="#FFFFFF">LifeAtlas</tspan>
+  </text>
+</svg>
+</div></div>
+    <div class="mbox"><div class="mbox-lbl">Standalone Icon &amp; Clear Space (≥0.25×)</div><div class="mbox-c" style="border:1.5px dashed #8467A0;border-radius:8px;padding:8px 18px;margin-top:4px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="OpenLifeAtlas logo mark">
+  <defs>
+    <linearGradient id="m-ic-cap-w" x1="8%" y1="15%" x2="92%" y2="85%">
+      <stop offset="0%" stop-color="#D48863"/>
+      <stop offset="52%" stop-color="#C97D82"/>
+      <stop offset="100%" stop-color="#9E4868"/>
+    </linearGradient>
+    <linearGradient id="m-ic-cap-c" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="52%" stop-color="#4B2B7B"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <linearGradient id="m-ic-arc-w" x1="8%" y1="82%" x2="88%" y2="12%">
+      <stop offset="0%" stop-color="#9E4868"/>
+      <stop offset="50%" stop-color="#BC6055"/>
+      <stop offset="100%" stop-color="#D48863"/>
+    </linearGradient>
+    <linearGradient id="m-ic-arc-c" x1="15%" y1="15%" x2="85%" y2="88%">
+      <stop offset="0%" stop-color="#4B2B7B"/>
+      <stop offset="55%" stop-color="#1F1F47"/>
+      <stop offset="100%" stop-color="#6F3374"/>
+    </linearGradient>
+    <clipPath id="m-ic-c1">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <!-- Outer concentric tapered GetGenome meridian ribbons -->
+  <path fill="url(#m-ic-arc-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+  <path fill="url(#m-ic-arc-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+
+  <!-- Interlocking rounded capsules (Deposit/Share/Network visual DNA) -->
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#m-ic-cap-w)" transform="rotate(-40 120 120)"/>
+  <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#m-ic-cap-c)" transform="rotate(50 120 120)"/>
+
+  <!-- Vector-safe Midnight Indigo overlap core -->
+  <g clip-path="url(#m-ic-c1)">
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="#1F1F47" transform="rotate(50 120 120)"/>
+  </g>
+
+  <!-- Crisp upright circular atlas globe (instantly reads 'Atlas' at 16px–2000px) -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round">
+    <circle cx="120" cy="120" r="26.5"/>
+    <ellipse cx="120" cy="120" rx="11.5" ry="26.5"/>
+    <line x1="93.5" y1="120" x2="146.5" y2="120"/>
+  </g>
+
+  <!-- Signature GetGenome kinship markers — clean breathing space outside arcs -->
+  <ellipse cx="38" cy="44" rx="13" ry="9" fill="#D48863" transform="rotate(-44 38 44)"/>
+  <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#4B2B7B" transform="rotate(45 202.25 196.25)"/>
+</svg>
+</div></div>
+  </div>
+  <div class="rules-grid">
+    <div class="card do">
+      <h3>Approved Usage &amp; Minimum Sizes</h3>
+      <ul>
+        <li>Keep clear space equal to at least <strong>0.25× icon width</strong> around all lockups (and 15% padding inside square avatars).</li>
+        <li>Minimum digital widths: <strong>120 px</strong> full lockup · <strong>32 px</strong> UI icon · <strong>20 px</strong> favicon. Print: <strong>35 mm</strong> full · <strong>10 mm</strong> icon.</li>
+        <li>Use vector SVG for web and PDF; transparent 2× PNG for slides and docs.</li>
+        <li>When co-branding with GetGenome, match visual cap height across the vertical hairline divider.</li>
+      </ul>
+    </div>
+    <div class="card dont">
+      <h3>Incorrect Usage (Never Do)</h3>
+      <ul>
+        <li>Do not stretch, skew, rotate, or rearrange the icon relative to the wordmark.</li>
+        <li>Do not add drop shadows, outer glows, heavy borders, or unapproved neon colors.</li>
+        <li>Do not place the full-color lockup on busy photography or low-contrast mid-tone backgrounds.</li>
+        <li>Do not replace the upright meridian globe inside the mark or swap oval/diamond positions.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="p-foot"><span>OpenLifeAtlas Brand Guidelines · v1.0</span><span>Page 4 of 6</span></div>
+</section>
+
+<!-- PAGE 5: COLOR SYSTEM & TYPOGRAPHY -->
+<section class="page">
+  <div class="top-stripe"></div>
+  <div class="p-head">
+    <div><div class="p-num">04 · Color &amp; Typography</div><div class="p-title">GetGenome-Anchored Palette &amp; Type System</div></div>
+    <div class="p-num">WCAG Verified</div>
+  </div>
+  <div class="swatches">
+      <div class="swatch">
+        <div class="chip" style="background:#1F1F47;"></div>
+        <div class="s-meta">
+          <div class="s-name">Midnight Indigo</div>
+          <div class="s-hex">#1F1F47</div>
+          <div class="s-codes">RGB 31, 31, 71 · CMYK 56, 56, 0, 72</div>
+          <div class="s-codes">oklch(26.4% 0.073 280)</div>
+          <div class="s-role">Primary anchor, overlap core, 'Open' wordmark, dark backgrounds</div>
+          <div class="s-wcag">White 15.61:1 · Indigo 1.0:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#4B2B7B;"></div>
+        <div class="s-meta">
+          <div class="s-name">Royal Violet</div>
+          <div class="s-hex">#4B2B7B</div>
+          <div class="s-codes">RGB 75, 43, 123 · CMYK 39, 65, 0, 52</div>
+          <div class="s-codes">oklch(37.4% 0.130 298)</div>
+          <div class="s-role">Cool ribbon core, diamond marker, interactive states</div>
+          <div class="s-wcag">White 10.88:1 · Indigo 1.44:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#6F3374;"></div>
+        <div class="s-meta">
+          <div class="s-name">Imperial Plum</div>
+          <div class="s-hex">#6F3374</div>
+          <div class="s-codes">RGB 111, 51, 116 · CMYK 4, 56, 0, 55</div>
+          <div class="s-codes">oklch(42.8% 0.123 324)</div>
+          <div class="s-role">'LifeAtlas' wordmark, ribbon tail, primary brand accent</div>
+          <div class="s-wcag">White 8.74:1 · Indigo 1.79:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#9E4868;"></div>
+        <div class="s-meta">
+          <div class="s-name">Berry Rose</div>
+          <div class="s-hex">#9E4868</div>
+          <div class="s-codes">RGB 158, 72, 104 · CMYK 0, 54, 34, 38</div>
+          <div class="s-codes">oklch(52.1% 0.119 359)</div>
+          <div class="s-role">Tagline ('EVERY BIOLOGY PROJECT STARTS WITH GENOME'), warm-cool bridge, highlights</div>
+          <div class="s-wcag">White 5.86:1 · Indigo 2.66:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#BC6055;"></div>
+        <div class="s-meta">
+          <div class="s-name">Terracotta Coral</div>
+          <div class="s-hex">#BC6055</div>
+          <div class="s-codes">RGB 188, 96, 85 · CMYK 0, 49, 55, 26</div>
+          <div class="s-codes">oklch(59.6% 0.121 28)</div>
+          <div class="s-role">Warm ribbon midtone, community & energy accent</div>
+          <div class="s-wcag">White 4.25:1 · Indigo 3.67:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#D48863;"></div>
+        <div class="s-meta">
+          <div class="s-name">Warm Apricot</div>
+          <div class="s-hex">#D48863</div>
+          <div class="s-codes">RGB 212, 136, 99 · CMYK 0, 36, 53, 17</div>
+          <div class="s-codes">oklch(69.7% 0.107 46)</div>
+          <div class="s-role">Warm ribbon highlight, oval marker, optimistic accent</div>
+          <div class="s-wcag">White 2.8:1 · Indigo 5.58:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#8467A0;"></div>
+        <div class="s-meta">
+          <div class="s-name">Soft Lavender</div>
+          <div class="s-hex">#8467A0</div>
+          <div class="s-codes">RGB 132, 103, 160 · CMYK 17, 36, 0, 37</div>
+          <div class="s-codes">oklch(56.5% 0.092 307)</div>
+          <div class="s-role">Translucent cool capsule tint, subtle UI borders</div>
+          <div class="s-wcag">White 4.74:1 · Indigo 3.29:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#C97D82;"></div>
+        <div class="s-meta">
+          <div class="s-name">Soft Blush</div>
+          <div class="s-hex">#C97D82</div>
+          <div class="s-codes">RGB 201, 125, 130 · CMYK 0, 38, 35, 21</div>
+          <div class="s-codes">oklch(67.1% 0.095 16)</div>
+          <div class="s-role">Translucent warm capsule tint, secondary washes</div>
+          <div class="s-wcag">White 3.12:1 · Indigo 5.01:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#F7F6FA;border:1px solid #E2DFEC;"></div>
+        <div class="s-meta">
+          <div class="s-name">Gallery Paper</div>
+          <div class="s-hex">#F7F6FA</div>
+          <div class="s-codes">RGB 247, 246, 250 · CMYK 1, 2, 0, 2</div>
+          <div class="s-codes">oklch(97.5% 0.005 298)</div>
+          <div class="s-role">Light UI canvas, subtle section banding</div>
+          <div class="s-wcag">White 1.08:1 · Indigo 14.51:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#E2DFEC;border:1px solid #E2DFEC;"></div>
+        <div class="s-meta">
+          <div class="s-name">Hairline Lilac</div>
+          <div class="s-hex">#E2DFEC</div>
+          <div class="s-codes">RGB 226, 223, 236 · CMYK 4, 6, 0, 7</div>
+          <div class="s-codes">oklch(91.0% 0.018 297)</div>
+          <div class="s-role">Dividers, borders, co-branding rule</div>
+          <div class="s-wcag">White 1.31:1 · Indigo 11.89:1</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#5E5A78;"></div>
+        <div class="s-meta">
+          <div class="s-name">Slate Ink</div>
+          <div class="s-hex">#5E5A78</div>
+          <div class="s-codes">RGB 94, 90, 120 · CMYK 22, 25, 0, 53</div>
+          <div class="s-codes">oklch(48.3% 0.048 291)</div>
+          <div class="s-role">Secondary body text, metadata, captions</div>
+          <div class="s-wcag">White 6.54:1 · Indigo 2.39:1</div>
+        </div>
+      </div></div>
+  <div style="margin-top:10px;background:#F7F6FA;border:1px solid #E2DFEC;border-radius:9px;padding:12px 16px;display:grid;grid-template-columns:1.1fr 1fr 0.9fr;gap:18px;align-items:center">
+    <div>
+      <div style="font-size:9px;letter-spacing:1.4px;color:#9E4868;font-weight:600;margin-bottom:2px">PRIMARY WORDMARK &amp; UI SANS</div>
+      <div style="font-size:28px;letter-spacing:-0.8px;line-height:1.1"><strong style="color:#1F1F47">Open</strong><span style="color:#6F3374">LifeAtlas</span></div>
+      <div style="font-size:9.5px;color:#5E5A78;margin-top:3px">Helvetica Neue / Avenir Next / Arial · Clean humanist neo-grotesque matching GetGenome</div>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:1.4px;color:#9E4868;font-weight:600;margin-bottom:2px">TAGLINE &amp; SECTION LABELS</div>
+      <div style="font-size:11px;letter-spacing:1.2px;color:#9E4868;font-weight:600;line-height:1.35">EVERY BIOLOGY PROJECT STARTS WITH GENOME</div>
+      <div style="font-size:9.5px;color:#5E5A78;margin-top:3px">Uppercase, weight 500, tracking +0.08em</div>
+    </div>
+    <div>
+      <div style="font-size:9px;letter-spacing:1.4px;color:#9E4868;font-weight:600;margin-bottom:2px">MACHINE IDENTIFIERS (MONO)</div>
+      <div style="font-size:13px;font-family:'SF Mono',Menlo,monospace;color:#1F1F47">GCA_000001405.40 · Q756</div>
+      <div style="font-size:9.5px;color:#5E5A78;margin-top:3px">DM Mono / SF Mono · Accessions, DOIs, hashes</div>
+    </div>
+  </div>
+  <div class="p-foot"><span>Contrast ratios measured programmatically against #FFFFFF and #1F1F47</span><span>Page 5 of 6</span></div>
+</section>
+
+<!-- PAGE 6: SUB-PORTAL ARCHITECTURE & VOICE -->
+<section class="page">
+  <div class="top-stripe"></div>
+  <div class="p-head">
+    <div><div class="p-num">05 · Federated Sub-Portals &amp; Voice</div><div class="p-title">One Modular System Across Every Clade</div></div>
+    <div class="p-num">Tier 1 &amp; Tier 2 Portals</div>
+  </div>
+  <div class="sp-grid"><div class="sp-cell"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img" aria-label="OpenPlants — OpenLifeAtlas portal">
+  <defs>
+    <linearGradient id="sp-openplants-w" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#4B9470"/>
+      <stop offset="100%" stop-color="#2E7052"/>
+    </linearGradient>
+    <linearGradient id="sp-openplants-c" x1="15%" y1="10%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="100%" stop-color="#163B2C"/>
+    </linearGradient>
+    <clipPath id="sp-openplants-clip">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(8,10) scale(0.6667)">
+    <path fill="url(#sp-openplants-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+    <path fill="url(#sp-openplants-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openplants-w)" transform="rotate(-40 120 120)"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openplants-c)" transform="rotate(50 120 120)"/>
+    <g clip-path="url(#sp-openplants-clip)">
+      <rect x="47" y="88" width="146" height="64" rx="32" fill="#163B2C" transform="rotate(50 120 120)"/>
+    </g>
+    <path d="M 120,90 C 142,102 146,130 120,148 C 94,130 98,102 120,90 Z" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/><line x1="120" y1="98" x2="120" y2="152" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="38" cy="44" rx="13" ry="9" fill="#4B9470" transform="rotate(-44 38 44)"/>
+    <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#2E7052" transform="rotate(45 202.25 196.25)"/>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" text-anchor="start">
+    <text x="184" y="64" font-size="13.5" font-weight="600" letter-spacing="2" fill="#2E7052">TIER 1 · ARCHAEPLASTIDA</text>
+    <text x="182" y="114" font-size="50" letter-spacing="-1.2">
+      <tspan font-weight="600" fill="#1F1F47">Open</tspan><tspan font-weight="400" fill="#2E7052">Plants</tspan>
+    </text>
+    <text x="184" y="142" font-size="13.5" font-weight="400" letter-spacing="1.4" fill="#5E5A78">An OpenLifeAtlas Federated Portal</text>
+  </g>
+</svg>
+</div><div class="sp-cell"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img" aria-label="OpenFungi — OpenLifeAtlas portal">
+  <defs>
+    <linearGradient id="sp-openfungi-w" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#D69454"/>
+      <stop offset="100%" stop-color="#B86E2E"/>
+    </linearGradient>
+    <linearGradient id="sp-openfungi-c" x1="15%" y1="10%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="100%" stop-color="#4D2B10"/>
+    </linearGradient>
+    <clipPath id="sp-openfungi-clip">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(8,10) scale(0.6667)">
+    <path fill="url(#sp-openfungi-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+    <path fill="url(#sp-openfungi-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openfungi-w)" transform="rotate(-40 120 120)"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openfungi-c)" transform="rotate(50 120 120)"/>
+    <g clip-path="url(#sp-openfungi-clip)">
+      <rect x="47" y="88" width="146" height="64" rx="32" fill="#4D2B10" transform="rotate(50 120 120)"/>
+    </g>
+    <path d="M 102,146 L 120,122 L 138,146 M 120,122 L 120,98" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="120" cy="95" r="8" fill="#fff"/><circle cx="99" cy="126" r="4.5" fill="#fff"/><circle cx="141" cy="126" r="4.5" fill="#fff"/>
+    <ellipse cx="38" cy="44" rx="13" ry="9" fill="#D69454" transform="rotate(-44 38 44)"/>
+    <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#B86E2E" transform="rotate(45 202.25 196.25)"/>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" text-anchor="start">
+    <text x="184" y="64" font-size="13.5" font-weight="600" letter-spacing="2" fill="#B86E2E">TIER 1 · AMORPHEA</text>
+    <text x="182" y="114" font-size="50" letter-spacing="-1.2">
+      <tspan font-weight="600" fill="#1F1F47">Open</tspan><tspan font-weight="400" fill="#B86E2E">Fungi</tspan>
+    </text>
+    <text x="184" y="142" font-size="13.5" font-weight="400" letter-spacing="1.4" fill="#5E5A78">An OpenLifeAtlas Federated Portal</text>
+  </g>
+</svg>
+</div><div class="sp-cell"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img" aria-label="OpenOomycetes — OpenLifeAtlas portal">
+  <defs>
+    <linearGradient id="sp-openoomycetes-w" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#5295A3"/>
+      <stop offset="100%" stop-color="#2D6D7A"/>
+    </linearGradient>
+    <linearGradient id="sp-openoomycetes-c" x1="15%" y1="10%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="100%" stop-color="#15363E"/>
+    </linearGradient>
+    <clipPath id="sp-openoomycetes-clip">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(8,10) scale(0.6667)">
+    <path fill="url(#sp-openoomycetes-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+    <path fill="url(#sp-openoomycetes-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openoomycetes-w)" transform="rotate(-40 120 120)"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openoomycetes-c)" transform="rotate(50 120 120)"/>
+    <g clip-path="url(#sp-openoomycetes-clip)">
+      <rect x="47" y="88" width="146" height="64" rx="32" fill="#15363E" transform="rotate(50 120 120)"/>
+    </g>
+    <circle cx="120" cy="108" r="14" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="120" cy="108" r="4.5" fill="#fff"/><path d="M 120,122 L 120,148 M 120,136 L 102,147 M 120,136 L 138,147" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+    <ellipse cx="38" cy="44" rx="13" ry="9" fill="#5295A3" transform="rotate(-44 38 44)"/>
+    <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#2D6D7A" transform="rotate(45 202.25 196.25)"/>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" text-anchor="start">
+    <text x="184" y="64" font-size="13.5" font-weight="600" letter-spacing="2" fill="#2D6D7A">TIER 1 · TSAR</text>
+    <text x="182" y="114" font-size="50" letter-spacing="-1.2">
+      <tspan font-weight="600" fill="#1F1F47">Open</tspan><tspan font-weight="400" fill="#2D6D7A">Oomycetes</tspan>
+    </text>
+    <text x="184" y="142" font-size="13.5" font-weight="400" letter-spacing="1.4" fill="#5E5A78">An OpenLifeAtlas Federated Portal</text>
+  </g>
+</svg>
+</div><div class="sp-cell"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img" aria-label="OpenMammals — OpenLifeAtlas portal">
+  <defs>
+    <linearGradient id="sp-openmammals-w" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#6674AD"/>
+      <stop offset="100%" stop-color="#3E4A7D"/>
+    </linearGradient>
+    <linearGradient id="sp-openmammals-c" x1="15%" y1="10%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="100%" stop-color="#1B2140"/>
+    </linearGradient>
+    <clipPath id="sp-openmammals-clip">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(8,10) scale(0.6667)">
+    <path fill="url(#sp-openmammals-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+    <path fill="url(#sp-openmammals-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openmammals-w)" transform="rotate(-40 120 120)"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openmammals-c)" transform="rotate(50 120 120)"/>
+    <g clip-path="url(#sp-openmammals-clip)">
+      <rect x="47" y="88" width="146" height="64" rx="32" fill="#1B2140" transform="rotate(50 120 120)"/>
+    </g>
+    <path d="M 97,114 C 108,100 132,100 143,114" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M 97,128 C 108,142 132,142 143,128" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="105" cy="121" r="3.6" fill="#fff"/><circle cx="120" cy="121" r="4.6" fill="#fff"/><circle cx="135" cy="121" r="3.6" fill="#fff"/>
+    <ellipse cx="38" cy="44" rx="13" ry="9" fill="#6674AD" transform="rotate(-44 38 44)"/>
+    <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#3E4A7D" transform="rotate(45 202.25 196.25)"/>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" text-anchor="start">
+    <text x="184" y="64" font-size="13.5" font-weight="600" letter-spacing="2" fill="#3E4A7D">TIER 1 · METAZOA</text>
+    <text x="182" y="114" font-size="50" letter-spacing="-1.2">
+      <tspan font-weight="600" fill="#1F1F47">Open</tspan><tspan font-weight="400" fill="#3E4A7D">Mammals</tspan>
+    </text>
+    <text x="184" y="142" font-size="13.5" font-weight="400" letter-spacing="1.4" fill="#5E5A78">An OpenLifeAtlas Federated Portal</text>
+  </g>
+</svg>
+</div><div class="sp-cell"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img" aria-label="OpenPlantNLR — OpenLifeAtlas portal">
+  <defs>
+    <linearGradient id="sp-openplantnlr-w" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#C48A45"/>
+      <stop offset="100%" stop-color="#8B4D6F"/>
+    </linearGradient>
+    <linearGradient id="sp-openplantnlr-c" x1="15%" y1="10%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#8467A0"/>
+      <stop offset="100%" stop-color="#2B1B36"/>
+    </linearGradient>
+    <clipPath id="sp-openplantnlr-clip">
+      <rect x="47" y="88" width="146" height="64" rx="32" transform="rotate(-40 120 120)"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(8,10) scale(0.6667)">
+    <path fill="url(#sp-openplantnlr-w)" d="M 46,166 C 17,120 27,59 75,32 C 102,17 134,17 160,31 C 127,27 95,38 72,61 C 41,92 36,136 55,168 C 52,171 48,170 46,166 Z"/>
+    <path fill="url(#sp-openplantnlr-c)" d="M 194,74 C 223,120 213,181 165,208 C 138,223 106,223 80,209 C 113,213 145,202 168,179 C 199,148 204,104 185,72 C 188,69 192,70 194,74 Z"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openplantnlr-w)" transform="rotate(-40 120 120)"/>
+    <rect x="47" y="88" width="146" height="64" rx="32" fill="url(#sp-openplantnlr-c)" transform="rotate(50 120 120)"/>
+    <g clip-path="url(#sp-openplantnlr-clip)">
+      <rect x="47" y="88" width="146" height="64" rx="32" fill="#2B1B36" transform="rotate(50 120 120)"/>
+    </g>
+    <path d="M 120,92 L 143,102 L 143,121 C 143,136 132,145 120,151 C 108,145 97,136 97,121 L 97,102 Z" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/><path d="M 111,120 L 120,129 L 132,113" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="38" cy="44" rx="13" ry="9" fill="#C48A45" transform="rotate(-44 38 44)"/>
+    <rect x="193" y="187" width="18.5" height="18.5" rx="3.2" fill="#8B4D6F" transform="rotate(45 202.25 196.25)"/>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, 'Avenir Next', Arial, sans-serif" text-anchor="start">
+    <text x="184" y="64" font-size="13.5" font-weight="600" letter-spacing="2" fill="#8B4D6F">TIER 2 · IMMUNE RECEPTORS</text>
+    <text x="182" y="114" font-size="50" letter-spacing="-1.2">
+      <tspan font-weight="600" fill="#1F1F47">Open</tspan><tspan font-weight="400" fill="#8B4D6F">PlantNLR</tspan>
+    </text>
+    <text x="184" y="142" font-size="13.5" font-weight="400" letter-spacing="1.4" fill="#5E5A78">An OpenLifeAtlas Federated Portal</text>
+  </g>
+</svg>
+</div><div class="sp-cell sp-cell--future">
+        <div>
+          <div style="font-size:8.5px;letter-spacing:1.4px;color:#9E4868;font-weight:600;margin-bottom:4px">RESERVE SUPERGROUP SLOTS</div>
+          <div style="font-size:13px;font-weight:600;color:#1F1F47;margin-bottom:3px">Extensible Portal Architecture</div>
+          <div style="font-size:9px;color:#5E5A78;line-height:1.4">Bacteria · Archaea · Viruses · OpenAlgae · OpenAlveolates · OpenArthropods · OpenVertebrates · OpenDiscoba · OpenMetamonada · OpenHaptista · OpenCryptista</div>
+        </div>
+      </div></div>
+  <div class="clade-row">
+      <div class="clade-item">
+        <div class="clade-bar" style="background:linear-gradient(90deg,#4B9470,#2E7052,#163B2C)"></div>
+        <div class="clade-name">OpenPlants</div>
+        <div class="clade-tier">TIER 1 · ARCHAEPLASTIDA</div>
+        <div class="clade-hex">#2E7052 · #4B9470 · #163B2C</div>
+      </div>
+      <div class="clade-item">
+        <div class="clade-bar" style="background:linear-gradient(90deg,#D69454,#B86E2E,#4D2B10)"></div>
+        <div class="clade-name">OpenFungi</div>
+        <div class="clade-tier">TIER 1 · AMORPHEA</div>
+        <div class="clade-hex">#B86E2E · #D69454 · #4D2B10</div>
+      </div>
+      <div class="clade-item">
+        <div class="clade-bar" style="background:linear-gradient(90deg,#5295A3,#2D6D7A,#15363E)"></div>
+        <div class="clade-name">OpenOomycetes</div>
+        <div class="clade-tier">TIER 1 · TSAR</div>
+        <div class="clade-hex">#2D6D7A · #5295A3 · #15363E</div>
+      </div>
+      <div class="clade-item">
+        <div class="clade-bar" style="background:linear-gradient(90deg,#6674AD,#3E4A7D,#1B2140)"></div>
+        <div class="clade-name">OpenMammals</div>
+        <div class="clade-tier">TIER 1 · METAZOA</div>
+        <div class="clade-hex">#3E4A7D · #6674AD · #1B2140</div>
+      </div>
+      <div class="clade-item">
+        <div class="clade-bar" style="background:linear-gradient(90deg,#C48A45,#8B4D6F,#2B1B36)"></div>
+        <div class="clade-name">OpenPlantNLR</div>
+        <div class="clade-tier">TIER 2 · IMMUNE RECEPTORS</div>
+        <div class="clade-hex">#8B4D6F · #C48A45 · #2B1B36</div>
+      </div></div>
+  <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card" style="padding:12px 16px">
+      <h3>Brand Voice &amp; Messaging Pillars</h3>
+      <p><strong>Tone:</strong> Rigorous, welcoming, transparent, and non-commercial. Speak plainly to researchers, students, and educators across every career stage and country.</p>
+      <p style="margin-top:5px"><strong>Headline:</strong> <em>"Every biology project starts with genome."</em> · <strong>Subhead:</strong> <em>"From genome portals to curated biology."</em></p>
+    </div>
+    <div class="card" style="padding:12px 16px">
+      <h3>Key Package Locations</h3>
+      <p><code>concepts/</code> (4 logo options) · <code>primary/</code> (full-color, reversed, mono, favicons, avatars, sub-portals) · <code>social/</code> (OG 1200×630 &amp; X 1500×500) · <code>design-tokens.json</code> / <code>.css</code> · <code>BRAND_GUIDELINES.md</code></p>
+    </div>
+  </div>
+  <div class="p-foot"><span>OpenLifeAtlas Brand Guidelines · v1.0 · Ready for web, print, Zenodo &amp; GitHub</span><span>Page 6 of 6</span></div>
+</section>
+
+</body></html>
