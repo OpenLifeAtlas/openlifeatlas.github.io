@@ -15,7 +15,7 @@ This repository hosts the Tier 0 root gateway for **OpenLifeAtlas** (`https://op
 ## Structure
 
 - `site/` — Zero-dependency static gateway deployed to GitHub Pages (`index.html`, `registry.txt`, `registry.json`, `data/tree.json`, `data/manifests/`, `assets/`, `assets/ola/`, `css/`, `js/`)
-- `OpenLifeAtlas logos and brand/OpenLifeAtlas-brand-kit/` — Official **Living Globe** logo, favicon, app icon, social preview, and brand guide (`old/` holds retired drafts)
+- `OpenLifeAtlas logos and brand/OpenLifeAtlas-brand-kit/` — Official **Living Globe** logo, favicon, app icon, social preview, and brand guide
 - `tree.json` — Curated 9-supergroup Eukaryota display topology v1.0 aligned with Wikipedia/Wikidata consensus (expanding to Bacteria, Archaea, and Viruses slots)
 - `schemas/openlifeatlas-manifest.schema.json` — Draft 2020-12 manifest JSON Schema
 - `scripts/validate.py` — Validator for `tree.json`, schema, and manifests

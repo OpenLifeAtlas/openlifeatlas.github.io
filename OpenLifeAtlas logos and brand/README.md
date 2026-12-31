@@ -3,7 +3,6 @@
 The canonical **OpenLifeAtlas** logo, symbol (**Living Globe**), favicons, app icons, social previews, palette, and brand guide live in:
 
 - **[`OpenLifeAtlas-brand-kit/`](OpenLifeAtlas-brand-kit/)** — Official active brand kit ([`README.md`](OpenLifeAtlas-brand-kit/README.md) · [`OpenLifeAtlas-brand-guide.pdf`](OpenLifeAtlas-brand-kit/OpenLifeAtlas-brand-guide.pdf) · [`web/README.md`](OpenLifeAtlas-brand-kit/web/README.md))
-- **[`old/`](old/)** — Retired previous drafts (Concept A–D explorations and prior brand book). Do **not** use for new work.
 
 ## Official Motto (Exact Wording)
 
