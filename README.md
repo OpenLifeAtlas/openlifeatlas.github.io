@@ -1,6 +1,6 @@
 # OpenLifeAtlas
 
-**Every biology project starts with genome.**  
+**Every biology project starts with a genome.**  
 **From genome portals to curated biology.**
 
 This repository hosts the Tier 0 root gateway for **OpenLifeAtlas** (`https://openlifeatlas.github.io/`), an open-science initiative of **[GetGenome](https://getgenome.net/)** (Registered Charity in England & Wales No. 1201069), linking independent clade-level genome portals (Tier 1) and specialized living-evidence domain portals (Tier 2) across **all life — Eukaryota, Bacteria, Archaea, and Viruses** — through flat `manifest.json` feeds and a versioned `tree.json` backbone.
@@ -14,8 +14,8 @@ This repository hosts the Tier 0 root gateway for **OpenLifeAtlas** (`https://op
 
 ## Structure
 
-- `site/` — Zero-dependency static gateway deployed to GitHub Pages (`index.html`, `registry.txt`, `registry.json`, `data/tree.json`, `data/manifests/`, `assets/`, `assets/brand/`, `css/`, `js/`)
-- `OpenLifeAtlas logos and brand/` — Selected Concept A (*Atlas Ribbon Globe*) vector logos, reversed/monochrome variants, favicons, social banners, tokens, and 6-page Brand Book PDF
+- `site/` — Zero-dependency static gateway deployed to GitHub Pages (`index.html`, `registry.txt`, `registry.json`, `data/tree.json`, `data/manifests/`, `assets/`, `assets/ola/`, `css/`, `js/`)
+- `OpenLifeAtlas logos and brand/OpenLifeAtlas-brand-kit/` — Official **Living Globe** logo, favicon, app icon, social preview, and brand guide (`old/` holds retired drafts)
 - `tree.json` — Curated 9-supergroup Eukaryota display topology v1.0 aligned with Wikipedia/Wikidata consensus (expanding to Bacteria, Archaea, and Viruses slots)
 - `schemas/openlifeatlas-manifest.schema.json` — Draft 2020-12 manifest JSON Schema
 - `scripts/validate.py` — Validator for `tree.json`, schema, and manifests

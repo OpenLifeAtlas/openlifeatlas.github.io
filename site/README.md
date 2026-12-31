@@ -14,9 +14,11 @@ site/
 ├── data/
 │   ├── tree.json               # 9-supergroup Eukaryota display topology (Wikipedia/Wikidata consensus)
 │   └── manifests/              # Verified snapshot fallbacks (2026-12-27) for offline / CORS-free use
-├── assets/                     # Scientific line-art plates + social preview images
+├── assets/
+│   ├── ola/                    # Official Living Globe logos, favicons, manifest & Open Graph preview
+│   └── *.png                   # Scientific line-art plates
 ├── css/
-│   ├── tokens.css              # Design tokens (OKLCH, Vollkorn + Hanken Grotesk + Newsreader)
+│   ├── tokens.css              # Design tokens (Living Globe palette: #211F47, #4D2B83, #713477, #B04664, #DC7847)
 │   ├── base.css                # Accessibility, resets, focus rings, reduced motion
 │   └── folio.css               # Responsive editorial layout & interactive components
 └── js/

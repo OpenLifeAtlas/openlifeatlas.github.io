@@ -1,20 +1,22 @@
-/* OpenLifeAtlas Brand Tokens — Concept A (Atlas Ribbon Globe) · GetGenome Family */
-/* Palette & typography synchronized with OpenLifeAtlas logos and brand/design-tokens.css */
+/* OpenLifeAtlas Brand Tokens — Official Living Globe Brand Kit (GetGenome Family) */
+/* Palette matches OpenLifeAtlas logos and brand/OpenLifeAtlas-brand-kit/web/ola/colours.css */
 
 :root {
-  /* Core GetGenome-family palette */
-  --ola-indigo: #1F1F47;
-  --ola-indigo-deep: #141432;
-  --ola-violet: #4B2B7B;
+  /* Core Living Globe palette */
+  --ola-navy: #211F47;
+  --ola-indigo: #211F47;
+  --ola-indigo-deep: #151430;
+  --ola-violet: #4D2B83;
   --ola-violet-bright: #9B7EC8;
-  --ola-plum: #6F3374;
+  --ola-plum: #713477;
   --ola-plum-bright: #B584C2;
-  --ola-berry: #9E4868;
-  --ola-berry-bright: #D4889F;
-  --ola-coral: #BC6055;
-  --ola-apricot: #D48863;
-  --ola-lavender: #8467A0;
-  --ola-blush: #C97D82;
+  --ola-berry: #B04664;
+  --ola-berry-bright: #DA8FA2;
+  --ola-coral: #DC7847;
+  --ola-apricot: #DC7847;
+  --ola-lavender: #8769A6;
+  --ola-blush: #CC7F88;
+  --ola-paper: #FFFFFF;
 
   /* Surfaces & accessible ink */
   --color-paper: #FFFFFF;
@@ -22,32 +24,32 @@
   --color-paper-3: #EFECF5;
   --color-paper-plate: #FFFFFF;
 
-  --color-ink: #1F1F47;
-  --color-ink-2: #333056;
+  --color-ink: #211F47;
+  --color-ink-2: #343159;
   --color-muted: #5E5A78;
   --color-ink-inverse: #FFFFFF;
   --color-ink-inverse-muted: #C8C2DF;
 
   --color-rule: #E2DFEC;
   --color-rule-2: #C8C1DC;
-  --color-rule-inverse: #484575;
+  --color-rule-inverse: #494678;
 
-  /* Signal accent (Imperial Plum primary, Royal Violet hover, Warm Apricot on dark) */
-  --color-accent: #6F3374;
-  --color-accent-hover: #4B2B7B;
-  --color-accent-2: #D48863;
+  /* Signal accent (Plum primary, Violet hover, Coral on dark) */
+  --color-accent: #713477;
+  --color-accent-hover: #4D2B83;
+  --color-accent-2: #DC7847;
   --color-accent-ink: #FFFFFF;
-  --color-focus: #4B2B7B;
+  --color-focus: #4D2B83;
 
   /* Signature gradients */
-  --ola-grad-warm: linear-gradient(135deg, #D48863 0%, #BC6055 52%, #9E4868 100%);
-  --ola-grad-cool: linear-gradient(135deg, #1F1F47 0%, #4B2B7B 52%, #6F3374 100%);
-  --ola-grad-spectrum: linear-gradient(90deg, #D48863 0%, #BC6055 28%, #9E4868 54%, #6F3374 78%, #1F1F47 100%);
+  --ola-grad-warm: linear-gradient(135deg, #DC7847 0%, #B04664 100%);
+  --ola-grad-cool: linear-gradient(135deg, #211F47 0%, #4D2B83 52%, #713477 100%);
+  --ola-grad-spectrum: linear-gradient(90deg, #DC7847 0%, #B04664 35%, #713477 65%, #4D2B83 84%, #211F47 100%);
 
   /* Full-bleed wash bands */
   --tint-moss: #F5F3FA;
   --tint-clay: #FAF4F3;
-  --color-band-deep: #1F1F47;
+  --color-band-deep: #211F47;
 
   /* Five federated sub-portal clade pigments (matched to brand book) */
   --clade-plants: #2E7052;
@@ -64,7 +66,7 @@
   /* Domain pigments for non-eukaryotic life */
   --domain-bacteria: #2D6D7A;
   --domain-archaea: #B86E2E;
-  --domain-viruses: #9E4868;
+  --domain-viruses: #B04664;
 
   /* Typography — matches GetGenome & OpenLifeAtlas wordmark */
   --font-display: "Helvetica Neue", "Avenir Next", Helvetica, Arial, sans-serif;

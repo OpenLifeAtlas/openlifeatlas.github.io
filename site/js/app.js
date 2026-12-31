@@ -694,7 +694,7 @@
       rank: "acellular_realm",
       wikidata_qid: "Q808",
       ncbi_taxid: 10239,
-      color: "#9E4868",
+      color: "#B04664",
       support_status: "open custodian slot",
       note:
         "Viruses & bacteriophages — DNA and RNA viral lineages across ICTV taxonomy and Baltimore classes infecting plants, fungi, animals, bacteria, and archaea. Open custodian slot ready for OpenViruses or specialized phage/virome portals.",
@@ -1256,14 +1256,14 @@
     if (copyShare) {
       copyShare.addEventListener("click", async () => {
         const text =
-          "OpenLifeAtlas — Every biology project starts with genome. From genome portals to curated biology " +
+          "OpenLifeAtlas — Every biology project starts with a genome. From genome portals to curated biology " +
           "across eukaryotes, bacteria, archaea, and viruses. An open-science initiative of GetGenome " +
           "(getgenome.net). No paywall. CC-BY-4.0 data / MIT code.";
         try {
           await navigator.clipboard.writeText(text);
           showToast("Share post copied");
         } catch (_) {
-          showToast("Share banner ready in assets/brand/og-banner-1200x630.png");
+          showToast("Social preview ready at assets/ola/open-graph.png");
         }
       });
     }

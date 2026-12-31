@@ -217,8 +217,9 @@
 }
 
 .wordmark__logo {
-  height: 36px;
+  height: 40px;
   width: auto;
+  max-width: 100%;
   display: block;
 }
 
@@ -261,7 +262,7 @@
 }
 
 .footer-logo {
-  width: min(290px, 100%);
+  width: min(320px, 100%);
   height: auto;
   display: block;
 }
@@ -297,8 +298,17 @@
   gap: var(--space-lg);
 }
 
+.gg-cobrand picture {
+  display: block;
+  flex: 1 1 540px;
+  max-width: 780px;
+  min-width: 0;
+}
+
 .gg-cobrand img {
-  max-width: min(640px, 100%);
+  display: block;
+  width: 100%;
+  max-width: 100%;
   height: auto;
 }
 
@@ -427,7 +437,7 @@
 
 @media (max-width: 48rem) {
   .wordmark__logo {
-    height: 30px;
+    height: 32px;
   }
 
   .hero__eyebrow {

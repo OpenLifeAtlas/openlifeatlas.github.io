@@ -4,20 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenLifeAtlas — From genome portals to curated biology</title>
-  <meta name="description" content="Every biology project starts with genome. A federated three-tier gateway linking clade genome portals across all life — eukaryotes, bacteria, archaea, and viruses — to curated living-evidence domain portals. An open-science initiative of GetGenome.">
-  <meta property="og:title" content="OpenLifeAtlas — Every biology project starts with genome.">
+  <meta name="description" content="Every biology project starts with a genome. A federated three-tier gateway linking clade genome portals across all life — eukaryotes, bacteria, archaea, and viruses — to curated living-evidence domain portals. An open-science initiative of GetGenome.">
+  <meta property="og:title" content="OpenLifeAtlas — Every biology project starts with a genome.">
   <meta property="og:description" content="From genome portals to curated biology across eukaryotes, bacteria, archaea, and viruses. An open-science initiative of GetGenome. No paywall. CC-BY-4.0 data. MIT code.">
-  <meta property="og:image" content="assets/brand/og-banner-1200x630.png">
+  <meta property="og:image" content="https://openlifeatlas.github.io/assets/ola/open-graph.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenLifeAtlas. Every biology project starts with a genome. An initiative of GetGenome.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenLifeAtlas">
-  <meta name="twitter:description" content="Every biology project starts with genome. From genome portals to curated biology across all life — eukaryotes, bacteria, archaea, and viruses.">
-  <meta name="twitter:image" content="assets/brand/og-banner-1200x630.png">
-  <meta name="theme-color" content="#1F1F47">
-  <link rel="icon" type="image/svg+xml" href="assets/brand/openlifeatlas-icon-color.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon-180.png">
+  <meta name="twitter:description" content="Every biology project starts with a genome. From genome portals to curated biology across all life — eukaryotes, bacteria, archaea, and viruses.">
+  <meta name="twitter:image" content="https://openlifeatlas.github.io/assets/ola/open-graph.png">
+  <meta name="theme-color" content="#211F47">
+  <link rel="icon" href="assets/ola/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="assets/ola/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/ola/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/ola/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/ola/apple-touch-icon.png">
+  <link rel="manifest" href="assets/ola/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -32,7 +37,7 @@
     <div class="brand-stripe" aria-hidden="true"></div>
     <div class="wrap site-nav__inner">
       <a class="wordmark" href="#top" aria-label="OpenLifeAtlas home">
-        <img class="wordmark__logo" src="assets/brand/openlifeatlas-horizontal-color.svg" alt="OpenLifeAtlas" width="183" height="36">
+        <img class="wordmark__logo" src="assets/ola/logo.svg" alt="OpenLifeAtlas" width="255" height="48">
       </a>
 
       <nav aria-label="Primary navigation">
@@ -79,7 +84,7 @@
             <span class="hero__eyebrow-dot" aria-hidden="true"></span>
             An open-science initiative of GetGenome
           </a>
-          <h1>Every biology project starts with genome.</h1>
+          <h1>Every biology project starts with a genome.</h1>
           <p class="hero__lead">From genome portals to curated biology.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#portals">Explore the portals</a>
@@ -330,9 +335,9 @@
         <div class="bridge-layout">
           <div class="triangle-stage" id="triangle-stage">
             <svg class="triangle-svg" viewBox="0 0 640 420" fill="none" aria-hidden="true">
-              <path id="edge-oom-plants" d="M174 134 Q320 96 466 134" stroke="#D48863" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
-              <path id="edge-plants-nlr" d="M478 168 Q430 250 364 282" stroke="#D48863" stroke-width="2.5" opacity="0.95"/>
-              <path id="edge-oom-nlr" d="M162 168 Q210 250 276 282" stroke="#D48863" stroke-width="2.5" opacity="0.95"/>
+              <path id="edge-oom-plants" d="M174 134 Q320 96 466 134" stroke="#DC7847" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+              <path id="edge-plants-nlr" d="M478 168 Q430 250 364 282" stroke="#DC7847" stroke-width="2.5" opacity="0.95"/>
+              <path id="edge-oom-nlr" d="M162 168 Q210 250 276 282" stroke="#DC7847" stroke-width="2.5" opacity="0.95"/>
             </svg>
 
             <div class="triangle-node triangle-node--oomycetes is-lit" data-node="oomycetes">
@@ -510,7 +515,10 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
         </div>
 
         <div class="gg-cobrand">
-          <img src="assets/brand/openlifeatlas-cobrand-getgenome.svg" alt="OpenLifeAtlas — An initiative of GetGenome (Genomics for All, UK Charity 1201069)" width="620" height="114">
+          <picture>
+            <source media="(min-width: 1150px)" srcset="assets/ola/footer.svg">
+            <img src="assets/ola/logo-GetGenome.svg" alt="OpenLifeAtlas, an initiative of GetGenome. Every biology project starts with a genome." width="1292" height="160">
+          </picture>
           <span class="gg-charity-badge">UK Registered Charity No. 1201069</span>
         </div>
 
@@ -645,7 +653,7 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img class="footer-logo" src="assets/brand/openlifeatlas-stacked-tagline.svg" alt="OpenLifeAtlas — Every biology project starts with genome." width="290" height="102">
+          <img class="footer-logo" src="assets/ola/logo-with-motto.svg" alt="OpenLifeAtlas. Every biology project starts with a genome." width="924" height="224">
           <p>From genome portals to curated biology — across eukaryotes, bacteria, archaea, and viruses. An open-science initiative of <a href="https://getgenome.net/" target="_blank" rel="noopener noreferrer">GetGenome</a> (UK Charity No. 1201069).</p>
           <p class="caption-note">Data and manifests under CC-BY-4.0. Gateway code under MIT.</p>
           <div>
@@ -677,7 +685,7 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
           <a href="registry.txt" target="_blank" rel="noopener noreferrer">registry.txt</a>
           <a href="registry.json" target="_blank" rel="noopener noreferrer">registry.json</a>
           <a href="data/tree.json" target="_blank" rel="noopener noreferrer">tree.json</a>
-          <a href="assets/brand/og-banner-1200x630.png" target="_blank" rel="noopener noreferrer">Social banner</a>
+          <a href="assets/ola/open-graph.png" target="_blank" rel="noopener noreferrer">Social preview</a>
         </div>
       </div>
 
