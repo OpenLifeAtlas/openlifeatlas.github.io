@@ -655,6 +655,10 @@
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
+.tree-pin:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .tree-pin {
   display: grid;
   grid-template-columns: 10px minmax(0, 1fr);
@@ -1000,6 +1004,7 @@
 .portal-plate[data-accent="fungi"] { --clade-color: var(--clade-fungi); }
 .portal-plate[data-accent="oomycetes"] { --clade-color: var(--clade-oomycetes); }
 .portal-plate[data-accent="mammals"] { --clade-color: var(--clade-mammals); }
+.portal-plate[data-accent="bacteria"] { --clade-color: var(--clade-bacteria); }
 .portal-plate[data-accent="nlr"] { --clade-color: var(--clade-nlr); }
 .portal-plate[data-accent="external"] { --clade-color: var(--color-accent); }
 
@@ -1227,6 +1232,7 @@
 .tier2-item[data-accent="fungi"] { --clade-color: var(--clade-fungi); }
 .tier2-item[data-accent="oomycetes"] { --clade-color: var(--clade-oomycetes); }
 .tier2-item[data-accent="mammals"] { --clade-color: var(--clade-mammals); }
+.tier2-item[data-accent="bacteria"] { --clade-color: var(--clade-bacteria); }
 .tier2-item[data-accent="nlr"] { --clade-color: var(--clade-nlr); }
 
 .tier2-item__head h4 {

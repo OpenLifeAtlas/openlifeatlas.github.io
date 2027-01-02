@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TREE = ROOT / "tree.json"
 DEFAULT_SCHEMA = ROOT / "schemas" / "openlifeatlas-manifest.schema.json"
 
+EXPECTED_DOMAINS = ["Eukaryota", "Bacteria", "Archaea", "Viruses"]
 EXPECTED_SUPERGROUPS = [
     "TSAR",
     "CRuMs",
@@ -73,14 +74,16 @@ def validate_schema(schema: dict[str, Any]) -> None:
         raise ValueError(f"Invalid Draft 2020-12 schema: {exc.message}") from exc
 
     tax = schema["properties"]["taxonomy"]
-    if tax.get("required") != ["supergroup", "clade_name"]:
-        raise ValueError(f"taxonomy.required must be ['supergroup', 'clade_name'], got {tax.get('required')}")
+    if tax.get("required") != ["clade_name"] or not tax.get("anyOf"):
+        raise ValueError("taxonomy must require clade_name and anyOf(supergroup, domain)")
     if tax.get("additionalProperties") is not False:
         raise ValueError("taxonomy.additionalProperties must be false")
     for opt_key in ("wikidata_qid", "ncbi_taxid", "lineage_path"):
         if opt_key not in tax["properties"] or opt_key in tax["required"]:
             raise ValueError(f"taxonomy.{opt_key} must exist and be optional")
 
+    if schema["$defs"]["domain"]["enum"] != EXPECTED_DOMAINS:
+        raise ValueError("schema $defs.domain.enum does not match expected 4 domains")
     if schema["$defs"]["supergroup"]["enum"] != EXPECTED_SUPERGROUPS:
         raise ValueError("schema $defs.supergroup.enum does not match expected 9 supergroups")
     if schema["$defs"]["identifier_type"]["enum"] != EXPECTED_IDENTIFIERS:
@@ -164,6 +167,12 @@ def validate_tree(tree: dict[str, Any]) -> tuple[dict[tuple[str, str], list[str]
 
     walk(tree["root"], None, [])
 
+    # Register top-level multi-domain slots (v1.1.0: Eukaryota, Bacteria, Archaea, Viruses)
+    for dom in tree.get("domains", []):
+        dname = dom.get("clade_name")
+        if dname in EXPECTED_DOMAINS:
+            placement_index[("domain:" + dname, dname)] = [dname]
+
     if sorted(supergroup_nodes) != sorted(EXPECTED_SUPERGROUPS):
         raise ValueError(f"Supergroup nodes mismatch: {supergroup_nodes}")
     overlap = seen_names & seen_aliases
@@ -185,7 +194,13 @@ def validate_manifest_doc(
         raise ValueError(f"{label}: schema validation failed: {detail}")
 
     tax = manifest["taxonomy"]
-    key = (tax["supergroup"], tax["clade_name"])
+    if "supergroup" in tax:
+        key = (tax["supergroup"], tax["clade_name"])
+    else:
+        dom = tax["domain"]
+        if dom == "Eukaryota":
+            raise ValueError(f"{label}: Eukaryota manifests must also specify taxonomy.supergroup")
+        key = ("domain:" + dom, tax["clade_name"])
     if key not in placement_index:
         raise ValueError(f"{label}: ({key[0]!r}, {key[1]!r}) not found in tree.json")
 
@@ -247,6 +262,22 @@ def run_self_tests(
                 "title": "OpenMetazoa",
                 "taxonomy": {"supergroup": "Amorphea", "clade_name": "Metazoa"},
                 "identifiers_supported": ["wikidata_qid", "uniprot"],
+            },
+        ),
+        (
+            "domain Bacteria",
+            {
+                "schema_version": "1.0.0",
+                "atlas_id": "openbacteria",
+                "title": "OpenBacteria",
+                "taxonomy": {
+                    "domain": "Bacteria",
+                    "clade_name": "Bacteria",
+                    "wikidata_qid": "Q10876",
+                    "ncbi_taxid": 2,
+                    "lineage_path": ["Bacteria"],
+                },
+                "identifiers_supported": ["wikidata_qid", "ncbi_taxid", "insdc_accession", "sha256_protein"],
             },
         ),
     ]

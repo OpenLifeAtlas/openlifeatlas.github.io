@@ -1,11 +1,57 @@
 {
-  "schema_version": "1.0.0",
-  "title": "OpenLifeAtlas Curated Eukaryotic Display Topology",
-  "description": "Curated eukaryotic display topology aligned with current phylogenomics and Wikipedia/Wikidata consensus. The nine primary supergroups are TSAR, CRuMs, Disparia, Amorphea, Archaeplastida, Discoba, Metamonada, Haptista, and Cryptista. Atlas placement is driven by taxonomy.supergroup and taxonomy.clade_name; wikidata_qid and ncbi_taxid are optional cross-references (ncbi_taxid strictly for INSDC genome linking).",
+  "schema_version": "1.1.0",
+  "title": "OpenLifeAtlas Curated Multi-Domain Display Topology",
+  "description": "Curated display topology aligned with current phylogenomics and Wikipedia/Wikidata consensus. The four top-level OpenLifeAtlas domains are Eukaryota (expanded below into nine primary supergroups: TSAR, CRuMs, Disparia, Amorphea, Archaeplastida, Discoba, Metamonada, Haptista, and Cryptista), Bacteria, Archaea, and Viruses. Eukaryotic atlas placement uses taxonomy.supergroup + taxonomy.clade_name; non-eukaryotic domain placement uses taxonomy.domain + taxonomy.clade_name. wikidata_qid and ncbi_taxid are optional cross-references (ncbi_taxid strictly for INSDC genome linking).",
   "consensus_basis": [
     "Wikidata taxonomy items and Wikipedia Eukaryote / Diaphoretickes / Disparia / CRuMs / Metamonada consensus",
     "Valt & Čepička (2025), Nature — Disparia, Caelestes, and Solarion arienae (syn. Promethea, Zlatogursky et al. 2025)",
-    "Provora (Tikhonenkov et al., 2022) and Pancryptista (Microheliella maris + Cryptista)"
+    "Provora (Tikhonenkov et al., 2022) and Pancryptista (Microheliella maris + Cryptista)",
+    "Multi-domain v1.1.0 extension registering Bacteria (Q10876, taxid 2), Archaea (Q10872, taxid 2157), and Viruses (Q808, taxid 10239) alongside Eukaryota (Q19088, taxid 2759)"
+  ],
+  "domains": [
+    {
+      "id": "eukaryota",
+      "clade_name": "Eukaryota",
+      "rank": "domain",
+      "wikidata_qid": "Q19088",
+      "ncbi_taxid": 2759,
+      "common_name": "Eukaryotes",
+      "support_status": "consensus",
+      "expanded_in_root": true
+    },
+    {
+      "id": "bacteria",
+      "clade_name": "Bacteria",
+      "rank": "domain",
+      "wikidata_qid": "Q10876",
+      "ncbi_taxid": 2,
+      "common_name": "Bacteria",
+      "support_status": "consensus",
+      "expanded_in_root": false,
+      "note": "Primary Tier 1 portal: OpenBacteria (bacteria only)."
+    },
+    {
+      "id": "archaea",
+      "clade_name": "Archaea",
+      "rank": "domain",
+      "wikidata_qid": "Q10872",
+      "ncbi_taxid": 2157,
+      "common_name": "Archaea",
+      "support_status": "consensus",
+      "expanded_in_root": false,
+      "note": "Reserved slot for future OpenArchaea Tier 1 portal."
+    },
+    {
+      "id": "viruses",
+      "clade_name": "Viruses",
+      "rank": "domain",
+      "wikidata_qid": "Q808",
+      "ncbi_taxid": 10239,
+      "common_name": "Viruses",
+      "support_status": "consensus",
+      "expanded_in_root": false,
+      "note": "Reserved slot for future OpenViruses Tier 1 portal (separate non-cellular root in NCBI Taxonomy)."
+    }
   ],
   "supergroups": [
     "TSAR",

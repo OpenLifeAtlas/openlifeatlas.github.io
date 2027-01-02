@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "title": "OpenLifeAtlas Portal Registry",
   "description": "Declarative list of federated genome and domain portals. Add any Tier 1, Tier 1.5, or Tier 2 portal hosted anywhere by appending an entry below. Set manifest_url to any CORS-accessible HTTPS endpoint; snapshot_path provides an offline or CORS-free fallback.",
-  "updated_at": "2026-12-27",
+  "updated_at": "2027-01-02",
   "tree_url": "data/tree.json",
   "support_url": "https://kamounlab.dreamhosters.com/nlr-patents/support.html",
   "repository_url": "https://github.com/OpenLifeAtlas",
@@ -102,6 +102,31 @@
         { "label": "Immune candidates", "path": "counts.refseq_immune_candidate_proteins" }
       ],
       "external_url": "https://openlifeatlas.github.io/openmammals/"
+    },
+    {
+      "id": "openbacteria",
+      "name": "OpenBacteria",
+      "tier": 1,
+      "role": "founding",
+      "clade_label": "Bacteria",
+      "taxon_rank": "Domain Bacteria",
+      "domain": "Bacteria",
+      "supergroup": null,
+      "clade_name": "Bacteria",
+      "accent_key": "bacteria",
+      "icon": "assets/open-bacteria.png",
+      "host_kind": "github-pages",
+      "manifest_url": "https://openlifeatlas.github.io/openbacteria/manifest.json",
+      "snapshot_path": "data/manifests/openbacteria.manifest.json",
+      "summary": "NCBI RefSeq bacterial genome portal uniting RefBacteriaGenomes (22,953 reference genomes with Genes and Proteins) and AllBacteriaGenomes (560,824 assemblies across 68 phyla).",
+      "featured_link_note": "First non-eukaryotic Tier 1 domain portal",
+      "stats_display": [
+        { "label": "All RefSeq assemblies", "path": "counts.all_bacteria_assemblies" },
+        { "label": "Distinct species", "path": "counts.all_bacteria_species" },
+        { "label": "Reference genomes", "path": "counts.ref_bacteria_assemblies" },
+        { "label": "Bacterial phyla", "path": "counts.all_bacteria_phyla" }
+      ],
+      "external_url": "https://openlifeatlas.github.io/openbacteria/"
     },
     {
       "id": "openplantnlr",

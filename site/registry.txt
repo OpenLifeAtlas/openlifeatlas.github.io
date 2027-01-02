@@ -6,4 +6,5 @@ https://openlifeatlas.github.io/openplants/manifest.json
 https://openlifeatlas.github.io/openfungi/manifest.json
 https://openlifeatlas.github.io/openoomycetes/manifest.json
 https://openlifeatlas.github.io/openmammals/manifest.json
+https://openlifeatlas.github.io/openbacteria/manifest.json
 https://openplantnlr.org/manifest.json

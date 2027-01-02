@@ -141,6 +141,13 @@
                 <span class="tree-pin__clade">Amorphea</span>
               </span>
             </a>
+            <a class="tree-pin" href="#portal-openbacteria" data-focus="bacteria">
+              <span class="tree-pin__swatch" style="background: var(--clade-bacteria);"></span>
+              <span class="tree-pin__text">
+                <span class="tree-pin__name">OpenBacteria</span>
+                <span class="tree-pin__clade">Domain Bacteria</span>
+              </span>
+            </a>
           </div>
         </div>
       </div>
@@ -224,7 +231,7 @@
                 <td><strong>Tier 1</strong></td>
                 <td>Broad clades and founding taxa</td>
                 <td>Species assemblies, annotation completeness, reference selection, outgoing bridges</td>
-                <td>Independent repos or external domains (four founding portals today)</td>
+                <td>Independent repos or external domains (five founding portals today)</td>
               </tr>
               <tr>
                 <td><strong>Tier 2</strong></td>
@@ -248,31 +255,31 @@
 
         <div class="counts-strip" id="counts-strip" aria-label="Aggregate counts across loaded portals">
           <div class="count-item">
-            <span class="count-item__num" data-metric="assemblies">43,723</span>
+            <span class="count-item__num" data-metric="assemblies">604,547</span>
             <span class="count-item__label">Assemblies indexed</span>
             <span class="count-item__note">Canonical NCBI totals across Tier 1</span>
           </div>
           <div class="count-item">
-            <span class="count-item__num" data-metric="species">13,235</span>
+            <span class="count-item__num" data-metric="species">39,189</span>
             <span class="count-item__label">Species represented</span>
-            <span class="count-item__note">Plants, fungi, oomycetes, mammals</span>
+            <span class="count-item__note">Plants, fungi, oomycetes, mammals, bacteria</span>
           </div>
           <div class="count-item">
-            <span class="count-item__num" data-metric="proteins">25.7M</span>
+            <span class="count-item__num" data-metric="proteins">117.7M</span>
             <span class="count-item__label">RefSeq proteins hashed</span>
             <span class="count-item__note">SHA-256 sequence join keys</span>
           </div>
           <div class="count-item">
-            <span class="count-item__num" data-metric="portals">8</span>
+            <span class="count-item__num" data-metric="portals">9</span>
             <span class="count-item__label">Registered portals</span>
-            <span class="count-item__note" data-metric-note="portals">4 Tier 1 and 4 Tier 2</span>
+            <span class="count-item__note" data-metric-note="portals">5 Tier 1 and 4 Tier 2</span>
           </div>
         </div>
 
         <div class="portal-grid" id="portal-grid">
           <!-- Populated dynamically from registry.json + manifests; static fallback rendered by JS -->
           <noscript>
-            <p>OpenPlants (openlifeatlas.github.io/openplants/), OpenFungi (openlifeatlas.github.io/openfungi/), OpenOomycetes (openlifeatlas.github.io/openoomycetes/), OpenMammals (openlifeatlas.github.io/openmammals/), and OpenPlantNLR (openplantnlr.org). Enable JavaScript for live manifest inspection and the interactive tree.</p>
+            <p>OpenPlants (openlifeatlas.github.io/openplants/), OpenFungi (openlifeatlas.github.io/openfungi/), OpenOomycetes (openlifeatlas.github.io/openoomycetes/), OpenMammals (openlifeatlas.github.io/openmammals/), OpenBacteria (openlifeatlas.github.io/openbacteria/), and OpenPlantNLR (openplantnlr.org). Enable JavaScript for live manifest inspection and the interactive tree.</p>
           </noscript>
         </div>
 
@@ -454,6 +461,7 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
             <div class="pillar-col__counts" id="pillar-lit-counts">
               <div><span>PlantGenomeIndex</span><strong class="num">1,993</strong></div>
               <div><span>MammalGenomeIndex</span><strong class="num">60</strong></div>
+              <div><span>BacteriaGenomeIndex</span><strong class="num">53</strong></div>
               <div><span>FungiGenomeIndex</span><strong class="num">24</strong></div>
               <div><span>OomyceteGenomeIndex</span><strong class="num">8</strong></div>
             </div>
@@ -472,6 +480,7 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
             <h3>Validated Reference Core</h3>
             <p>Gold-standard representative assemblies and protein sequences with QC benchmarks, 3D structures, and explicit human sign-off flags.</p>
             <div class="pillar-col__counts" id="pillar-ref-counts">
+              <div><span>RefBacteriaGenomes</span><strong class="num">22,953</strong></div>
               <div><span>RefMammalGenomes</span><strong class="num">30</strong></div>
               <div><span>RefPlantGenomes</span><strong class="num">22</strong></div>
               <div><span>RefFungiGenomes</span><strong class="num">22</strong></div>
@@ -491,7 +500,7 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
       <div class="wrap">
         <div class="section-head">
           <h2 id="tree-heading">Built for all life.</h2>
-          <p>OpenLifeAtlas is designed to connect genome portals across <strong>Eukaryota</strong>, <strong>Bacteria</strong>, <strong>Archaea</strong>, and <strong>Viruses</strong>. Our current <span class="mono">tree.json</span> v1.0 backbone maps nine primary eukaryotic supergroups aligned with Wikipedia and Wikidata, alongside open custodian slots below for bacterial, archaeal, and viral portals. NCBI TaxID stays strictly optional for INSDC genome linking.</p>
+          <p>OpenLifeAtlas is designed to connect genome portals across <strong>Eukaryota</strong>, <strong>Bacteria</strong>, <strong>Archaea</strong>, and <strong>Viruses</strong>. Our <span class="mono">tree.json</span> v1.1 backbone maps nine primary eukaryotic supergroups aligned with Wikipedia and Wikidata, alongside <strong>Bacteria</strong> (now active via OpenBacteria) and open custodian slots for archaeal and viral portals. NCBI TaxID stays strictly optional for INSDC genome linking.</p>
         </div>
 
         <div class="tree-explorer">
@@ -670,6 +679,7 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
           <a href="https://openlifeatlas.github.io/openfungi/" target="_blank" rel="noopener noreferrer">OpenFungi</a>
           <a href="https://openlifeatlas.github.io/openoomycetes/" target="_blank" rel="noopener noreferrer">OpenOomycetes</a>
           <a href="https://openlifeatlas.github.io/openmammals/" target="_blank" rel="noopener noreferrer">OpenMammals</a>
+          <a href="https://openlifeatlas.github.io/openbacteria/" target="_blank" rel="noopener noreferrer">OpenBacteria</a>
         </div>
 
         <div class="footer-col">
@@ -693,8 +703,8 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
       </div>
 
       <div class="footer-bottom">
-        <span>Snapshot baseline verified 27 December 2026 from each founding portal's manifest.json.</span>
-        <span>OpenLifeAtlas gateway prototype</span>
+        <span>Snapshot baseline verified 2 January 2027 from each founding portal's manifest.json.</span>
+        <span>OpenLifeAtlas gateway</span>
       </div>
     </div>
   </footer>

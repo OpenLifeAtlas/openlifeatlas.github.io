@@ -167,7 +167,7 @@
         (doc.atlas_id || doc.id) &&
         (doc.title || doc.name) &&
         tax &&
-        typeof tax.supergroup === "string" &&
+        (typeof tax.supergroup === "string" || typeof tax.domain === "string") &&
         typeof tax.clade_name === "string"
     );
   }
@@ -348,12 +348,25 @@
     tier1.forEach((p) => {
       const m = state.manifests[p.id];
       if (!m || !m.counts) return;
-      totalAssemblies += Number(m.counts.ncbi_canonical_assemblies || m.counts.ncbi_assemblies || m.counts.assemblies || 0);
-      totalSpecies += Number(m.counts.total_distinct_species || m.counts.ncbi_distinct_species || m.counts.species || 0);
+      totalAssemblies += Number(
+        m.counts.ncbi_canonical_assemblies ||
+          m.counts.ncbi_assemblies ||
+          m.counts.all_bacteria_assemblies ||
+          m.counts.assemblies ||
+          0
+      );
+      totalSpecies += Number(
+        m.counts.total_distinct_species ||
+          m.counts.ncbi_distinct_species ||
+          m.counts.all_bacteria_species ||
+          m.counts.species ||
+          0
+      );
       totalProteins += Number(
         (m.refseq && (m.refseq.proteins_total || m.refseq.proteins)) ||
           m.counts.refseq_proteins_total ||
           m.counts.refseq_proteins ||
+          m.counts.ref_bacteria_extracted_proteins ||
           0
       );
     });
@@ -473,6 +486,11 @@
 
         const hasStats = statsRows.length > 0;
 
+        const taxonLine = p.supergroup
+          ? p.supergroup + " / " + p.clade_name
+          : p.domain
+            ? "Domain " + p.domain
+            : p.clade_name;
         return (
           '<article class="portal-plate" id="portal-' +
           escapeHtml(p.id) +
@@ -490,9 +508,7 @@
           escapeHtml(p.name) +
           "</h3>" +
           '<span class="portal-plate__taxon">' +
-          escapeHtml(p.supergroup) +
-          " / " +
-          escapeHtml(p.clade_name) +
+          escapeHtml(taxonLine) +
           "</span>" +
           '<div class="portal-plate__ids">' +
           idsHtml +
@@ -672,10 +688,10 @@
       rank: "domain",
       wikidata_qid: "Q10876",
       ncbi_taxid: 2,
-      color: "#2D6D7A",
-      support_status: "open custodian slot",
+      color: "#1E5F54",
+      support_status: "consensus",
       note:
-        "Domain Bacteria — global microbial diversity, plant-associated and clinical pathogens, symbionts, and plasmids (closely aligned with GetGenome's bacterial sequencing & GGPlasmidSeq calls). Open custodian slot ready for the first Tier 1 OpenBacteria portal.",
+        "Domain Bacteria — global bacterial diversity across 68 phyla from NCBI RefSeq (22,953 reference genomes and 560,824 total assemblies). Active Tier 1 portal: OpenBacteria.",
       children: [],
     },
     {
@@ -796,7 +812,7 @@
     };
 
     const domainBtns = OTHER_LIFE_DOMAINS.map((d) => {
-      const matching = portals.filter((p) => p.supergroup === d.clade_name);
+      const matching = portals.filter((p) => p.supergroup === d.clade_name || p.domain === d.clade_name);
       const isActive = state.activeSupergroup === d.clade_name;
       const label = matching.length ? matching.map((p) => p.name).join(", ") : "Open custodian slot";
       return (
@@ -844,8 +860,8 @@
       btn.classList.toggle("is-active", btn.dataset.sg === name);
     });
 
-    const portals = allPortals().filter((p) => p.supergroup === name);
-    const extraT2 = linkedTier2Portals().filter((m) => m.supergroup === name);
+    const portals = allPortals().filter((p) => p.supergroup === name || p.domain === name);
+    const extraT2 = linkedTier2Portals().filter((m) => m.supergroup === name || m.domain === name);
     const planned = extraT2.concat(
       state.registry && state.registry.planned_modules
         ? state.registry.planned_modules.filter((m) => Number(m.tier) !== 2 && m.supergroup === name)
@@ -943,6 +959,17 @@
     const title = (nameInput && nameInput.value.trim()) || "OpenDiatoms";
     const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "open-diatoms";
     const homepage = (urlInput && urlInput.value.trim()) || "https://example.org/opendiatoms/";
+    const selectedGroup = (sgInput && sgInput.value) || "TSAR";
+    const isNonEukDomain = ["Bacteria", "Archaea", "Viruses"].includes(selectedGroup);
+    const taxonomy = isNonEukDomain
+      ? {
+          domain: selectedGroup,
+          clade_name: (cladeInput && cladeInput.value.trim()) || selectedGroup,
+        }
+      : {
+          supergroup: selectedGroup,
+          clade_name: (cladeInput && cladeInput.value.trim()) || "Bacillariophyta",
+        };
     const obj = {
       schema_version: "1.0.0",
       atlas_id: id,
@@ -957,10 +984,7 @@
         home: homepage,
         search_template: homepage.replace(/\/?$/, "/") + "?q={query}&taxid={taxid}&checksum={checksum}",
       },
-      taxonomy: {
-        supergroup: (sgInput && sgInput.value) || "TSAR",
-        clade_name: (cladeInput && cladeInput.value.trim()) || "Bacillariophyta",
-      },
+      taxonomy,
       identifiers_supported: ["wikidata_qid", "insdc_accession", "sha256_protein", "doi"],
       release: {
         version: "0.1.0",

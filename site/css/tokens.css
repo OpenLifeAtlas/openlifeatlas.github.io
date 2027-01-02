@@ -64,7 +64,9 @@
   --clade-nlr-soft: rgba(139, 77, 111, 0.10);
 
   /* Domain pigments for non-eukaryotic life */
-  --domain-bacteria: #2D6D7A;
+  --clade-bacteria: #1E5F54;
+  --clade-bacteria-soft: rgba(30, 95, 84, 0.10);
+  --domain-bacteria: #1E5F54;
   --domain-archaea: #B86E2E;
   --domain-viruses: #B04664;
 

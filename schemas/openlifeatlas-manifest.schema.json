@@ -87,13 +87,19 @@
     },
     "taxonomy": {
       "type": "object",
-      "description": "Taxonomic placement metadata. supergroup and clade_name are required and drive placement in tree.json. wikidata_qid, ncbi_taxid, and lineage_path are optional; ncbi_taxid is kept strictly as an optional cross-reference key for INSDC genome linking.",
+      "description": "Taxonomic placement metadata. Eukaryotic portals require supergroup and clade_name; non-eukaryotic domain portals (Bacteria, Archaea, Viruses) require domain and clade_name. wikidata_qid, ncbi_taxid, and lineage_path are optional; ncbi_taxid is kept strictly as an optional cross-reference key for INSDC genome linking.",
       "required": [
-        "supergroup",
         "clade_name"
+      ],
+      "anyOf": [
+        { "required": ["supergroup", "clade_name"] },
+        { "required": ["domain", "clade_name"] }
       ],
       "additionalProperties": false,
       "properties": {
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
         "supergroup": {
           "$ref": "#/$defs/supergroup"
         },
@@ -101,7 +107,7 @@
           "type": "string",
           "minLength": 1,
           "pattern": "\\S",
-          "description": "Canonical clade name (or recognized alias) in tree.json. Together with supergroup, drives placement in the curated eukaryotic display topology."
+          "description": "Canonical clade or domain name (or recognized alias) in tree.json."
         },
         "wikidata_qid": {
           "$ref": "#/$defs/wikidata_qid"
@@ -111,7 +117,7 @@
         },
         "lineage_path": {
           "type": "array",
-          "description": "Optional ordered clade lineage path from root to clade_name (for example, [\"Eukaryota\", \"Diaphoretickes\", \"Disparia\", \"Caelestes\"]).",
+          "description": "Optional ordered clade lineage path from root to clade_name (for example, [\"Eukaryota\", \"Diaphoretickes\", \"Disparia\", \"Caelestes\"] or [\"Bacteria\"]).",
           "items": {
             "type": "string",
             "minLength": 1,
@@ -142,6 +148,16 @@
     }
   },
   "$defs": {
+    "domain": {
+      "type": "string",
+      "description": "Top-level OpenLifeAtlas domain slot in tree.json.",
+      "enum": [
+        "Eukaryota",
+        "Bacteria",
+        "Archaea",
+        "Viruses"
+      ]
+    },
     "supergroup": {
       "type": "string",
       "description": "Curated eukaryotic supergroup in tree.json.",

@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "atlas_id": "openbacteria",
+  "title": "OpenBacteria",
+  "id": "openbacteria",
+  "name": "OpenBacteria",
+  "tier": 1,
+  "status": "alpha",
+  "pending_tree_expansion": false,
+  "description": "Taxonomic genome portal for Domain Bacteria inside OpenLifeAtlas, powered by NCBI RefSeq: RefBacteriaGenomes (representative/reference bacterial genomes with CheckM QC and Genes/Proteins tables + SHA-256 protein digests) and AllBacteriaGenomes (all 560,824 RefSeq bacterial assemblies; metadata only).",
+  "version": "2026.12",
+  "updated_at": "2027-01-02",
+  "license": "CC-BY-4.0",
+  "homepage": "https://openlifeatlas.github.io/openbacteria/",
+  "repository": "https://github.com/OpenLifeAtlas/openbacteria",
+  "data_url": "https://openlifeatlas.github.io/openbacteria/data/portal_index.json",
+  "child_portals": [],
+  "related_portals": [
+    "openplants",
+    "openfungi",
+    "openoomycetes",
+    "openmammals"
+  ],
+  "tree_topology": {
+    "path": "tree.json",
+    "version": "1.1.0"
+  },
+  "taxonomy": {
+    "domain": "Bacteria",
+    "clade_name": "Bacteria",
+    "wikidata_qid": "Q10876",
+    "ncbi_taxid": 2,
+    "lineage_path": [
+      "Bacteria"
+    ]
+  },
+  "urls": {
+    "home": "https://openlifeatlas.github.io/openbacteria/",
+    "repo": "https://github.com/OpenLifeAtlas/openbacteria",
+    "manifest": "https://openlifeatlas.github.io/openbacteria/manifest.json",
+    "portal_index": "https://openlifeatlas.github.io/openbacteria/data/portal_index.json",
+    "search_template": "https://openlifeatlas.github.io/openbacteria/?q={query}&taxid={taxid}&checksum={checksum}"
+  },
+  "pillars": {
+    "reference_core": {
+      "id": "RefBacteriaGenomes",
+      "name": "Representative Reference Genomes (NCBI RefSeq)",
+      "count": 22953,
+      "curated_showcase_count": 52,
+      "curated_showcase_phyla": 20,
+      "human_verified_count": 0,
+      "ai_extracted_count": 52
+    },
+    "all_catalog": {
+      "id": "AllBacteriaGenomes",
+      "name": "All NCBI RefSeq Bacterial Genomes (metadata only)",
+      "count": 560824,
+      "phyla_covered": 68
+    },
+    "literature_index": {
+      "id": "BacteriaGenomeIndex",
+      "name": "Living Literature Index",
+      "count": 53,
+      "updates_or_errata_count": 0,
+      "human_verified_count": 0,
+      "ai_extracted_count": 53
+    }
+  },
+  "counts": {
+    "all_bacteria_assemblies": 560824,
+    "all_bacteria_phyla": 68,
+    "all_bacteria_classes": 162,
+    "all_bacteria_orders": 370,
+    "all_bacteria_families": 928,
+    "all_bacteria_genera": 4519,
+    "all_bacteria_species": 25954,
+    "all_bacteria_complete": 70520,
+    "all_bacteria_chromosome": 7399,
+    "all_bacteria_scaffold": 170186,
+    "all_bacteria_contig": 312719,
+    "all_bacteria_checkm_hq": 523169,
+    "all_bacteria_total_dna_gb": 2446.81,
+    "all_bacteria_genes_total": 2355102407,
+    "all_bacteria_protein_coding_genes": 2239739718,
+    "ref_bacteria_assemblies": 22953,
+    "ref_bacteria_phyla": 58,
+    "ref_bacteria_genera": 4319,
+    "ref_bacteria_complete": 6903,
+    "ref_bacteria_chromosome": 440,
+    "ref_bacteria_checkm_hq": 18787,
+    "ref_bacteria_total_dna_gb": 103.73,
+    "ref_bacteria_genes_total": 95640206,
+    "ref_bacteria_protein_coding_genes": 92405520,
+    "ref_bacteria_pseudogenes": 1669136,
+    "ref_bacteria_non_coding_genes": 1565537,
+    "ref_bacteria_extracted_assemblies": 22953,
+    "ref_bacteria_extracted_genes": 95640206,
+    "ref_bacteria_extracted_proteins": 92029694,
+    "curated_showcase_species": 52,
+    "literature_papers": 53,
+    "clade_phyla": 68,
+    "clade_classes": 162,
+    "clade_orders": 370,
+    "clade_families": 928
+  },
+  "qc": {
+    "method": "NCBI CheckM (lineage-specific marker sets; v1.2.x where reported). Bacterial genomes do NOT use eukaryotic BUSCO/compleasm (0 reported by NCBI).",
+    "all_bacteria_checkm_reported": 560808,
+    "ref_bacteria_checkm_reported": 22953,
+    "compleasm_applicable": false
+  },
+  "genes_proteins_scope": {
+    "category": "RefBacteriaGenomes ONLY (all NCBI RefSeq reference/representative bacterial genomes; AllBacteriaGenomes-only assemblies excluded)",
+    "phase_status": "all_extracted",
+    "checksum_spec": "SHA-256 hex (lowercase) of uppercase amino acid sequence with whitespace and trailing '*' removed.",
+    "zenodo_archive": {
+      "filename": "openbacteria-refbacteria-genes-proteins-2026.12.zip",
+      "bytes": 7456255421,
+      "size_gb": 7.46,
+      "size_gib": 6.94,
+      "sha256": "f737c7ea8ec679609b69501a9625f9cf9123d8d2dd4443b354271b224256477f",
+      "gene_tables": 22953,
+      "protein_tables": 22953,
+      "genes_extracted": 95640206,
+      "proteins_extracted": 92029694,
+      "created_utc": "2027-01-01T01:03:19Z",
+      "status": "local release archive ready (pending Zenodo deposit)"
+    }
+  },
+  "identifiers_supported": [
+    "wikidata_qid",
+    "ncbi_taxid",
+    "insdc_accession",
+    "sha256_protein",
+    "uniprot",
+    "doi"
+  ],
+  "curation": {
+    "model": "ai-assisted-human-verified",
+    "ai_disclosure": "Metadata were harvested directly from NCBI Datasets v2 (taxon 2, assembly-source refseq). Taxonomy was resolved locally via NCBI new_taxdump. Curated showcase species were resolved programmatically against live RefBacteriaGenomes rows, and BacteriaGenomeIndex DOIs were verified live via Crossref/Europe PMC. CheckM completeness/contamination reflects NCBI RefSeq reported values (omitted protobuf-default contamination=0.0 normalized when completeness is present). Zero accessions, DOIs, or dates are fabricated."
+  },
+  "release": {
+    "version": "2026.12",
+    "updated_at": "2027-01-02T17:27:52Z",
+    "license_data": "CC-BY-4.0",
+    "license_code": "MIT"
+  }
+}
