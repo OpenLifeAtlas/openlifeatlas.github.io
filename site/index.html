@@ -236,7 +236,7 @@
               <tr>
                 <td><strong>Tier 2</strong></td>
                 <td>Gene families, traits, or systems</td>
-                <td>Preprints, replication tracking, validated reference proteins, 3D structures</td>
+                <td>Preprints, literature, validated reference cores, and comprehensive predicted sets</td>
                 <td>Specialist labs anywhere; linked by parent clade and SHA-256 hashes</td>
               </tr>
             </tbody>
@@ -270,59 +270,71 @@
             <span class="count-item__note">SHA-256 sequence join keys</span>
           </div>
           <div class="count-item">
-            <span class="count-item__num" data-metric="portals">9</span>
+            <span class="count-item__num" data-metric="portals">10</span>
             <span class="count-item__label">Registered portals</span>
-            <span class="count-item__note" data-metric-note="portals">5 Tier 1 and 4 Tier 2</span>
+            <span class="count-item__note" data-metric-note="portals">5 Tier 1 and 5 Tier 2</span>
           </div>
         </div>
 
         <div class="portal-grid" id="portal-grid">
           <!-- Populated dynamically from registry.json + manifests; static fallback rendered by JS -->
           <noscript>
-            <p>OpenPlants (openlifeatlas.github.io/openplants/), OpenFungi (openlifeatlas.github.io/openfungi/), OpenOomycetes (openlifeatlas.github.io/openoomycetes/), OpenMammals (openlifeatlas.github.io/openmammals/), OpenBacteria (openlifeatlas.github.io/openbacteria/), and OpenPlantNLR (openplantnlr.org). Enable JavaScript for live manifest inspection and the interactive tree.</p>
+            <p>OpenPlants (openlifeatlas.github.io/openplants/), OpenFungi (openlifeatlas.github.io/openfungi/), OpenOomycetes (openlifeatlas.github.io/openoomycetes/), OpenMammals (openlifeatlas.github.io/openmammals/), OpenBacteria (openlifeatlas.github.io/openbacteria/), OpenT3effectors (openlifeatlas.github.io/opent3effectors/portal/index.html), and OpenPlantNLR (openplantnlr.org). Enable JavaScript for live manifest inspection and the interactive tree.</p>
           </noscript>
         </div>
 
-        <article class="spotlight" id="portal-openplantnlr" aria-labelledby="spotlight-heading">
-          <div class="spotlight__art">
-            <img
-              class="plate-art"
-              src="assets/open-plant-nlr.png"
-              width="1024"
-              height="1024"
-              alt="Pentameric plant NLR resistosome ribbon diagram in slate-blue, green, and muted gold"
-              loading="lazy"
-            >
+        <article class="spotlight" id="portal-open-t3-effectors" aria-labelledby="spotlight-heading">
+          <div class="spotlight__specimen" aria-label="OpenT3effectors corpus summary">
+            <div class="specimen-stat">
+              <strong class="num">28</strong>
+              <span>Active preprints</span>
+            </div>
+            <div class="specimen-stat">
+              <strong class="num">98</strong>
+              <span>Peer-reviewed VoRs</span>
+            </div>
+            <div class="specimen-stat">
+              <strong class="num">370</strong>
+              <span>RefT3Effectors</span>
+            </div>
+            <div class="specimen-stat specimen-stat--accent">
+              <strong class="num">55,435</strong>
+              <span>AllT3Effectors</span>
+            </div>
           </div>
           <div class="spotlight__body">
-            <span class="spotlight__label">Tier 2 blueprint, independently hosted</span>
-            <h3 id="spotlight-heading">OpenPlantNLR</h3>
-            <p>Specialized living-evidence curation for plant NLR immune receptors. Every Tier 1 genome portal borrows its three-pillar workflow: early preprint triage, continuously tracked peer-reviewed claims, and validated reference sequences.</p>
-            <div class="spotlight__pillars">
+            <span class="spotlight__label">Featured Tier 2 domain portal</span>
+            <h3 id="spotlight-heading">OpenT3effectors</h3>
+            <p>Living-evidence atlas for bacterial Type III secreted effectors across animal, plant, and invertebrate pathogens plus mutualist symbionts. Exemplifies the four-pillar model uniting preprints, peer-reviewed claims, an experimentally validated reference core, and a RefSeq-wide predicted repertoire.</p>
+            <div class="spotlight__pillars spotlight__pillars--four">
               <div class="spotlight__pillar">
-                <strong>PlantNLRpreprints</strong>
+                <strong>T3Epreprints</strong>
                 <span>Preprint Radar</span>
               </div>
               <div class="spotlight__pillar">
-                <strong>PlantNLRpedia</strong>
+                <strong>T3Epedia</strong>
                 <span>Living Literature Index</span>
               </div>
               <div class="spotlight__pillar">
-                <strong>RefPlantNLR</strong>
-                <span>Validated Reference Core</span>
+                <strong>RefT3Effectors</strong>
+                <span>Gold Standard (Ref)</span>
+              </div>
+              <div class="spotlight__pillar">
+                <strong>AllT3Effectors</strong>
+                <span>Predicted Repertoire (All)</span>
               </div>
             </div>
             <div class="spotlight__actions">
-              <a class="btn btn--sm" href="https://openplantnlr.org" target="_blank" rel="noopener noreferrer">Open OpenPlantNLR</a>
-              <a class="btn btn--sm btn--ghost" href="https://github.com/KamounLab/OpenPlantNLR" target="_blank" rel="noopener noreferrer">GitHub repository</a>
-              <button class="btn btn--sm btn--ghost" type="button" data-open-manifest="openplantnlr">Inspect manifest</button>
+              <a class="btn btn--sm btn--primary" href="https://openlifeatlas.github.io/opent3effectors/portal/index.html" target="_blank" rel="noopener noreferrer">Open OpenT3effectors</a>
+              <a class="btn btn--sm btn--ghost" href="https://github.com/OpenLifeAtlas/opent3effectors" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+              <a class="btn btn--sm btn--ghost" href="https://doi.org/10.5281/zenodo.25818213" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>
             </div>
           </div>
         </article>
 
         <div class="tier2-row" id="tier2-grid" aria-label="Additional Tier 2 domain portals">
           <noscript>
-            <p>Tier 2 effector portals: <a href="https://kamounlab.dreamhosters.com/openfungaleffectors/index.html">OpenFungalEffectors</a>, <a href="https://kamounlab.dreamhosters.com/openrxlreffectors/index.html">OpenRXLReffectors</a>, <a href="https://kamounlab.dreamhosters.com/openTALeffectors/">OpenTALeffectors</a>.</p>
+            <p>Additional Tier 2 portals: <a href="https://openplantnlr.org">OpenPlantNLR</a>, <a href="https://kamounlab.dreamhosters.com/openfungaleffectors/index.html">OpenFungalEffectors</a>, <a href="https://kamounlab.dreamhosters.com/openrxlreffectors/index.html">OpenRXLReffectors</a>, <a href="https://kamounlab.dreamhosters.com/openTALeffectors/">OpenTALeffectors</a>.</p>
           </noscript>
         </div>
       </div>
@@ -419,47 +431,32 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
       </div>
     </section>
 
-    <!-- Band 4: Three-Pillar Living Evidence Model -->
+    <!-- Band 4: Four-Category Living Evidence & Prediction Model -->
     <section class="band" id="evidence" aria-labelledby="evidence-heading">
       <div class="wrap">
         <div class="section-head">
           <h2 id="evidence-heading">From preprint to gold standard.</h2>
-          <p>Specialized domain portals follow a three-pillar living-evidence workflow pioneered in OpenPlantNLR, keeping raw genomics tethered to fast-moving research. Read more in <a href="https://medium.com/classroom/from-static-pdfs-to-living-evidence-a163c95e3dd4" target="_blank" rel="noopener noreferrer">From static PDFs to living evidence</a>.</p>
+          <p>Specialized domain portals progress from early preprints and peer-reviewed literature to a gold-standard reference core (<strong>Ref</strong>), paired with comprehensive prediction-based datasets (<strong>All</strong>) for discovery at genome scale. Read more in <a href="https://medium.com/classroom/from-static-pdfs-to-living-evidence-a163c95e3dd4" target="_blank" rel="noopener noreferrer">From static PDFs to living evidence</a>.</p>
         </div>
 
-        <div class="pillars-grid" id="pillars-grid">
-          <article class="pillar-col">
-            <img
-              class="pillar-col__art plate-art"
-              src="assets/pillar-preprints.png"
-              width="1024"
-              height="1024"
-              alt=""
-              loading="lazy"
-            >
+        <div class="pillars-grid pillars-grid--four" id="pillars-grid">
+          <article class="pillar-col pillar-col--stage-1">
             <span class="pillar-col__step">First stage</span>
             <h3>Preprint Radar</h3>
-            <p>Captures new bioRxiv and research preprints automatically, applying AI-assisted claim extraction and early triage months before peer review completes.</p>
+            <p>Captures new bioRxiv and research preprints early, surfacing candidate claims and datasets months before peer review completes.</p>
             <div class="pillar-col__counts">
-              <div><span>Example</span><strong class="mono">PlantNLRpreprints</strong></div>
-              <div><span>Update cadence</span><span>Continuous feed</span></div>
+              <div><span>T3Epreprints</span><strong class="num">28 active</strong></div>
+              <div><span>PlantNLRpreprints</span><span>Continuous feed</span></div>
             </div>
           </article>
 
-          <article class="pillar-col">
-            <img
-              class="pillar-col__art plate-art"
-              src="assets/pillar-literature.png"
-              width="1024"
-              height="1024"
-              alt=""
-              loading="lazy"
-            >
+          <article class="pillar-col pillar-col--stage-2">
             <span class="pillar-col__step">Second stage</span>
             <h3>Living Literature Index</h3>
-            <p>Tracks peer-reviewed genome releases, functional claims, independent replications, and published errata as a continuously updated record.</p>
+            <p>Tracks peer-reviewed genome releases, functional claims, independent replications, and published errata as an updatable record.</p>
             <div class="pillar-col__counts" id="pillar-lit-counts">
               <div><span>PlantGenomeIndex</span><strong class="num">1,993</strong></div>
+              <div><span>T3Epedia</span><strong class="num">98 VoRs</strong></div>
               <div><span>MammalGenomeIndex</span><strong class="num">60</strong></div>
               <div><span>BacteriaGenomeIndex</span><strong class="num">53</strong></div>
               <div><span>FungiGenomeIndex</span><strong class="num">24</strong></div>
@@ -467,31 +464,41 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
             </div>
           </article>
 
-          <article class="pillar-col">
-            <img
-              class="pillar-col__art plate-art"
-              src="assets/pillar-reference.png"
-              width="1024"
-              height="1024"
-              alt=""
-              loading="lazy"
-            >
-            <span class="pillar-col__step">Third stage</span>
-            <h3>Validated Reference Core</h3>
-            <p>Gold-standard representative assemblies and protein sequences with QC benchmarks, 3D structures, and explicit human sign-off flags.</p>
+          <article class="pillar-col pillar-col--stage-3">
+            <span class="pillar-col__step">Third stage (Ref)</span>
+            <h3>Gold Standard Reference</h3>
+            <p>Experimentally validated or representative reference sets (<strong>Ref*</strong>) benchmarked for structure, function, and high-confidence curation.</p>
             <div class="pillar-col__counts" id="pillar-ref-counts">
               <div><span>RefBacteriaGenomes</span><strong class="num">22,953</strong></div>
+              <div><span>RefT3Effectors</span><strong class="num">370</strong></div>
               <div><span>RefMammalGenomes</span><strong class="num">30</strong></div>
               <div><span>RefPlantGenomes</span><strong class="num">22</strong></div>
               <div><span>RefFungiGenomes</span><strong class="num">22</strong></div>
               <div><span>RefOomyceteGenomes</span><strong class="num">8</strong></div>
             </div>
           </article>
+
+          <article class="pillar-col pillar-col--stage-4">
+            <span class="pillar-col__step">Fourth category (All)</span>
+            <h3>Comprehensive Predicted Sets</h3>
+            <p>Comprehensive, prediction-based and RefSeq-wide catalogs (<strong>All*</strong>) for pangenome discovery, clustering, and sequence search.</p>
+            <div class="pillar-col__counts" id="pillar-all-counts">
+              <div><span>AllBacteriaGenomes</span><strong class="num">560,824</strong></div>
+              <div><span>AllT3Effectors</span><strong class="num">55,435</strong></div>
+            </div>
+          </article>
         </div>
 
-        <p class="folio-note">
-          <strong>Transparent curation:</strong> Automated pipelines label every AI-assisted extraction with <span class="mono">ai_extracted</span> until domain experts promote it to <span class="mono">human_verified</span>. No accession, DOI, or biological claim is invented; non-INSDC entries stay explicitly tagged as metadata-only.
-        </p>
+        <div class="ref-vs-all" role="note" aria-label="Ref versus All datasets">
+          <div>
+            <strong>Ref (Gold Standard)</strong>
+            <span>Curated, experimentally validated or representative references built for precision, benchmarking, and cross-study comparison.</span>
+          </div>
+          <div>
+            <strong>All (Comprehensive)</strong>
+            <span>Broad computational predictions and full RefSeq-scale catalogs built for completeness, pangenome exploration, and homology search.</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -684,6 +691,7 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
 
         <div class="footer-col">
           <h3>Tier 2 portals</h3>
+          <a href="https://openlifeatlas.github.io/opent3effectors/portal/index.html" target="_blank" rel="noopener noreferrer">OpenT3effectors</a>
           <a href="https://openplantnlr.org" target="_blank" rel="noopener noreferrer">OpenPlantNLR</a>
           <a href="https://kamounlab.dreamhosters.com/openfungaleffectors/index.html" target="_blank" rel="noopener noreferrer">OpenFungalEffectors</a>
           <a href="https://kamounlab.dreamhosters.com/openrxlreffectors/index.html" target="_blank" rel="noopener noreferrer">OpenRXLReffectors</a>
@@ -691,19 +699,20 @@ OpenPlantNLR   --&gt; search?checksum={sha256_hex}</pre>
         </div>
 
         <div class="footer-col">
-          <h3>GetGenome &amp; open files</h3>
+          <h3>Contact, GetGenome &amp; files</h3>
+          <a href="mailto:Sophien.Kamoun@tsl.ac.uk">Contact: Sophien Kamoun</a>
+          <a href="https://www.tsl.ac.uk/about/people/sophien-kamoun" target="_blank" rel="noopener noreferrer">TSL Profile (SK)</a>
           <a href="#getgenome">About GetGenome</a>
           <a href="https://getgenome.net/" target="_blank" rel="noopener noreferrer">getgenome.net</a>
           <a href="https://kamounlab.dreamhosters.com/nlr-patents/support.html" target="_blank" rel="noopener noreferrer">Support GetGenome</a>
           <a href="registry.txt" target="_blank" rel="noopener noreferrer">registry.txt</a>
           <a href="registry.json" target="_blank" rel="noopener noreferrer">registry.json</a>
           <a href="data/tree.json" target="_blank" rel="noopener noreferrer">tree.json</a>
-          <a href="assets/ola/open-graph.png" target="_blank" rel="noopener noreferrer">Social preview</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>Snapshot baseline verified 2 January 2027 from each founding portal's manifest.json.</span>
+        <span>Snapshot baseline verified 2 January 2027 from portal manifests and releases. Contact: <a href="mailto:Sophien.Kamoun@tsl.ac.uk">Sophien.Kamoun@tsl.ac.uk</a> (The Sainsbury Laboratory, Norwich, UK).</span>
         <span>OpenLifeAtlas gateway</span>
       </div>
     </div>

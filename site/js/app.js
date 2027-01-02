@@ -26,10 +26,10 @@
       kicker: "Tier 2",
       title: "Specialized domain portals",
       summary:
-        "Deep living-evidence hubs focused on gene families, traits, or biological systems, linking preprints, replication tracking, validated references, and 3D structures.",
-      scope: "Cross-cutting molecular systems (immunity, effectors, metabolites)",
+        "Deep living-evidence hubs focused on gene families, traits, or biological systems, linking preprints, literature, gold-standard references (Ref), and comprehensive predicted catalogs (All).",
+      scope: "Cross-cutting molecular systems (effectors, immunity, metabolites)",
       hosting: "Built by specialist labs anywhere on the web",
-      curation: "Three-pillar blueprint pioneered by OpenPlantNLR",
+      curation: "Four-pillar model (preprints, literature, Ref, All) exemplified by OpenT3effectors",
       chips: [], // populated dynamically from loaded Tier 2 + planned modules
     },
   };
@@ -275,17 +275,29 @@
         .filter((p) => Number(p.tier) < 2)
         .map((p) => ({ label: p.name, href: "#portal-" + p.id, open: false, external: false }));
     } else if (state.activeTier === "2") {
-      chips = allPortals()
-        .filter((p) => Number(p.tier) >= 2)
-        .map((p) => ({ label: p.name, href: "#portal-" + p.id, open: false, external: false }));
-      linkedTier2Portals().forEach((m) =>
-        chips.push({
+      chips = linkedTier2Portals()
+        .filter((m) => m.featured)
+        .map((m) => ({
           label: m.name,
           href: m.external_url || null,
           open: false,
           external: Boolean(m.external_url),
-        })
-      );
+        }))
+        .concat(
+          allPortals()
+            .filter((p) => Number(p.tier) >= 2)
+            .map((p) => ({ label: p.name, href: "#portal-" + p.id, open: false, external: false }))
+        )
+        .concat(
+          linkedTier2Portals()
+            .filter((m) => !m.featured)
+            .map((m) => ({
+              label: m.name,
+              href: m.external_url || null,
+              open: false,
+              external: Boolean(m.external_url),
+            }))
+        );
     }
 
     const chipHtml = chips
@@ -390,7 +402,35 @@
   function renderTier2Grid() {
     const grid = document.getElementById("tier2-grid");
     if (!grid) return;
-    const items = linkedTier2Portals();
+
+    // Companion Tier 2 portals beneath the featured spotlight (OpenT3effectors):
+    // manifest-backed Tier 2 portals (e.g. OpenPlantNLR) + non-featured tier2_portals
+    const manifestTier2 = allPortals()
+      .filter((p) => Number(p.tier) >= 2 && !p.isPreview)
+      .map((p) => {
+        const m = state.manifests[p.id] || {};
+        const pillars = m.pillars
+          ? Object.values(m.pillars)
+              .map((pl) => pl && pl.name)
+              .filter(Boolean)
+          : [];
+        return {
+          id: p.id,
+          name: p.name,
+          supergroup: p.supergroup,
+          clade_name: p.clade_name,
+          accent_key: p.accent_key || "nlr",
+          description: p.summary || m.description || "",
+          pillars,
+          external_url: p.external_url || (m.urls && m.urls.home) || m.homepage,
+          repo_url: (m.urls && m.urls.repo) || m.repository || "",
+          hasManifest: Boolean(state.manifests[p.id]),
+        };
+      });
+
+    const companionLinked = linkedTier2Portals().filter((m) => !m.featured);
+    const items = manifestTier2.concat(companionLinked);
+
     if (!items.length) {
       grid.hidden = true;
       return;
@@ -426,10 +466,20 @@
               escapeHtml(safeUrl(m.external_url)) +
               '" target="_blank" rel="noopener noreferrer">Open portal</a>'
             : "") +
+          (m.repo_url
+            ? '<a class="btn btn--sm btn--ghost" href="' +
+              escapeHtml(safeUrl(m.repo_url)) +
+              '" target="_blank" rel="noopener noreferrer">Source</a>'
+            : "") +
           (m.doi_url
             ? '<a class="btn btn--sm btn--ghost" href="' +
               escapeHtml(safeUrl(m.doi_url)) +
               '" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>'
+            : "") +
+          (m.hasManifest
+            ? '<button class="btn btn--sm btn--ghost" type="button" data-open-manifest="' +
+              escapeHtml(m.id) +
+              '">Manifest</button>'
             : "") +
           "</div>" +
           "</article>"
@@ -550,6 +600,7 @@
   function renderPillarsCounts() {
     const litEl = document.getElementById("pillar-lit-counts");
     const refEl = document.getElementById("pillar-ref-counts");
+    const allEl = document.getElementById("pillar-all-counts");
     const portals = allPortals().filter((p) => Number(p.tier) < 2 && state.manifests[p.id]);
 
     if (litEl) {
@@ -557,13 +608,22 @@
         .map((p) => {
           const lit = getByPath(state.manifests[p.id], "pillars.literature_index");
           if (!lit || typeof lit.count !== "number") return null;
-          return { name: lit.id || p.name, count: lit.count };
+          return { name: lit.id || p.name, count: lit.count, suffix: "" };
         })
-        .filter(Boolean)
-        .sort((a, b) => b.count - a.count);
+        .filter(Boolean);
+      litRows.push({ name: "T3Epedia", count: 98, suffix: " VoRs" });
+      litRows.sort((a, b) => b.count - a.count);
       if (litRows.length) {
         litEl.innerHTML = litRows
-          .map((r) => "<div><span>" + escapeHtml(r.name) + '</span><strong class="num">' + formatInt(r.count) + "</strong></div>")
+          .map(
+            (r) =>
+              "<div><span>" +
+              escapeHtml(r.name) +
+              '</span><strong class="num">' +
+              formatInt(r.count) +
+              escapeHtml(r.suffix) +
+              "</strong></div>"
+          )
           .join("");
       }
     }
@@ -575,13 +635,29 @@
           if (!ref || typeof ref.count !== "number") return null;
           return { name: ref.id || p.name, count: ref.count };
         })
-        .filter(Boolean)
-        .sort((a, b) => b.count - a.count);
+        .filter(Boolean);
+      refRows.push({ name: "RefT3Effectors", count: 370 });
+      refRows.sort((a, b) => b.count - a.count);
       if (refRows.length) {
         refEl.innerHTML = refRows
           .map((r) => "<div><span>" + escapeHtml(r.name) + '</span><strong class="num">' + formatInt(r.count) + "</strong></div>")
           .join("");
       }
+    }
+
+    if (allEl) {
+      const allRows = portals
+        .map((p) => {
+          const ac = getByPath(state.manifests[p.id], "pillars.all_catalog");
+          if (!ac || typeof ac.count !== "number") return null;
+          return { name: ac.id || p.name, count: ac.count };
+        })
+        .filter(Boolean);
+      allRows.push({ name: "AllT3Effectors", count: 55435 });
+      allRows.sort((a, b) => b.count - a.count);
+      allEl.innerHTML = allRows
+        .map((r) => "<div><span>" + escapeHtml(r.name) + '</span><strong class="num">' + formatInt(r.count) + "</strong></div>")
+        .join("");
     }
   }
 

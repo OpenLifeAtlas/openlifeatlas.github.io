@@ -150,6 +150,23 @@
   ],
   "tier2_portals": [
     {
+      "id": "open-t3-effectors",
+      "name": "OpenT3effectors",
+      "tier": 2,
+      "featured": true,
+      "status": "live",
+      "supergroup": null,
+      "domain": "Bacteria",
+      "clade_name": "Type III secreted effectors (plants, animals, invertebrates, symbionts)",
+      "parent_portals": ["openbacteria"],
+      "external_url": "https://openlifeatlas.github.io/opent3effectors/portal/index.html",
+      "repo_url": "https://github.com/OpenLifeAtlas/opent3effectors",
+      "doi_url": "https://doi.org/10.5281/zenodo.25818213",
+      "accent_key": "bacteria",
+      "pillars": ["T3Epreprints", "T3Epedia", "RefT3Effectors", "AllT3Effectors"],
+      "description": "Living-evidence domain portal spanning animal, plant, and invertebrate pathogens plus mutualist symbionts: 98 peer-reviewed VoRs, 28 active preprints, 370 RefT3Effectors, and 55,435 T3SS-backed AllT3Effectors."
+    },
+    {
       "id": "open-fungal-effectors",
       "name": "OpenFungalEffectors",
       "tier": 2,
